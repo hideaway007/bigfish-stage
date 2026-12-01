@@ -1,4 +1,12 @@
 import React, { useEffect, useState } from 'react';
+import {
+  TYPING_SLIDER_INSTANT_POS,
+  TYPING_SLIDER_MIN,
+  TYPING_SLIDER_STEP,
+  isInstantTyping,
+  sliderToTypingSpeed,
+  typingSpeedToSlider,
+} from '../typing';
 import type { CharacterSummary } from '../../shared/character-pack';
 import {
   BUILTIN_AGENT_PRESETS,
@@ -17,6 +25,10 @@ import type {
   ModelListState,
   SystemMenuTab,
 } from '../stageReducer';
+
+function formatTypingSpeed(charsPerSec: number): string {
+  return isInstantTyping(charsPerSec) ? '即时显示' : `${charsPerSec} 字/秒`;
+}
 
 interface SystemMenuModalProps {
   embeddedInDsh?: boolean;
@@ -161,7 +173,7 @@ export const SystemMenuModal: React.FC<SystemMenuModalProps> = ({
     settings.projectDir ?? ''
   );
   const [typingSpeedDraft, setTypingSpeedDraft] = useState(
-    settings.performance.typingCharsPerSec
+    typingSpeedToSlider(settings.performance.typingCharsPerSec)
   );
   const [showWorkerAdvanced, setShowWorkerAdvanced] = useState(false);
   const [, setReasoningTick] = useState(0);
@@ -258,7 +270,7 @@ export const SystemMenuModal: React.FC<SystemMenuModalProps> = ({
     setVoiceBaseUrlDraft(settings.voice.endpoint.baseUrl);
     setVoiceModelDraft(settings.voice.endpoint.model);
     setProjectDirDraft(settings.projectDir ?? '');
-    setTypingSpeedDraft(settings.performance.typingCharsPerSec);
+    setTypingSpeedDraft(typingSpeedToSlider(settings.performance.typingCharsPerSec));
   }, [settings, settingsSyncedAt]);
 
   useEffect(() => {
@@ -1822,7 +1834,7 @@ export const SystemMenuModal: React.FC<SystemMenuModalProps> = ({
                     >
                       台词逐字显示速度：
                       <strong data-testid="perf-current-speed-val">
-                        {settings.performance.typingCharsPerSec} 字/秒
+                        {formatTypingSpeed(settings.performance.typingCharsPerSec)}
                       </strong>
                     </label>
                     <div className="p5-input-inline-row">
@@ -1830,20 +1842,20 @@ export const SystemMenuModal: React.FC<SystemMenuModalProps> = ({
                         id="perf-typing-speed-input"
                         data-testid="perf-typing-speed-input"
                         type="range"
-                        min={10}
-                        max={120}
-                        step={5}
+                        min={TYPING_SLIDER_MIN}
+                        max={TYPING_SLIDER_INSTANT_POS}
+                        step={TYPING_SLIDER_STEP}
                         className="p5-form-range"
                         value={typingSpeedDraft}
                         onChange={(e) => {
                           const v = Number(e.target.value);
                           setTypingSpeedDraft(v);
                           onUpdateSettings({
-                            performance: { typingCharsPerSec: v },
+                            performance: { typingCharsPerSec: sliderToTypingSpeed(v) },
                           });
                         }}
                       />
-                      <span className="p5-range-val">{typingSpeedDraft} 字/秒</span>
+                      <span className="p5-range-val">{formatTypingSpeed(sliderToTypingSpeed(typingSpeedDraft))}</span>
                     </div>
                   </div>
                 </div>

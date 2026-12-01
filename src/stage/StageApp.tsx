@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { isInstantTyping, typingStep } from './typing';
 import {
   DEFAULT_CHARACTER_ID,
   getCachedCharacterPack,
@@ -784,17 +785,21 @@ export const StageApp: React.FC<StageAppProps> = ({
   const currentLineKey = state.currentLine?.lineKey ?? '';
   const currentReplaceVersion = state.currentLine?.replaceVersion ?? 0;
   const currentLineInstant = state.currentLine?.instant === true;
+  const typingCharsPerSec =
+    state.serverSettings?.performance?.typingCharsPerSec || 40;
+  // 设置里选了「即时显示」，或是历史回放恢复的整句回复
+  const instantTyping = isInstantTyping(typingCharsPerSec);
+  const showLineInstantly = currentLineInstant || instantTyping;
 
   useEffect(() => {
     const prev = prevLineTrackRef.current;
     const isInPlaceReplace =
       currentReplaceVersion > 0 && currentReplaceVersion !== prev.replaceVersion;
 
-    if (currentLineInstant && currentLineKey !== prev.lineKey) {
-      // 历史回放恢复的整句回复：直接显示完整渲染
+    if (showLineInstantly && currentLineKey !== prev.lineKey) {
       setTypedLength(fullLineText.length);
     } else if (isInPlaceReplace) {
-      if (prev.wasTyping) {
+      if (prev.wasTyping && !showLineInstantly) {
         setTypedLength(0);
       } else {
         setTypedLength(fullLineText.length);
@@ -807,34 +812,39 @@ export const StageApp: React.FC<StageAppProps> = ({
     prevLineTrackRef.current = {
       lineKey: currentLineKey,
       replaceVersion: currentReplaceVersion,
-      wasTyping: !currentLineInstant,
+      wasTyping: !showLineInstantly,
     };
-  }, [currentLineKey, currentReplaceVersion, fullLineText, currentLineInstant]);
+  }, [currentLineKey, currentReplaceVersion, fullLineText, showLineInstantly]);
 
   const isTypingLine = typedLength < fullLineText.length;
   useEffect(() => {
     prevLineTrackRef.current.wasTyping = isTypingLine;
   }, [isTypingLine]);
 
-  const typingCharsPerSec =
-    state.serverSettings?.performance?.typingCharsPerSec || 40;
-
   useEffect(() => {
     if (!fullLineText || typedLength >= fullLineText.length) return;
-    const baseStepMs = Math.max(8, Math.round(1000 / typingCharsPerSec));
-    const stepMs = state.fastForward ? 8 : baseStepMs;
-    const stepChars = state.fastForward ? 4 : 1;
+    if (instantTyping) {
+      // 打字中途切到「即时显示」时，直接补完
+      setTypedLength(fullLineText.length);
+      return;
+    }
+    const { stepMs, stepChars } = typingStep(
+      fullLineText.length,
+      typingCharsPerSec,
+      state.fastForward
+    );
     const tId = window.setTimeout(() => {
       setTypedLength((prev) => {
         const next = Math.min(fullLineText.length, prev + stepChars);
-        if (next % 3 === 0) {
+        // 每约 3 步响一次打字音，长台词加大步长后也不会响成一片
+        if (Math.floor(next / (3 * stepChars)) !== Math.floor(prev / (3 * stepChars))) {
           playSfx('type');
         }
         return next;
       });
     }, stepMs);
     return () => window.clearTimeout(tId);
-  }, [fullLineText, typedLength, state.fastForward, typingCharsPerSec]);
+  }, [fullLineText, typedLength, state.fastForward, typingCharsPerSec, instantTyping]);
 
   const skipTypewriter = () => {
     if (fullLineText && typedLength < fullLineText.length) {

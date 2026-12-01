@@ -13774,6 +13774,32 @@ window.__ModuleLoader__.load({
 		  toMarkdownExtensions.push(gfmToMarkdown(settings));
 		}
 		
+		// src/stage/typing.ts
+		var INSTANT_TYPING_CPS = 1e3;
+		var TYPING_SLIDER_MIN = 10;
+		var TYPING_SLIDER_MAX_SPEED = 120;
+		var TYPING_SLIDER_STEP = 5;
+		var TYPING_SLIDER_INSTANT_POS = TYPING_SLIDER_MAX_SPEED + TYPING_SLIDER_STEP;
+		var MAX_TYPING_DURATION_MS = 1500;
+		function isInstantTyping(charsPerSec) {
+		  return typeof charsPerSec === "number" && charsPerSec >= INSTANT_TYPING_CPS;
+		}
+		function typingSpeedToSlider(charsPerSec) {
+		  if (isInstantTyping(charsPerSec)) return TYPING_SLIDER_INSTANT_POS;
+		  return Math.min(TYPING_SLIDER_MAX_SPEED, Math.max(TYPING_SLIDER_MIN, charsPerSec));
+		}
+		function sliderToTypingSpeed(pos) {
+		  return pos >= TYPING_SLIDER_INSTANT_POS ? INSTANT_TYPING_CPS : pos;
+		}
+		function typingStep(totalChars, charsPerSec, fastForward) {
+		  const baseStepMs = Math.max(8, Math.round(1e3 / Math.max(1, charsPerSec)));
+		  const stepMs = fastForward ? 8 : baseStepMs;
+		  const minChars = fastForward ? 4 : 1;
+		  const maxSteps = Math.max(1, Math.floor(MAX_TYPING_DURATION_MS / stepMs));
+		  const stepChars = Math.max(minChars, Math.ceil(totalChars / maxSteps));
+		  return { stepMs, stepChars };
+		}
+		
 		// src/stage/characterLoader.ts
 		var DEFAULT_CHARACTER_ID = "deepseek-v4-pro";
 		var KNOWN_CHARACTER_IDS = [
@@ -20031,6 +20057,9 @@ window.__ModuleLoader__.load({
 		
 		// src/stage/components/SystemMenuModal.tsx
 		var import_jsx_runtime12 = require("react/jsx-runtime");
+		function formatTypingSpeed(charsPerSec) {
+		  return isInstantTyping(charsPerSec) ? "\u5373\u65F6\u663E\u793A" : `${charsPerSec} \u5B57/\u79D2`;
+		}
 		var DEFAULT_MODEL_LIST = {
 		  models: [],
 		  loading: false
@@ -20099,7 +20128,7 @@ window.__ModuleLoader__.load({
 		    settings.projectDir ?? ""
 		  );
 		  const [typingSpeedDraft, setTypingSpeedDraft] = (0, import_react9.useState)(
-		    settings.performance.typingCharsPerSec
+		    typingSpeedToSlider(settings.performance.typingCharsPerSec)
 		  );
 		  const [showWorkerAdvanced, setShowWorkerAdvanced] = (0, import_react9.useState)(false);
 		  const [, setReasoningTick] = (0, import_react9.useState)(0);
@@ -20172,7 +20201,7 @@ window.__ModuleLoader__.load({
 		    setVoiceBaseUrlDraft(settings.voice.endpoint.baseUrl);
 		    setVoiceModelDraft(settings.voice.endpoint.model);
 		    setProjectDirDraft(settings.projectDir ?? "");
-		    setTypingSpeedDraft(settings.performance.typingCharsPerSec);
+		    setTypingSpeedDraft(typingSpeedToSlider(settings.performance.typingCharsPerSec));
 		  }, [settings, settingsSyncedAt]);
 		  (0, import_react9.useEffect)(() => {
 		    if (!open) {
@@ -21512,10 +21541,7 @@ window.__ModuleLoader__.load({
 		                        htmlFor: "perf-typing-speed-input",
 		                        children: [
 		                          "\u53F0\u8BCD\u9010\u5B57\u663E\u793A\u901F\u5EA6\uFF1A",
-		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("strong", { "data-testid": "perf-current-speed-val", children: [
-		                            settings.performance.typingCharsPerSec,
-		                            " \u5B57/\u79D2"
-		                          ] })
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("strong", { "data-testid": "perf-current-speed-val", children: formatTypingSpeed(settings.performance.typingCharsPerSec) })
 		                        ]
 		                      }
 		                    ),
@@ -21526,24 +21552,21 @@ window.__ModuleLoader__.load({
 		                          id: "perf-typing-speed-input",
 		                          "data-testid": "perf-typing-speed-input",
 		                          type: "range",
-		                          min: 10,
-		                          max: 120,
-		                          step: 5,
+		                          min: TYPING_SLIDER_MIN,
+		                          max: TYPING_SLIDER_INSTANT_POS,
+		                          step: TYPING_SLIDER_STEP,
 		                          className: "p5-form-range",
 		                          value: typingSpeedDraft,
 		                          onChange: (e) => {
 		                            const v = Number(e.target.value);
 		                            setTypingSpeedDraft(v);
 		                            onUpdateSettings({
-		                              performance: { typingCharsPerSec: v }
+		                              performance: { typingCharsPerSec: sliderToTypingSpeed(v) }
 		                            });
 		                          }
 		                        }
 		                      ),
-		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "p5-range-val", children: [
-		                        typingSpeedDraft,
-		                        " \u5B57/\u79D2"
-		                      ] })
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-range-val", children: formatTypingSpeed(sliderToTypingSpeed(typingSpeedDraft)) })
 		                    ] })
 		                  ] }) })
 		                ]
@@ -22901,13 +22924,16 @@ window.__ModuleLoader__.load({
 		  const currentLineKey = state.currentLine?.lineKey ?? "";
 		  const currentReplaceVersion = state.currentLine?.replaceVersion ?? 0;
 		  const currentLineInstant = state.currentLine?.instant === true;
+		  const typingCharsPerSec = state.serverSettings?.performance?.typingCharsPerSec || 40;
+		  const instantTyping = isInstantTyping(typingCharsPerSec);
+		  const showLineInstantly = currentLineInstant || instantTyping;
 		  (0, import_react13.useEffect)(() => {
 		    const prev = prevLineTrackRef.current;
 		    const isInPlaceReplace = currentReplaceVersion > 0 && currentReplaceVersion !== prev.replaceVersion;
-		    if (currentLineInstant && currentLineKey !== prev.lineKey) {
+		    if (showLineInstantly && currentLineKey !== prev.lineKey) {
 		      setTypedLength(fullLineText.length);
 		    } else if (isInPlaceReplace) {
-		      if (prev.wasTyping) {
+		      if (prev.wasTyping && !showLineInstantly) {
 		        setTypedLength(0);
 		      } else {
 		        setTypedLength(fullLineText.length);
@@ -22919,30 +22945,35 @@ window.__ModuleLoader__.load({
 		    prevLineTrackRef.current = {
 		      lineKey: currentLineKey,
 		      replaceVersion: currentReplaceVersion,
-		      wasTyping: !currentLineInstant
+		      wasTyping: !showLineInstantly
 		    };
-		  }, [currentLineKey, currentReplaceVersion, fullLineText, currentLineInstant]);
+		  }, [currentLineKey, currentReplaceVersion, fullLineText, showLineInstantly]);
 		  const isTypingLine = typedLength < fullLineText.length;
 		  (0, import_react13.useEffect)(() => {
 		    prevLineTrackRef.current.wasTyping = isTypingLine;
 		  }, [isTypingLine]);
-		  const typingCharsPerSec = state.serverSettings?.performance?.typingCharsPerSec || 40;
 		  (0, import_react13.useEffect)(() => {
 		    if (!fullLineText || typedLength >= fullLineText.length) return;
-		    const baseStepMs = Math.max(8, Math.round(1e3 / typingCharsPerSec));
-		    const stepMs = state.fastForward ? 8 : baseStepMs;
-		    const stepChars = state.fastForward ? 4 : 1;
+		    if (instantTyping) {
+		      setTypedLength(fullLineText.length);
+		      return;
+		    }
+		    const { stepMs, stepChars } = typingStep(
+		      fullLineText.length,
+		      typingCharsPerSec,
+		      state.fastForward
+		    );
 		    const tId = window.setTimeout(() => {
 		      setTypedLength((prev) => {
 		        const next = Math.min(fullLineText.length, prev + stepChars);
-		        if (next % 3 === 0) {
+		        if (Math.floor(next / (3 * stepChars)) !== Math.floor(prev / (3 * stepChars))) {
 		          playSfx("type");
 		        }
 		        return next;
 		      });
 		    }, stepMs);
 		    return () => window.clearTimeout(tId);
-		  }, [fullLineText, typedLength, state.fastForward, typingCharsPerSec]);
+		  }, [fullLineText, typedLength, state.fastForward, typingCharsPerSec, instantTyping]);
 		  const skipTypewriter = () => {
 		    if (fullLineText && typedLength < fullLineText.length) {
 		      setTypedLength(fullLineText.length);
