@@ -10,9 +10,12 @@ window.__ModuleLoader__.load({
 		var __getOwnPropNames = Object.getOwnPropertyNames;
 		var __getProtoOf = Object.getPrototypeOf;
 		var __hasOwnProp = Object.prototype.hasOwnProperty;
-		var __export = (target, all) => {
-		  for (var name in all)
-		    __defProp(target, name, { get: all[name], enumerable: true });
+		var __commonJS = (cb, mod) => function __require() {
+		  return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+		};
+		var __export = (target, all2) => {
+		  for (var name2 in all2)
+		    __defProp(target, name2, { get: all2[name2], enumerable: true });
 		};
 		var __copyProps = (to, from, except, desc) => {
 		  if (from && typeof from === "object" || typeof from === "function") {
@@ -32,6 +35,97 @@ window.__ModuleLoader__.load({
 		));
 		var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 		
+		// node_modules/extend/index.js
+		var require_extend = __commonJS({
+		  "node_modules/extend/index.js"(exports, module2) {
+		    "use strict";
+		    var hasOwn = Object.prototype.hasOwnProperty;
+		    var toStr = Object.prototype.toString;
+		    var defineProperty2 = Object.defineProperty;
+		    var gOPD = Object.getOwnPropertyDescriptor;
+		    var isArray = function isArray2(arr) {
+		      if (typeof Array.isArray === "function") {
+		        return Array.isArray(arr);
+		      }
+		      return toStr.call(arr) === "[object Array]";
+		    };
+		    var isPlainObject2 = function isPlainObject3(obj) {
+		      if (!obj || toStr.call(obj) !== "[object Object]") {
+		        return false;
+		      }
+		      var hasOwnConstructor = hasOwn.call(obj, "constructor");
+		      var hasIsPrototypeOf = obj.constructor && obj.constructor.prototype && hasOwn.call(obj.constructor.prototype, "isPrototypeOf");
+		      if (obj.constructor && !hasOwnConstructor && !hasIsPrototypeOf) {
+		        return false;
+		      }
+		      var key;
+		      for (key in obj) {
+		      }
+		      return typeof key === "undefined" || hasOwn.call(obj, key);
+		    };
+		    var setProperty = function setProperty2(target, options) {
+		      if (defineProperty2 && options.name === "__proto__") {
+		        defineProperty2(target, options.name, {
+		          enumerable: true,
+		          configurable: true,
+		          value: options.newValue,
+		          writable: true
+		        });
+		      } else {
+		        target[options.name] = options.newValue;
+		      }
+		    };
+		    var getProperty = function getProperty2(obj, name2) {
+		      if (name2 === "__proto__") {
+		        if (!hasOwn.call(obj, name2)) {
+		          return void 0;
+		        } else if (gOPD) {
+		          return gOPD(obj, name2).value;
+		        }
+		      }
+		      return obj[name2];
+		    };
+		    module2.exports = function extend2() {
+		      var options, name2, src, copy, copyIsArray, clone;
+		      var target = arguments[0];
+		      var i = 1;
+		      var length = arguments.length;
+		      var deep = false;
+		      if (typeof target === "boolean") {
+		        deep = target;
+		        target = arguments[1] || {};
+		        i = 2;
+		      }
+		      if (target == null || typeof target !== "object" && typeof target !== "function") {
+		        target = {};
+		      }
+		      for (; i < length; ++i) {
+		        options = arguments[i];
+		        if (options != null) {
+		          for (name2 in options) {
+		            src = getProperty(target, name2);
+		            copy = getProperty(options, name2);
+		            if (target !== copy) {
+		              if (deep && copy && (isPlainObject2(copy) || (copyIsArray = isArray(copy)))) {
+		                if (copyIsArray) {
+		                  copyIsArray = false;
+		                  clone = src && isArray(src) ? src : [];
+		                } else {
+		                  clone = src && isPlainObject2(src) ? src : {};
+		                }
+		                setProperty(target, { name: name2, newValue: extend2(deep, clone, copy) });
+		              } else if (typeof copy !== "undefined") {
+		                setProperty(target, { name: name2, newValue: copy });
+		              }
+		            }
+		          }
+		        }
+		      }
+		      return target;
+		    };
+		  }
+		});
+		
 		// packages/dsh-client-ui-p5stage/src/client/index.tsx
 		var index_exports = {};
 		__export(index_exports, {
@@ -43,6 +137,13642 @@ window.__ModuleLoader__.load({
 		
 		// src/stage/StageApp.tsx
 		var import_react13 = __toESM(require("react"), 1);
+		
+		// node_modules/devlop/lib/default.js
+		function ok() {
+		}
+		function unreachable() {
+		}
+		
+		// node_modules/comma-separated-tokens/index.js
+		function stringify(values, options) {
+		  const settings = options || {};
+		  const input = values[values.length - 1] === "" ? [...values, ""] : values;
+		  return input.join(
+		    (settings.padRight ? " " : "") + "," + (settings.padLeft === false ? "" : " ")
+		  ).trim();
+		}
+		
+		// node_modules/estree-util-is-identifier-name/lib/index.js
+		var nameRe = /^[$_\p{ID_Start}][$_\u{200C}\u{200D}\p{ID_Continue}]*$/u;
+		var nameReJsx = /^[$_\p{ID_Start}][-$_\u{200C}\u{200D}\p{ID_Continue}]*$/u;
+		var emptyOptions = {};
+		function name(name2, options) {
+		  const settings = options || emptyOptions;
+		  const re2 = settings.jsx ? nameReJsx : nameRe;
+		  return re2.test(name2);
+		}
+		
+		// node_modules/hast-util-whitespace/lib/index.js
+		var re = /[ \t\n\f\r]/g;
+		function whitespace(thing) {
+		  return typeof thing === "object" ? thing.type === "text" ? empty(thing.value) : false : empty(thing);
+		}
+		function empty(value) {
+		  return value.replace(re, "") === "";
+		}
+		
+		// node_modules/property-information/lib/util/schema.js
+		var Schema = class {
+		  /**
+		   * @param {SchemaType['property']} property
+		   *   Property.
+		   * @param {SchemaType['normal']} normal
+		   *   Normal.
+		   * @param {Space | undefined} [space]
+		   *   Space.
+		   * @returns
+		   *   Schema.
+		   */
+		  constructor(property, normal, space2) {
+		    this.normal = normal;
+		    this.property = property;
+		    if (space2) {
+		      this.space = space2;
+		    }
+		  }
+		};
+		Schema.prototype.normal = {};
+		Schema.prototype.property = {};
+		Schema.prototype.space = void 0;
+		
+		// node_modules/property-information/lib/util/merge.js
+		function merge(definitions, space2) {
+		  const property = {};
+		  const normal = {};
+		  for (const definition3 of definitions) {
+		    Object.assign(property, definition3.property);
+		    Object.assign(normal, definition3.normal);
+		  }
+		  return new Schema(property, normal, space2);
+		}
+		
+		// node_modules/property-information/lib/normalize.js
+		function normalize(value) {
+		  return value.toLowerCase();
+		}
+		
+		// node_modules/property-information/lib/util/info.js
+		var Info = class {
+		  /**
+		   * @param {string} property
+		   *   Property.
+		   * @param {string} attribute
+		   *   Attribute.
+		   * @returns
+		   *   Info.
+		   */
+		  constructor(property, attribute) {
+		    this.attribute = attribute;
+		    this.property = property;
+		  }
+		};
+		Info.prototype.attribute = "";
+		Info.prototype.booleanish = false;
+		Info.prototype.boolean = false;
+		Info.prototype.commaOrSpaceSeparated = false;
+		Info.prototype.commaSeparated = false;
+		Info.prototype.defined = false;
+		Info.prototype.mustUseProperty = false;
+		Info.prototype.number = false;
+		Info.prototype.overloadedBoolean = false;
+		Info.prototype.property = "";
+		Info.prototype.spaceSeparated = false;
+		Info.prototype.space = void 0;
+		
+		// node_modules/property-information/lib/util/types.js
+		var types_exports = {};
+		__export(types_exports, {
+		  boolean: () => boolean,
+		  booleanish: () => booleanish,
+		  commaOrSpaceSeparated: () => commaOrSpaceSeparated,
+		  commaSeparated: () => commaSeparated,
+		  number: () => number,
+		  overloadedBoolean: () => overloadedBoolean,
+		  spaceSeparated: () => spaceSeparated
+		});
+		var powers = 0;
+		var boolean = increment();
+		var booleanish = increment();
+		var overloadedBoolean = increment();
+		var number = increment();
+		var spaceSeparated = increment();
+		var commaSeparated = increment();
+		var commaOrSpaceSeparated = increment();
+		function increment() {
+		  return 2 ** ++powers;
+		}
+		
+		// node_modules/property-information/lib/util/defined-info.js
+		var checks = (
+		  /** @type {ReadonlyArray<keyof typeof types>} */
+		  Object.keys(types_exports)
+		);
+		var DefinedInfo = class extends Info {
+		  /**
+		   * @constructor
+		   * @param {string} property
+		   *   Property.
+		   * @param {string} attribute
+		   *   Attribute.
+		   * @param {number | null | undefined} [mask]
+		   *   Mask.
+		   * @param {Space | undefined} [space]
+		   *   Space.
+		   * @returns
+		   *   Info.
+		   */
+		  constructor(property, attribute, mask, space2) {
+		    let index3 = -1;
+		    super(property, attribute);
+		    mark(this, "space", space2);
+		    if (typeof mask === "number") {
+		      while (++index3 < checks.length) {
+		        const check2 = checks[index3];
+		        mark(this, checks[index3], (mask & types_exports[check2]) === types_exports[check2]);
+		      }
+		    }
+		  }
+		};
+		DefinedInfo.prototype.defined = true;
+		function mark(values, key, value) {
+		  if (value) {
+		    values[key] = value;
+		  }
+		}
+		
+		// node_modules/property-information/lib/util/create.js
+		function create(definition3) {
+		  const properties = {};
+		  const normals = {};
+		  for (const [property, value] of Object.entries(definition3.properties)) {
+		    const info = new DefinedInfo(
+		      property,
+		      definition3.transform(definition3.attributes || {}, property),
+		      value,
+		      definition3.space
+		    );
+		    if (definition3.mustUseProperty && definition3.mustUseProperty.includes(property)) {
+		      info.mustUseProperty = true;
+		    }
+		    properties[property] = info;
+		    normals[normalize(property)] = property;
+		    normals[normalize(info.attribute)] = property;
+		  }
+		  return new Schema(properties, normals, definition3.space);
+		}
+		
+		// node_modules/property-information/lib/aria.js
+		var aria = create({
+		  properties: {
+		    ariaActiveDescendant: null,
+		    ariaAtomic: booleanish,
+		    ariaAutoComplete: null,
+		    ariaBusy: booleanish,
+		    ariaChecked: booleanish,
+		    ariaColCount: number,
+		    ariaColIndex: number,
+		    ariaColSpan: number,
+		    ariaControls: spaceSeparated,
+		    ariaCurrent: null,
+		    ariaDescribedBy: spaceSeparated,
+		    ariaDetails: null,
+		    ariaDisabled: booleanish,
+		    ariaDropEffect: spaceSeparated,
+		    ariaErrorMessage: null,
+		    ariaExpanded: booleanish,
+		    ariaFlowTo: spaceSeparated,
+		    ariaGrabbed: booleanish,
+		    ariaHasPopup: null,
+		    ariaHidden: booleanish,
+		    ariaInvalid: null,
+		    ariaKeyShortcuts: null,
+		    ariaLabel: null,
+		    ariaLabelledBy: spaceSeparated,
+		    ariaLevel: number,
+		    ariaLive: null,
+		    ariaModal: booleanish,
+		    ariaMultiLine: booleanish,
+		    ariaMultiSelectable: booleanish,
+		    ariaOrientation: null,
+		    ariaOwns: spaceSeparated,
+		    ariaPlaceholder: null,
+		    ariaPosInSet: number,
+		    ariaPressed: booleanish,
+		    ariaReadOnly: booleanish,
+		    ariaRelevant: null,
+		    ariaRequired: booleanish,
+		    ariaRoleDescription: spaceSeparated,
+		    ariaRowCount: number,
+		    ariaRowIndex: number,
+		    ariaRowSpan: number,
+		    ariaSelected: booleanish,
+		    ariaSetSize: number,
+		    ariaSort: null,
+		    ariaValueMax: number,
+		    ariaValueMin: number,
+		    ariaValueNow: number,
+		    ariaValueText: null,
+		    role: null
+		  },
+		  transform(_, property) {
+		    return property === "role" ? property : "aria-" + property.slice(4).toLowerCase();
+		  }
+		});
+		
+		// node_modules/property-information/lib/util/case-sensitive-transform.js
+		function caseSensitiveTransform(attributes, attribute) {
+		  return attribute in attributes ? attributes[attribute] : attribute;
+		}
+		
+		// node_modules/property-information/lib/util/case-insensitive-transform.js
+		function caseInsensitiveTransform(attributes, property) {
+		  return caseSensitiveTransform(attributes, property.toLowerCase());
+		}
+		
+		// node_modules/property-information/lib/html.js
+		var html = create({
+		  attributes: {
+		    acceptcharset: "accept-charset",
+		    classname: "class",
+		    htmlfor: "for",
+		    httpequiv: "http-equiv"
+		  },
+		  mustUseProperty: ["checked", "multiple", "muted", "selected"],
+		  properties: {
+		    // Standard Properties.
+		    abbr: null,
+		    accept: commaSeparated,
+		    acceptCharset: spaceSeparated,
+		    accessKey: spaceSeparated,
+		    action: null,
+		    allow: null,
+		    allowFullScreen: boolean,
+		    allowPaymentRequest: boolean,
+		    allowUserMedia: boolean,
+		    alpha: boolean,
+		    alt: null,
+		    as: null,
+		    async: boolean,
+		    autoCapitalize: null,
+		    autoComplete: spaceSeparated,
+		    autoFocus: boolean,
+		    autoPlay: boolean,
+		    blocking: spaceSeparated,
+		    capture: null,
+		    charSet: null,
+		    checked: boolean,
+		    cite: null,
+		    className: spaceSeparated,
+		    closedBy: null,
+		    colorSpace: null,
+		    cols: number,
+		    colSpan: number,
+		    command: null,
+		    commandFor: null,
+		    content: null,
+		    contentEditable: booleanish,
+		    controls: boolean,
+		    controlsList: spaceSeparated,
+		    coords: number | commaSeparated,
+		    crossOrigin: null,
+		    data: null,
+		    dateTime: null,
+		    decoding: null,
+		    default: boolean,
+		    defer: boolean,
+		    dir: null,
+		    dirName: null,
+		    disabled: boolean,
+		    download: overloadedBoolean,
+		    draggable: booleanish,
+		    encType: null,
+		    enterKeyHint: null,
+		    fetchPriority: null,
+		    form: null,
+		    formAction: null,
+		    formEncType: null,
+		    formMethod: null,
+		    formNoValidate: boolean,
+		    formTarget: null,
+		    headers: spaceSeparated,
+		    height: number,
+		    hidden: overloadedBoolean,
+		    high: number,
+		    href: null,
+		    hrefLang: null,
+		    htmlFor: spaceSeparated,
+		    httpEquiv: spaceSeparated,
+		    id: null,
+		    imageSizes: null,
+		    imageSrcSet: null,
+		    inert: boolean,
+		    inputMode: null,
+		    integrity: null,
+		    is: null,
+		    isMap: boolean,
+		    itemId: null,
+		    itemProp: spaceSeparated,
+		    itemRef: spaceSeparated,
+		    itemScope: boolean,
+		    itemType: spaceSeparated,
+		    kind: null,
+		    label: null,
+		    lang: null,
+		    language: null,
+		    list: null,
+		    loading: null,
+		    loop: boolean,
+		    low: number,
+		    manifest: null,
+		    max: null,
+		    maxLength: number,
+		    media: null,
+		    method: null,
+		    min: null,
+		    minLength: number,
+		    multiple: boolean,
+		    muted: boolean,
+		    name: null,
+		    nonce: null,
+		    noModule: boolean,
+		    noValidate: boolean,
+		    onAbort: null,
+		    onAfterPrint: null,
+		    onAuxClick: null,
+		    onBeforeMatch: null,
+		    onBeforePrint: null,
+		    onBeforeToggle: null,
+		    onBeforeUnload: null,
+		    onBlur: null,
+		    onCancel: null,
+		    onCanPlay: null,
+		    onCanPlayThrough: null,
+		    onChange: null,
+		    onClick: null,
+		    onClose: null,
+		    onContextLost: null,
+		    onContextMenu: null,
+		    onContextRestored: null,
+		    onCopy: null,
+		    onCueChange: null,
+		    onCut: null,
+		    onDblClick: null,
+		    onDrag: null,
+		    onDragEnd: null,
+		    onDragEnter: null,
+		    onDragExit: null,
+		    onDragLeave: null,
+		    onDragOver: null,
+		    onDragStart: null,
+		    onDrop: null,
+		    onDurationChange: null,
+		    onEmptied: null,
+		    onEnded: null,
+		    onError: null,
+		    onFocus: null,
+		    onFormData: null,
+		    onHashChange: null,
+		    onInput: null,
+		    onInvalid: null,
+		    onKeyDown: null,
+		    onKeyPress: null,
+		    onKeyUp: null,
+		    onLanguageChange: null,
+		    onLoad: null,
+		    onLoadedData: null,
+		    onLoadedMetadata: null,
+		    onLoadEnd: null,
+		    onLoadStart: null,
+		    onMessage: null,
+		    onMessageError: null,
+		    onMouseDown: null,
+		    onMouseEnter: null,
+		    onMouseLeave: null,
+		    onMouseMove: null,
+		    onMouseOut: null,
+		    onMouseOver: null,
+		    onMouseUp: null,
+		    onOffline: null,
+		    onOnline: null,
+		    onPageHide: null,
+		    onPageShow: null,
+		    onPaste: null,
+		    onPause: null,
+		    onPlay: null,
+		    onPlaying: null,
+		    onPopState: null,
+		    onProgress: null,
+		    onRateChange: null,
+		    onRejectionHandled: null,
+		    onReset: null,
+		    onResize: null,
+		    onScroll: null,
+		    onScrollEnd: null,
+		    onSecurityPolicyViolation: null,
+		    onSeeked: null,
+		    onSeeking: null,
+		    onSelect: null,
+		    onSlotChange: null,
+		    onStalled: null,
+		    onStorage: null,
+		    onSubmit: null,
+		    onSuspend: null,
+		    onTimeUpdate: null,
+		    onToggle: null,
+		    onUnhandledRejection: null,
+		    onUnload: null,
+		    onVolumeChange: null,
+		    onWaiting: null,
+		    onWheel: null,
+		    open: boolean,
+		    optimum: number,
+		    pattern: null,
+		    ping: spaceSeparated,
+		    placeholder: null,
+		    playsInline: boolean,
+		    popover: null,
+		    popoverTarget: null,
+		    popoverTargetAction: null,
+		    poster: null,
+		    preload: null,
+		    readOnly: boolean,
+		    referrerPolicy: null,
+		    rel: spaceSeparated,
+		    required: boolean,
+		    reversed: boolean,
+		    rows: number,
+		    rowSpan: number,
+		    sandbox: spaceSeparated,
+		    scope: null,
+		    scoped: boolean,
+		    seamless: boolean,
+		    selected: boolean,
+		    shadowRootClonable: boolean,
+		    shadowRootCustomElementRegistry: boolean,
+		    shadowRootDelegatesFocus: boolean,
+		    shadowRootMode: null,
+		    shadowRootSerializable: boolean,
+		    shape: null,
+		    size: number,
+		    sizes: null,
+		    slot: null,
+		    span: number,
+		    spellCheck: booleanish,
+		    src: null,
+		    srcDoc: null,
+		    srcLang: null,
+		    srcSet: null,
+		    start: number,
+		    step: null,
+		    style: null,
+		    tabIndex: number,
+		    target: null,
+		    title: null,
+		    translate: null,
+		    type: null,
+		    typeMustMatch: boolean,
+		    useMap: null,
+		    value: booleanish,
+		    width: number,
+		    wrap: null,
+		    writingSuggestions: null,
+		    // Legacy.
+		    // See: https://html.spec.whatwg.org/#other-elements,-attributes-and-apis
+		    align: null,
+		    // Several. Use CSS `text-align` instead,
+		    aLink: null,
+		    // `<body>`. Use CSS `a:active {color}` instead
+		    archive: spaceSeparated,
+		    // `<object>`. List of URIs to archives
+		    axis: null,
+		    // `<td>` and `<th>`. Use `scope` on `<th>`
+		    background: null,
+		    // `<body>`. Use CSS `background-image` instead
+		    bgColor: null,
+		    // `<body>` and table elements. Use CSS `background-color` instead
+		    border: number,
+		    // `<table>`. Use CSS `border-width` instead,
+		    borderColor: null,
+		    // `<table>`. Use CSS `border-color` instead,
+		    bottomMargin: number,
+		    // `<body>`
+		    cellPadding: null,
+		    // `<table>`
+		    cellSpacing: null,
+		    // `<table>`
+		    char: null,
+		    // Several table elements. When `align=char`, sets the character to align on
+		    charOff: null,
+		    // Several table elements. When `char`, offsets the alignment
+		    classId: null,
+		    // `<object>`
+		    clear: null,
+		    // `<br>`. Use CSS `clear` instead
+		    code: null,
+		    // `<object>`
+		    codeBase: null,
+		    // `<object>`
+		    codeType: null,
+		    // `<object>`
+		    color: null,
+		    // `<font>` and `<hr>`. Use CSS instead
+		    compact: boolean,
+		    // Lists. Use CSS to reduce space between items instead
+		    declare: boolean,
+		    // `<object>`
+		    event: null,
+		    // `<script>`
+		    face: null,
+		    // `<font>`. Use CSS instead
+		    frame: null,
+		    // `<table>`
+		    frameBorder: null,
+		    // `<iframe>`. Use CSS `border` instead
+		    hSpace: number,
+		    // `<img>` and `<object>`
+		    leftMargin: number,
+		    // `<body>`
+		    link: null,
+		    // `<body>`. Use CSS `a:link {color: *}` instead
+		    longDesc: null,
+		    // `<frame>`, `<iframe>`, and `<img>`. Use an `<a>`
+		    lowSrc: null,
+		    // `<img>`. Use a `<picture>`
+		    marginHeight: number,
+		    // `<body>`
+		    marginWidth: number,
+		    // `<body>`
+		    noResize: boolean,
+		    // `<frame>`
+		    noHref: boolean,
+		    // `<area>`. Use no href instead of an explicit `nohref`
+		    noShade: boolean,
+		    // `<hr>`. Use background-color and height instead of borders
+		    noWrap: boolean,
+		    // `<td>` and `<th>`
+		    object: null,
+		    // `<applet>`
+		    profile: null,
+		    // `<head>`
+		    prompt: null,
+		    // `<isindex>`
+		    rev: null,
+		    // `<link>`
+		    rightMargin: number,
+		    // `<body>`
+		    rules: null,
+		    // `<table>`
+		    scheme: null,
+		    // `<meta>`
+		    scrolling: booleanish,
+		    // `<frame>`. Use overflow in the child context
+		    standby: null,
+		    // `<object>`
+		    summary: null,
+		    // `<table>`
+		    text: null,
+		    // `<body>`. Use CSS `color` instead
+		    topMargin: number,
+		    // `<body>`
+		    valueType: null,
+		    // `<param>`
+		    version: null,
+		    // `<html>`. Use a doctype.
+		    vAlign: null,
+		    // Several. Use CSS `vertical-align` instead
+		    vLink: null,
+		    // `<body>`. Use CSS `a:visited {color}` instead
+		    vSpace: number,
+		    // `<img>` and `<object>`
+		    // Non-standard Properties.
+		    allowTransparency: null,
+		    autoCorrect: null,
+		    autoSave: null,
+		    credentialless: boolean,
+		    disablePictureInPicture: boolean,
+		    disableRemotePlayback: boolean,
+		    exportParts: commaSeparated,
+		    part: spaceSeparated,
+		    prefix: null,
+		    property: null,
+		    results: number,
+		    security: null,
+		    unselectable: null
+		  },
+		  space: "html",
+		  transform: caseInsensitiveTransform
+		});
+		
+		// node_modules/property-information/lib/svg.js
+		var svg = create({
+		  attributes: {
+		    accentHeight: "accent-height",
+		    alignmentBaseline: "alignment-baseline",
+		    arabicForm: "arabic-form",
+		    baselineShift: "baseline-shift",
+		    capHeight: "cap-height",
+		    className: "class",
+		    clipPath: "clip-path",
+		    clipRule: "clip-rule",
+		    colorInterpolation: "color-interpolation",
+		    colorInterpolationFilters: "color-interpolation-filters",
+		    colorProfile: "color-profile",
+		    colorRendering: "color-rendering",
+		    crossOrigin: "crossorigin",
+		    dataType: "datatype",
+		    dominantBaseline: "dominant-baseline",
+		    enableBackground: "enable-background",
+		    fillOpacity: "fill-opacity",
+		    fillRule: "fill-rule",
+		    floodColor: "flood-color",
+		    floodOpacity: "flood-opacity",
+		    fontFamily: "font-family",
+		    fontSize: "font-size",
+		    fontSizeAdjust: "font-size-adjust",
+		    fontStretch: "font-stretch",
+		    fontStyle: "font-style",
+		    fontVariant: "font-variant",
+		    fontWeight: "font-weight",
+		    glyphName: "glyph-name",
+		    glyphOrientationHorizontal: "glyph-orientation-horizontal",
+		    glyphOrientationVertical: "glyph-orientation-vertical",
+		    hrefLang: "hreflang",
+		    horizAdvX: "horiz-adv-x",
+		    horizOriginX: "horiz-origin-x",
+		    horizOriginY: "horiz-origin-y",
+		    imageRendering: "image-rendering",
+		    letterSpacing: "letter-spacing",
+		    lightingColor: "lighting-color",
+		    markerEnd: "marker-end",
+		    markerMid: "marker-mid",
+		    markerStart: "marker-start",
+		    maskType: "mask-type",
+		    navDown: "nav-down",
+		    navDownLeft: "nav-down-left",
+		    navDownRight: "nav-down-right",
+		    navLeft: "nav-left",
+		    navNext: "nav-next",
+		    navPrev: "nav-prev",
+		    navRight: "nav-right",
+		    navUp: "nav-up",
+		    navUpLeft: "nav-up-left",
+		    navUpRight: "nav-up-right",
+		    onAbort: "onabort",
+		    onActivate: "onactivate",
+		    onAfterPrint: "onafterprint",
+		    onBeforePrint: "onbeforeprint",
+		    onBegin: "onbegin",
+		    onCancel: "oncancel",
+		    onCanPlay: "oncanplay",
+		    onCanPlayThrough: "oncanplaythrough",
+		    onChange: "onchange",
+		    onClick: "onclick",
+		    onClose: "onclose",
+		    onCopy: "oncopy",
+		    onCueChange: "oncuechange",
+		    onCut: "oncut",
+		    onDblClick: "ondblclick",
+		    onDrag: "ondrag",
+		    onDragEnd: "ondragend",
+		    onDragEnter: "ondragenter",
+		    onDragExit: "ondragexit",
+		    onDragLeave: "ondragleave",
+		    onDragOver: "ondragover",
+		    onDragStart: "ondragstart",
+		    onDrop: "ondrop",
+		    onDurationChange: "ondurationchange",
+		    onEmptied: "onemptied",
+		    onEnd: "onend",
+		    onEnded: "onended",
+		    onError: "onerror",
+		    onFocus: "onfocus",
+		    onFocusIn: "onfocusin",
+		    onFocusOut: "onfocusout",
+		    onHashChange: "onhashchange",
+		    onInput: "oninput",
+		    onInvalid: "oninvalid",
+		    onKeyDown: "onkeydown",
+		    onKeyPress: "onkeypress",
+		    onKeyUp: "onkeyup",
+		    onLoad: "onload",
+		    onLoadedData: "onloadeddata",
+		    onLoadedMetadata: "onloadedmetadata",
+		    onLoadStart: "onloadstart",
+		    onMessage: "onmessage",
+		    onMouseDown: "onmousedown",
+		    onMouseEnter: "onmouseenter",
+		    onMouseLeave: "onmouseleave",
+		    onMouseMove: "onmousemove",
+		    onMouseOut: "onmouseout",
+		    onMouseOver: "onmouseover",
+		    onMouseUp: "onmouseup",
+		    onMouseWheel: "onmousewheel",
+		    onOffline: "onoffline",
+		    onOnline: "ononline",
+		    onPageHide: "onpagehide",
+		    onPageShow: "onpageshow",
+		    onPaste: "onpaste",
+		    onPause: "onpause",
+		    onPlay: "onplay",
+		    onPlaying: "onplaying",
+		    onPopState: "onpopstate",
+		    onProgress: "onprogress",
+		    onRateChange: "onratechange",
+		    onRepeat: "onrepeat",
+		    onReset: "onreset",
+		    onResize: "onresize",
+		    onScroll: "onscroll",
+		    onSeeked: "onseeked",
+		    onSeeking: "onseeking",
+		    onSelect: "onselect",
+		    onShow: "onshow",
+		    onStalled: "onstalled",
+		    onStorage: "onstorage",
+		    onSubmit: "onsubmit",
+		    onSuspend: "onsuspend",
+		    onTimeUpdate: "ontimeupdate",
+		    onToggle: "ontoggle",
+		    onUnload: "onunload",
+		    onVolumeChange: "onvolumechange",
+		    onWaiting: "onwaiting",
+		    onZoom: "onzoom",
+		    overlinePosition: "overline-position",
+		    overlineThickness: "overline-thickness",
+		    paintOrder: "paint-order",
+		    panose1: "panose-1",
+		    pointerEvents: "pointer-events",
+		    referrerPolicy: "referrerpolicy",
+		    renderingIntent: "rendering-intent",
+		    shapeRendering: "shape-rendering",
+		    stopColor: "stop-color",
+		    stopOpacity: "stop-opacity",
+		    strikethroughPosition: "strikethrough-position",
+		    strikethroughThickness: "strikethrough-thickness",
+		    strokeDashArray: "stroke-dasharray",
+		    strokeDashOffset: "stroke-dashoffset",
+		    strokeLineCap: "stroke-linecap",
+		    strokeLineJoin: "stroke-linejoin",
+		    strokeMiterLimit: "stroke-miterlimit",
+		    strokeOpacity: "stroke-opacity",
+		    strokeWidth: "stroke-width",
+		    tabIndex: "tabindex",
+		    textAnchor: "text-anchor",
+		    textDecoration: "text-decoration",
+		    textRendering: "text-rendering",
+		    transformOrigin: "transform-origin",
+		    typeOf: "typeof",
+		    underlinePosition: "underline-position",
+		    underlineThickness: "underline-thickness",
+		    unicodeBidi: "unicode-bidi",
+		    unicodeRange: "unicode-range",
+		    unitsPerEm: "units-per-em",
+		    vAlphabetic: "v-alphabetic",
+		    vHanging: "v-hanging",
+		    vIdeographic: "v-ideographic",
+		    vMathematical: "v-mathematical",
+		    vectorEffect: "vector-effect",
+		    vertAdvY: "vert-adv-y",
+		    vertOriginX: "vert-origin-x",
+		    vertOriginY: "vert-origin-y",
+		    wordSpacing: "word-spacing",
+		    writingMode: "writing-mode",
+		    xHeight: "x-height",
+		    // These were camelcased in Tiny. Now lowercased in SVG 2
+		    playbackOrder: "playbackorder",
+		    timelineBegin: "timelinebegin"
+		  },
+		  properties: {
+		    about: commaOrSpaceSeparated,
+		    accentHeight: number,
+		    accumulate: null,
+		    additive: null,
+		    alignmentBaseline: null,
+		    alphabetic: number,
+		    amplitude: number,
+		    arabicForm: null,
+		    ascent: number,
+		    attributeName: null,
+		    attributeType: null,
+		    azimuth: number,
+		    bandwidth: null,
+		    baselineShift: null,
+		    baseFrequency: null,
+		    baseProfile: null,
+		    bbox: null,
+		    begin: null,
+		    bias: number,
+		    by: null,
+		    calcMode: null,
+		    capHeight: number,
+		    className: spaceSeparated,
+		    clip: null,
+		    clipPath: null,
+		    clipPathUnits: null,
+		    clipRule: null,
+		    color: null,
+		    colorInterpolation: null,
+		    colorInterpolationFilters: null,
+		    colorProfile: null,
+		    colorRendering: null,
+		    content: null,
+		    contentScriptType: null,
+		    contentStyleType: null,
+		    crossOrigin: null,
+		    cursor: null,
+		    cx: null,
+		    cy: null,
+		    d: null,
+		    dataType: null,
+		    defaultAction: null,
+		    descent: number,
+		    diffuseConstant: number,
+		    direction: null,
+		    display: null,
+		    dur: null,
+		    divisor: number,
+		    dominantBaseline: null,
+		    download: boolean,
+		    dx: null,
+		    dy: null,
+		    edgeMode: null,
+		    editable: null,
+		    elevation: number,
+		    enableBackground: null,
+		    end: null,
+		    event: null,
+		    exponent: number,
+		    externalResourcesRequired: null,
+		    fill: null,
+		    fillOpacity: number,
+		    fillRule: null,
+		    filter: null,
+		    filterRes: null,
+		    filterUnits: null,
+		    floodColor: null,
+		    floodOpacity: null,
+		    focusable: null,
+		    focusHighlight: null,
+		    fontFamily: null,
+		    fontSize: null,
+		    fontSizeAdjust: null,
+		    fontStretch: null,
+		    fontStyle: null,
+		    fontVariant: null,
+		    fontWeight: null,
+		    format: null,
+		    fr: null,
+		    from: null,
+		    fx: null,
+		    fy: null,
+		    g1: commaSeparated,
+		    g2: commaSeparated,
+		    glyphName: commaSeparated,
+		    glyphOrientationHorizontal: null,
+		    glyphOrientationVertical: null,
+		    glyphRef: null,
+		    gradientTransform: null,
+		    gradientUnits: null,
+		    handler: null,
+		    hanging: number,
+		    hatchContentUnits: null,
+		    hatchUnits: null,
+		    height: null,
+		    href: null,
+		    hrefLang: null,
+		    horizAdvX: number,
+		    horizOriginX: number,
+		    horizOriginY: number,
+		    id: null,
+		    ideographic: number,
+		    imageRendering: null,
+		    initialVisibility: null,
+		    in: null,
+		    in2: null,
+		    intercept: number,
+		    k: number,
+		    k1: number,
+		    k2: number,
+		    k3: number,
+		    k4: number,
+		    kernelMatrix: commaOrSpaceSeparated,
+		    kernelUnitLength: null,
+		    keyPoints: null,
+		    // SEMI_COLON_SEPARATED
+		    keySplines: null,
+		    // SEMI_COLON_SEPARATED
+		    keyTimes: null,
+		    // SEMI_COLON_SEPARATED
+		    kerning: null,
+		    lang: null,
+		    lengthAdjust: null,
+		    letterSpacing: null,
+		    lightingColor: null,
+		    limitingConeAngle: number,
+		    local: null,
+		    markerEnd: null,
+		    markerMid: null,
+		    markerStart: null,
+		    markerHeight: null,
+		    markerUnits: null,
+		    markerWidth: null,
+		    mask: null,
+		    maskContentUnits: null,
+		    maskType: null,
+		    maskUnits: null,
+		    mathematical: null,
+		    max: null,
+		    media: null,
+		    mediaCharacterEncoding: null,
+		    mediaContentEncodings: null,
+		    mediaSize: number,
+		    mediaTime: null,
+		    method: null,
+		    min: null,
+		    mode: null,
+		    name: null,
+		    navDown: null,
+		    navDownLeft: null,
+		    navDownRight: null,
+		    navLeft: null,
+		    navNext: null,
+		    navPrev: null,
+		    navRight: null,
+		    navUp: null,
+		    navUpLeft: null,
+		    navUpRight: null,
+		    numOctaves: null,
+		    observer: null,
+		    offset: null,
+		    onAbort: null,
+		    onActivate: null,
+		    onAfterPrint: null,
+		    onBeforePrint: null,
+		    onBegin: null,
+		    onCancel: null,
+		    onCanPlay: null,
+		    onCanPlayThrough: null,
+		    onChange: null,
+		    onClick: null,
+		    onClose: null,
+		    onCopy: null,
+		    onCueChange: null,
+		    onCut: null,
+		    onDblClick: null,
+		    onDrag: null,
+		    onDragEnd: null,
+		    onDragEnter: null,
+		    onDragExit: null,
+		    onDragLeave: null,
+		    onDragOver: null,
+		    onDragStart: null,
+		    onDrop: null,
+		    onDurationChange: null,
+		    onEmptied: null,
+		    onEnd: null,
+		    onEnded: null,
+		    onError: null,
+		    onFocus: null,
+		    onFocusIn: null,
+		    onFocusOut: null,
+		    onHashChange: null,
+		    onInput: null,
+		    onInvalid: null,
+		    onKeyDown: null,
+		    onKeyPress: null,
+		    onKeyUp: null,
+		    onLoad: null,
+		    onLoadedData: null,
+		    onLoadedMetadata: null,
+		    onLoadStart: null,
+		    onMessage: null,
+		    onMouseDown: null,
+		    onMouseEnter: null,
+		    onMouseLeave: null,
+		    onMouseMove: null,
+		    onMouseOut: null,
+		    onMouseOver: null,
+		    onMouseUp: null,
+		    onMouseWheel: null,
+		    onOffline: null,
+		    onOnline: null,
+		    onPageHide: null,
+		    onPageShow: null,
+		    onPaste: null,
+		    onPause: null,
+		    onPlay: null,
+		    onPlaying: null,
+		    onPopState: null,
+		    onProgress: null,
+		    onRateChange: null,
+		    onRepeat: null,
+		    onReset: null,
+		    onResize: null,
+		    onScroll: null,
+		    onSeeked: null,
+		    onSeeking: null,
+		    onSelect: null,
+		    onShow: null,
+		    onStalled: null,
+		    onStorage: null,
+		    onSubmit: null,
+		    onSuspend: null,
+		    onTimeUpdate: null,
+		    onToggle: null,
+		    onUnload: null,
+		    onVolumeChange: null,
+		    onWaiting: null,
+		    onZoom: null,
+		    opacity: null,
+		    operator: null,
+		    order: null,
+		    orient: null,
+		    orientation: null,
+		    origin: null,
+		    overflow: null,
+		    overlay: null,
+		    overlinePosition: number,
+		    overlineThickness: number,
+		    paintOrder: null,
+		    panose1: null,
+		    path: null,
+		    pathLength: number,
+		    patternContentUnits: null,
+		    patternTransform: null,
+		    patternUnits: null,
+		    phase: null,
+		    ping: spaceSeparated,
+		    pitch: null,
+		    playbackOrder: null,
+		    pointerEvents: null,
+		    points: null,
+		    pointsAtX: number,
+		    pointsAtY: number,
+		    pointsAtZ: number,
+		    preserveAlpha: null,
+		    preserveAspectRatio: null,
+		    primitiveUnits: null,
+		    propagate: null,
+		    property: commaOrSpaceSeparated,
+		    r: null,
+		    radius: null,
+		    referrerPolicy: null,
+		    refX: null,
+		    refY: null,
+		    rel: commaOrSpaceSeparated,
+		    rev: commaOrSpaceSeparated,
+		    renderingIntent: null,
+		    repeatCount: null,
+		    repeatDur: null,
+		    requiredExtensions: commaOrSpaceSeparated,
+		    requiredFeatures: commaOrSpaceSeparated,
+		    requiredFonts: commaOrSpaceSeparated,
+		    requiredFormats: commaOrSpaceSeparated,
+		    resource: null,
+		    restart: null,
+		    result: null,
+		    rotate: null,
+		    rx: null,
+		    ry: null,
+		    scale: null,
+		    seed: null,
+		    shapeRendering: null,
+		    side: null,
+		    slope: null,
+		    snapshotTime: null,
+		    specularConstant: number,
+		    specularExponent: number,
+		    spreadMethod: null,
+		    spacing: null,
+		    startOffset: null,
+		    stdDeviation: null,
+		    stemh: null,
+		    stemv: null,
+		    stitchTiles: null,
+		    stopColor: null,
+		    stopOpacity: null,
+		    strikethroughPosition: number,
+		    strikethroughThickness: number,
+		    string: null,
+		    stroke: null,
+		    strokeDashArray: commaOrSpaceSeparated,
+		    strokeDashOffset: null,
+		    strokeLineCap: null,
+		    strokeLineJoin: null,
+		    strokeMiterLimit: number,
+		    strokeOpacity: number,
+		    strokeWidth: null,
+		    style: null,
+		    surfaceScale: number,
+		    syncBehavior: null,
+		    syncBehaviorDefault: null,
+		    syncMaster: null,
+		    syncTolerance: null,
+		    syncToleranceDefault: null,
+		    systemLanguage: commaOrSpaceSeparated,
+		    tabIndex: number,
+		    tableValues: null,
+		    target: null,
+		    targetX: number,
+		    targetY: number,
+		    textAnchor: null,
+		    textDecoration: null,
+		    textRendering: null,
+		    textLength: null,
+		    timelineBegin: null,
+		    title: null,
+		    transformBehavior: null,
+		    type: null,
+		    typeOf: commaOrSpaceSeparated,
+		    to: null,
+		    transform: null,
+		    transformOrigin: null,
+		    u1: null,
+		    u2: null,
+		    underlinePosition: number,
+		    underlineThickness: number,
+		    unicode: null,
+		    unicodeBidi: null,
+		    unicodeRange: null,
+		    unitsPerEm: number,
+		    values: null,
+		    vAlphabetic: number,
+		    vMathematical: number,
+		    vectorEffect: null,
+		    vHanging: number,
+		    vIdeographic: number,
+		    version: null,
+		    vertAdvY: number,
+		    vertOriginX: number,
+		    vertOriginY: number,
+		    viewBox: null,
+		    viewTarget: null,
+		    visibility: null,
+		    width: null,
+		    widths: null,
+		    wordSpacing: null,
+		    writingMode: null,
+		    x: null,
+		    x1: null,
+		    x2: null,
+		    xChannelSelector: null,
+		    xHeight: number,
+		    y: null,
+		    y1: null,
+		    y2: null,
+		    yChannelSelector: null,
+		    z: null,
+		    zoomAndPan: null
+		  },
+		  space: "svg",
+		  transform: caseSensitiveTransform
+		});
+		
+		// node_modules/property-information/lib/xlink.js
+		var xlink = create({
+		  properties: {
+		    xLinkActuate: null,
+		    xLinkArcRole: null,
+		    xLinkHref: null,
+		    xLinkRole: null,
+		    xLinkShow: null,
+		    xLinkTitle: null,
+		    xLinkType: null
+		  },
+		  space: "xlink",
+		  transform(_, property) {
+		    return "xlink:" + property.slice(5).toLowerCase();
+		  }
+		});
+		
+		// node_modules/property-information/lib/xmlns.js
+		var xmlns = create({
+		  attributes: { xmlnsxlink: "xmlns:xlink" },
+		  properties: { xmlnsXLink: null, xmlns: null },
+		  space: "xmlns",
+		  transform: caseInsensitiveTransform
+		});
+		
+		// node_modules/property-information/lib/xml.js
+		var xml = create({
+		  properties: { xmlBase: null, xmlLang: null, xmlSpace: null },
+		  space: "xml",
+		  transform(_, property) {
+		    return "xml:" + property.slice(3).toLowerCase();
+		  }
+		});
+		
+		// node_modules/property-information/lib/hast-to-react.js
+		var hastToReact = {
+		  classId: "classID",
+		  dataType: "datatype",
+		  itemId: "itemID",
+		  strokeDashArray: "strokeDasharray",
+		  strokeDashOffset: "strokeDashoffset",
+		  strokeLineCap: "strokeLinecap",
+		  strokeLineJoin: "strokeLinejoin",
+		  strokeMiterLimit: "strokeMiterlimit",
+		  typeOf: "typeof",
+		  xLinkActuate: "xlinkActuate",
+		  xLinkArcRole: "xlinkArcrole",
+		  xLinkHref: "xlinkHref",
+		  xLinkRole: "xlinkRole",
+		  xLinkShow: "xlinkShow",
+		  xLinkTitle: "xlinkTitle",
+		  xLinkType: "xlinkType",
+		  xmlnsXLink: "xmlnsXlink"
+		};
+		
+		// node_modules/property-information/lib/find.js
+		var cap = /[A-Z]/g;
+		var dash = /-[a-z]/g;
+		var valid = /^data[-\w.:]+$/i;
+		function find(schema, value) {
+		  const normal = normalize(value);
+		  let property = value;
+		  let Type = Info;
+		  if (normal in schema.normal) {
+		    return schema.property[schema.normal[normal]];
+		  }
+		  if (normal.length > 4 && normal.slice(0, 4) === "data" && valid.test(value)) {
+		    if (value.charAt(4) === "-") {
+		      const rest = value.slice(5).replace(dash, camelcase);
+		      property = "data" + rest.charAt(0).toUpperCase() + rest.slice(1);
+		    } else {
+		      const rest = value.slice(4);
+		      if (!dash.test(rest)) {
+		        let dashes = rest.replace(cap, kebab);
+		        if (dashes.charAt(0) !== "-") {
+		          dashes = "-" + dashes;
+		        }
+		        value = "data" + dashes;
+		      }
+		    }
+		    Type = DefinedInfo;
+		  }
+		  return new Type(property, value);
+		}
+		function kebab($0) {
+		  return "-" + $0.toLowerCase();
+		}
+		function camelcase($0) {
+		  return $0.charAt(1).toUpperCase();
+		}
+		
+		// node_modules/property-information/index.js
+		var html2 = merge([aria, html, xlink, xmlns, xml], "html");
+		var svg2 = merge([aria, svg, xlink, xmlns, xml], "svg");
+		
+		// node_modules/space-separated-tokens/index.js
+		function stringify2(values) {
+		  return values.join(" ").trim();
+		}
+		
+		// node_modules/inline-style-parser/esm/index.mjs
+		var COMMENT_REGEX = /\/\*(?:[^*]|\*(?!\/))*\*\//g;
+		var NEWLINE_REGEX = /\n/g;
+		var WHITESPACE_REGEX = /^\s*/;
+		var PROPERTY_REGEX = /^(\*?[-#/*\\\w]+(\[[0-9a-z_-]+\])?)\s*/;
+		var COLON_REGEX = /^:\s*/;
+		var VALUE_REGEX = /^((?:'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|url\((?:'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|[^)]*)\)|[^};])+)/;
+		var SEMICOLON_REGEX = /^[;\s]*/;
+		var NEWLINE = "\n";
+		var FORWARD_SLASH = "/";
+		var ASTERISK = "*";
+		var EMPTY_STRING = "";
+		var TYPE_COMMENT = "comment";
+		var TYPE_DECLARATION = "declaration";
+		function index(style, options) {
+		  if (typeof style !== "string") {
+		    throw new TypeError("First argument must be a string");
+		  }
+		  if (!style) return [];
+		  options = options || {};
+		  var lineno = 1;
+		  var column = 1;
+		  function updatePosition(str) {
+		    var lines = str.match(NEWLINE_REGEX);
+		    if (lines) lineno += lines.length;
+		    var i = str.lastIndexOf(NEWLINE);
+		    column = ~i ? str.length - i : column + str.length;
+		  }
+		  function position3() {
+		    var start2 = { line: lineno, column };
+		    return function(node2) {
+		      node2.position = new Position(start2);
+		      whitespace2();
+		      return node2;
+		    };
+		  }
+		  function Position(start2) {
+		    this.start = start2;
+		    this.end = { line: lineno, column };
+		    this.source = options.source;
+		  }
+		  Position.prototype.content = style;
+		  function error(msg) {
+		    var err = new Error(
+		      options.source + ":" + lineno + ":" + column + ": " + msg
+		    );
+		    err.reason = msg;
+		    err.filename = options.source;
+		    err.line = lineno;
+		    err.column = column;
+		    err.source = style;
+		    if (options.silent) ;
+		    else {
+		      throw err;
+		    }
+		  }
+		  function match(re2) {
+		    var m = re2.exec(style);
+		    if (!m) return;
+		    var str = m[0];
+		    updatePosition(str);
+		    style = style.slice(str.length);
+		    return m;
+		  }
+		  function whitespace2() {
+		    match(WHITESPACE_REGEX);
+		  }
+		  function comments(rules) {
+		    var c;
+		    while (c = comment()) {
+		      rules.push(c);
+		    }
+		    return rules;
+		  }
+		  function comment() {
+		    var pos = position3();
+		    if (FORWARD_SLASH != style.charAt(0) || ASTERISK != style.charAt(1)) return;
+		    var i = 2;
+		    while (EMPTY_STRING != style.charAt(i) && (ASTERISK != style.charAt(i) || FORWARD_SLASH != style.charAt(i + 1))) {
+		      ++i;
+		    }
+		    i += 2;
+		    if (EMPTY_STRING === style.charAt(i - 1)) {
+		      return error("End of comment missing");
+		    }
+		    var str = style.slice(2, i - 2);
+		    column += 2;
+		    updatePosition(str);
+		    style = style.slice(i);
+		    column += 2;
+		    return pos({
+		      type: TYPE_COMMENT,
+		      comment: str
+		    });
+		  }
+		  function declaration() {
+		    var pos = position3();
+		    var prop = match(PROPERTY_REGEX);
+		    if (!prop) return;
+		    comment();
+		    if (!match(COLON_REGEX)) return error("property missing ':'");
+		    var val = match(VALUE_REGEX);
+		    var ret = pos({
+		      type: TYPE_DECLARATION,
+		      property: prop[0].replace(COMMENT_REGEX, EMPTY_STRING).trim(),
+		      value: val ? val[0].replace(COMMENT_REGEX, EMPTY_STRING).trim() : EMPTY_STRING
+		    });
+		    match(SEMICOLON_REGEX);
+		    return ret;
+		  }
+		  function declarations() {
+		    var decls = [];
+		    comments(decls);
+		    var decl;
+		    while (decl = declaration()) {
+		      decls.push(decl);
+		      comments(decls);
+		    }
+		    return decls;
+		  }
+		  whitespace2();
+		  return declarations();
+		}
+		
+		// node_modules/style-to-object/esm/index.mjs
+		function StyleToObject(style, iterator) {
+		  let styleObject = null;
+		  if (!style || typeof style !== "string") return styleObject;
+		  const declarations = index(style);
+		  const hasIterator = typeof iterator === "function";
+		  declarations.forEach((declaration) => {
+		    if (declaration.type !== "declaration") return;
+		    const { property, value } = declaration;
+		    if (hasIterator) iterator(property, value, declaration);
+		    else if (value) {
+		      styleObject = styleObject ?? {};
+		      styleObject[property] = value;
+		    }
+		  });
+		  return styleObject;
+		}
+		
+		// node_modules/unist-util-position/lib/index.js
+		var pointEnd = point("end");
+		var pointStart = point("start");
+		function point(type) {
+		  return point4;
+		  function point4(node2) {
+		    const point5 = node2 && node2.position && node2.position[type] || {};
+		    if (typeof point5.line === "number" && point5.line > 0 && typeof point5.column === "number" && point5.column > 0) {
+		      return {
+		        line: point5.line,
+		        column: point5.column,
+		        offset: typeof point5.offset === "number" && point5.offset > -1 ? point5.offset : void 0
+		      };
+		    }
+		  }
+		}
+		function position(node2) {
+		  const start2 = pointStart(node2);
+		  const end = pointEnd(node2);
+		  if (start2 && end) {
+		    return { start: start2, end };
+		  }
+		}
+		
+		// node_modules/unist-util-stringify-position/lib/index.js
+		function stringifyPosition(value) {
+		  if (!value || typeof value !== "object") {
+		    return "";
+		  }
+		  if ("position" in value || "type" in value) {
+		    return position2(value.position);
+		  }
+		  if ("start" in value || "end" in value) {
+		    return position2(value);
+		  }
+		  if ("line" in value || "column" in value) {
+		    return point2(value);
+		  }
+		  return "";
+		}
+		function point2(point4) {
+		  return index2(point4 && point4.line) + ":" + index2(point4 && point4.column);
+		}
+		function position2(pos) {
+		  return point2(pos && pos.start) + "-" + point2(pos && pos.end);
+		}
+		function index2(value) {
+		  return value && typeof value === "number" ? value : 1;
+		}
+		
+		// node_modules/vfile-message/lib/index.js
+		var VFileMessage = class extends Error {
+		  /**
+		   * Create a message for `reason`.
+		   *
+		   * > 🪦 **Note**: also has obsolete signatures.
+		   *
+		   * @overload
+		   * @param {string} reason
+		   *   Reason for message, should use markdown.
+		   * @param {Options | null | undefined} [options]
+		   *   Configuration (optional).
+		   * @returns
+		   *   Instance of `VFileMessage`.
+		   *
+		   * @overload
+		   * @param {string} reason
+		   *   Reason for message, should use markdown.
+		   * @param {Node | NodeLike | null | undefined} parent
+		   *   Node or node-like, used for `ancestors` and `place`.
+		   * @param {string | null | undefined} [origin]
+		   *   Place in code where the message originates (optional).
+		   * @returns
+		   *   Instance of `VFileMessage`.
+		   *
+		   * @overload
+		   * @param {string} reason
+		   *   Reason for message, should use markdown.
+		   * @param {Point | Position | null | undefined} place
+		   *   Place of message.
+		   * @param {string | null | undefined} [origin]
+		   *   Place in code where the message originates (optional).
+		   * @returns
+		   *   Instance of `VFileMessage`.
+		   *
+		   * @overload
+		   * @param {string} reason
+		   *   Reason for message, should use markdown.
+		   * @param {string | null | undefined} [origin]
+		   *   Place in code where the message originates (optional).
+		   * @returns
+		   *   Instance of `VFileMessage`.
+		   *
+		   * @overload
+		   * @param {Error | VFileMessage} cause
+		   *   Original error cause of the message.
+		   * @param {Node | NodeLike | null | undefined} parent
+		   *   Node or node-like, used for `ancestors` and `place`.
+		   * @param {string | null | undefined} [origin]
+		   *   Place in code where the message originates (optional).
+		   * @returns
+		   *   Instance of `VFileMessage`.
+		   *
+		   * @overload
+		   * @param {Error | VFileMessage} cause
+		   *   Original error cause of the message.
+		   * @param {Point | Position | null | undefined} place
+		   *   Place of message.
+		   * @param {string | null | undefined} [origin]
+		   *   Place in code where the message originates (optional).
+		   * @returns
+		   *   Instance of `VFileMessage`.
+		   *
+		   * @overload
+		   * @param {Error | VFileMessage} cause
+		   *   Original error cause of the message.
+		   * @param {string | null | undefined} [origin]
+		   *   Place in code where the message originates (optional).
+		   * @returns
+		   *   Instance of `VFileMessage`.
+		   *
+		   * @param {Error | VFileMessage | string} causeOrReason
+		   *   Reason for message, should use markdown.
+		   * @param {Node | NodeLike | Options | Point | Position | string | null | undefined} [optionsOrParentOrPlace]
+		   *   Configuration (optional).
+		   * @param {string | null | undefined} [origin]
+		   *   Place in code where the message originates (example:
+		   *   `'my-package:my-rule'` or `'my-rule'`).
+		   * @returns
+		   *   Instance of `VFileMessage`.
+		   */
+		  // eslint-disable-next-line complexity
+		  constructor(causeOrReason, optionsOrParentOrPlace, origin) {
+		    super();
+		    if (typeof optionsOrParentOrPlace === "string") {
+		      origin = optionsOrParentOrPlace;
+		      optionsOrParentOrPlace = void 0;
+		    }
+		    let reason = "";
+		    let options = {};
+		    let legacyCause = false;
+		    if (optionsOrParentOrPlace) {
+		      if ("line" in optionsOrParentOrPlace && "column" in optionsOrParentOrPlace) {
+		        options = { place: optionsOrParentOrPlace };
+		      } else if ("start" in optionsOrParentOrPlace && "end" in optionsOrParentOrPlace) {
+		        options = { place: optionsOrParentOrPlace };
+		      } else if ("type" in optionsOrParentOrPlace) {
+		        options = {
+		          ancestors: [optionsOrParentOrPlace],
+		          place: optionsOrParentOrPlace.position
+		        };
+		      } else {
+		        options = { ...optionsOrParentOrPlace };
+		      }
+		    }
+		    if (typeof causeOrReason === "string") {
+		      reason = causeOrReason;
+		    } else if (!options.cause && causeOrReason) {
+		      legacyCause = true;
+		      reason = causeOrReason.message;
+		      options.cause = causeOrReason;
+		    }
+		    if (!options.ruleId && !options.source && typeof origin === "string") {
+		      const index3 = origin.indexOf(":");
+		      if (index3 === -1) {
+		        options.ruleId = origin;
+		      } else {
+		        options.source = origin.slice(0, index3);
+		        options.ruleId = origin.slice(index3 + 1);
+		      }
+		    }
+		    if (!options.place && options.ancestors) {
+		      const parent = options.ancestors[options.ancestors.length - 1];
+		      if (parent) {
+		        options.place = parent.position;
+		      }
+		    }
+		    const start2 = options.place && "start" in options.place ? options.place.start : options.place;
+		    this.ancestors = options.ancestors || void 0;
+		    this.cause = options.cause || void 0;
+		    this.column = start2 ? start2.column : void 0;
+		    this.fatal = void 0;
+		    this.file = "";
+		    this.message = reason;
+		    this.line = start2 ? start2.line : void 0;
+		    this.name = stringifyPosition(options.place) || "1:1";
+		    this.place = options.place || void 0;
+		    this.reason = this.message;
+		    this.ruleId = options.ruleId || void 0;
+		    this.source = options.source || void 0;
+		    this.stack = legacyCause && options.cause && typeof options.cause.stack === "string" ? options.cause.stack : "";
+		    this.actual = void 0;
+		    this.expected = void 0;
+		    this.note = void 0;
+		    this.url = void 0;
+		  }
+		};
+		Object.defineProperties(VFileMessage.prototype, {
+		  file: { configurable: true, enumerable: true, value: "", writable: true },
+		  name: { configurable: true, enumerable: true, value: "", writable: true },
+		  reason: { configurable: true, enumerable: true, value: "", writable: true },
+		  message: { configurable: true, enumerable: true, value: "", writable: true },
+		  stack: { configurable: true, enumerable: true, value: "", writable: true },
+		  column: { configurable: true, enumerable: true, writable: true },
+		  line: { configurable: true, enumerable: true, writable: true },
+		  ancestors: { configurable: true, enumerable: true, writable: true },
+		  cause: { configurable: true, enumerable: true, writable: true },
+		  fatal: { configurable: true, enumerable: true, writable: true },
+		  place: { configurable: true, enumerable: true, writable: true },
+		  ruleId: { configurable: true, enumerable: true, writable: true },
+		  source: { configurable: true, enumerable: true, writable: true }
+		});
+		
+		// node_modules/hast-util-to-jsx-runtime/lib/index.js
+		var own = {}.hasOwnProperty;
+		var emptyMap = /* @__PURE__ */ new Map();
+		var cap2 = /[A-Z]/g;
+		var dashLetter = /-([a-z])/g;
+		var tableElements = /* @__PURE__ */ new Set(["table", "tbody", "thead", "tfoot", "tr"]);
+		var tableCellElement = /* @__PURE__ */ new Set(["td", "th"]);
+		var docs = "https://github.com/syntax-tree/hast-util-to-jsx-runtime";
+		function toJsxRuntime(tree, options) {
+		  if (!options || options.Fragment === void 0) {
+		    throw new TypeError("Expected `Fragment` in options");
+		  }
+		  const filePath2 = options.filePath || void 0;
+		  let create2;
+		  if (options.development) {
+		    if (typeof options.jsxDEV !== "function") {
+		      throw new TypeError(
+		        "Expected `jsxDEV` in options when `development: true`"
+		      );
+		    }
+		    create2 = developmentCreate(filePath2, options.jsxDEV);
+		  } else {
+		    if (typeof options.jsx !== "function") {
+		      throw new TypeError("Expected `jsx` in production options");
+		    }
+		    if (typeof options.jsxs !== "function") {
+		      throw new TypeError("Expected `jsxs` in production options");
+		    }
+		    create2 = productionCreate(filePath2, options.jsx, options.jsxs);
+		  }
+		  const state = {
+		    Fragment: options.Fragment,
+		    ancestors: [],
+		    components: options.components || {},
+		    create: create2,
+		    elementAttributeNameCase: options.elementAttributeNameCase || "react",
+		    evaluater: options.createEvaluater ? options.createEvaluater() : void 0,
+		    filePath: filePath2,
+		    ignoreInvalidStyle: options.ignoreInvalidStyle || false,
+		    passKeys: options.passKeys !== false,
+		    passNode: options.passNode || false,
+		    schema: options.space === "svg" ? svg2 : html2,
+		    stylePropertyNameCase: options.stylePropertyNameCase || "dom",
+		    tableCellAlignToStyle: options.tableCellAlignToStyle !== false
+		  };
+		  const result = one(state, tree, void 0);
+		  if (result && typeof result !== "string") {
+		    return result;
+		  }
+		  return state.create(
+		    tree,
+		    state.Fragment,
+		    { children: result || void 0 },
+		    void 0
+		  );
+		}
+		function one(state, node2, key) {
+		  if (node2.type === "element") {
+		    return element(state, node2, key);
+		  }
+		  if (node2.type === "mdxFlowExpression" || node2.type === "mdxTextExpression") {
+		    return mdxExpression(state, node2);
+		  }
+		  if (node2.type === "mdxJsxFlowElement" || node2.type === "mdxJsxTextElement") {
+		    return mdxJsxElement(state, node2, key);
+		  }
+		  if (node2.type === "mdxjsEsm") {
+		    return mdxEsm(state, node2);
+		  }
+		  if (node2.type === "root") {
+		    return root(state, node2, key);
+		  }
+		  if (node2.type === "text") {
+		    return text(state, node2);
+		  }
+		}
+		function element(state, node2, key) {
+		  const parentSchema = state.schema;
+		  let schema = parentSchema;
+		  if (node2.tagName.toLowerCase() === "svg" && parentSchema.space === "html") {
+		    schema = svg2;
+		    state.schema = schema;
+		  }
+		  state.ancestors.push(node2);
+		  const type = findComponentFromName(state, node2.tagName, false);
+		  const props = createElementProps(state, node2);
+		  let children = createChildren(state, node2);
+		  if (tableElements.has(node2.tagName)) {
+		    children = children.filter(function(child) {
+		      return typeof child === "string" ? !whitespace(child) : true;
+		    });
+		  }
+		  addNode(state, props, type, node2);
+		  addChildren(props, children);
+		  state.ancestors.pop();
+		  state.schema = parentSchema;
+		  return state.create(node2, type, props, key);
+		}
+		function mdxExpression(state, node2) {
+		  if (node2.data && node2.data.estree && state.evaluater) {
+		    const program = node2.data.estree;
+		    const expression = program.body[0];
+		    ok(expression.type === "ExpressionStatement");
+		    return (
+		      /** @type {Child | undefined} */
+		      state.evaluater.evaluateExpression(expression.expression)
+		    );
+		  }
+		  crashEstree(state, node2.position);
+		}
+		function mdxEsm(state, node2) {
+		  if (node2.data && node2.data.estree && state.evaluater) {
+		    return (
+		      /** @type {Child | undefined} */
+		      state.evaluater.evaluateProgram(node2.data.estree)
+		    );
+		  }
+		  crashEstree(state, node2.position);
+		}
+		function mdxJsxElement(state, node2, key) {
+		  const parentSchema = state.schema;
+		  let schema = parentSchema;
+		  if (node2.name === "svg" && parentSchema.space === "html") {
+		    schema = svg2;
+		    state.schema = schema;
+		  }
+		  state.ancestors.push(node2);
+		  const type = node2.name === null ? state.Fragment : findComponentFromName(state, node2.name, true);
+		  const props = createJsxElementProps(state, node2);
+		  const children = createChildren(state, node2);
+		  addNode(state, props, type, node2);
+		  addChildren(props, children);
+		  state.ancestors.pop();
+		  state.schema = parentSchema;
+		  return state.create(node2, type, props, key);
+		}
+		function root(state, node2, key) {
+		  const props = {};
+		  addChildren(props, createChildren(state, node2));
+		  return state.create(node2, state.Fragment, props, key);
+		}
+		function text(_, node2) {
+		  return node2.value;
+		}
+		function addNode(state, props, type, node2) {
+		  if (typeof type !== "string" && type !== state.Fragment && state.passNode) {
+		    props.node = node2;
+		  }
+		}
+		function addChildren(props, children) {
+		  if (children.length > 0) {
+		    const value = children.length > 1 ? children : children[0];
+		    if (value) {
+		      props.children = value;
+		    }
+		  }
+		}
+		function productionCreate(_, jsx19, jsxs18) {
+		  return create2;
+		  function create2(_2, type, props, key) {
+		    const isStaticChildren = Array.isArray(props.children);
+		    const fn = isStaticChildren ? jsxs18 : jsx19;
+		    return key ? fn(type, props, key) : fn(type, props);
+		  }
+		}
+		function developmentCreate(filePath2, jsxDEV) {
+		  return create2;
+		  function create2(node2, type, props, key) {
+		    const isStaticChildren = Array.isArray(props.children);
+		    const point4 = pointStart(node2);
+		    return jsxDEV(
+		      type,
+		      props,
+		      key,
+		      isStaticChildren,
+		      {
+		        columnNumber: point4 ? point4.column - 1 : void 0,
+		        fileName: filePath2,
+		        lineNumber: point4 ? point4.line : void 0
+		      },
+		      void 0
+		    );
+		  }
+		}
+		function createElementProps(state, node2) {
+		  const props = {};
+		  let alignValue;
+		  let prop;
+		  for (prop in node2.properties) {
+		    if (prop !== "children" && own.call(node2.properties, prop)) {
+		      const result = createProperty(state, prop, node2.properties[prop]);
+		      if (result) {
+		        const [key, value] = result;
+		        if (state.tableCellAlignToStyle && key === "align" && typeof value === "string" && tableCellElement.has(node2.tagName)) {
+		          alignValue = value;
+		        } else {
+		          props[key] = value;
+		        }
+		      }
+		    }
+		  }
+		  if (alignValue) {
+		    const style = (
+		      /** @type {Style} */
+		      props.style || (props.style = {})
+		    );
+		    style[state.stylePropertyNameCase === "css" ? "text-align" : "textAlign"] = alignValue;
+		  }
+		  return props;
+		}
+		function createJsxElementProps(state, node2) {
+		  const props = {};
+		  for (const attribute of node2.attributes) {
+		    if (attribute.type === "mdxJsxExpressionAttribute") {
+		      if (attribute.data && attribute.data.estree && state.evaluater) {
+		        const program = attribute.data.estree;
+		        const expression = program.body[0];
+		        ok(expression.type === "ExpressionStatement");
+		        const objectExpression = expression.expression;
+		        ok(objectExpression.type === "ObjectExpression");
+		        const property = objectExpression.properties[0];
+		        ok(property.type === "SpreadElement");
+		        Object.assign(
+		          props,
+		          state.evaluater.evaluateExpression(property.argument)
+		        );
+		      } else {
+		        crashEstree(state, node2.position);
+		      }
+		    } else {
+		      const { name: name2 } = attribute;
+		      let value;
+		      if (attribute.value && typeof attribute.value === "object") {
+		        if (attribute.value.data && attribute.value.data.estree && state.evaluater) {
+		          const program = attribute.value.data.estree;
+		          const expression = program.body[0];
+		          ok(expression.type === "ExpressionStatement");
+		          value = state.evaluater.evaluateExpression(expression.expression);
+		        } else {
+		          crashEstree(state, node2.position);
+		        }
+		      } else {
+		        value = attribute.value === null ? true : attribute.value;
+		      }
+		      props[name2] = /** @type {Props[keyof Props]} */
+		      value;
+		    }
+		  }
+		  return props;
+		}
+		function createChildren(state, node2) {
+		  const children = [];
+		  let index3 = -1;
+		  const countsByName = state.passKeys ? /* @__PURE__ */ new Map() : emptyMap;
+		  while (++index3 < node2.children.length) {
+		    const child = node2.children[index3];
+		    let key;
+		    if (state.passKeys) {
+		      const name2 = child.type === "element" ? child.tagName : child.type === "mdxJsxFlowElement" || child.type === "mdxJsxTextElement" ? child.name : void 0;
+		      if (name2) {
+		        const count = countsByName.get(name2) || 0;
+		        key = name2 + "-" + count;
+		        countsByName.set(name2, count + 1);
+		      }
+		    }
+		    const result = one(state, child, key);
+		    if (result !== void 0) children.push(result);
+		  }
+		  return children;
+		}
+		function createProperty(state, prop, value) {
+		  if (value === null || value === void 0 || typeof value === "number" && Number.isNaN(value)) {
+		    return;
+		  }
+		  const info = find(state.schema, prop);
+		  if (Array.isArray(value)) {
+		    value = info.commaSeparated ? stringify(value) : stringify2(value);
+		  }
+		  if (info.property === "style") {
+		    const styleObject = typeof value === "object" ? state.stylePropertyNameCase === "dom" ? value : transformStylesToCssCasing(value) : parseStyle(state, String(value));
+		    return ["style", styleObject];
+		  }
+		  return [
+		    state.elementAttributeNameCase === "react" && info.space ? hastToReact[info.property] || info.property : info.attribute,
+		    value
+		  ];
+		}
+		function parseStyle(state, value) {
+		  const result = {};
+		  try {
+		    StyleToObject(value, function(property, value2) {
+		      if (property && value2) {
+		        let name2 = property;
+		        if (name2.slice(0, 2) !== "--") {
+		          name2 = name2.toLowerCase();
+		          if (state.stylePropertyNameCase === "dom") {
+		            if (name2.slice(0, 4) === "-ms-") name2 = name2.slice(1);
+		            name2 = name2.replace(dashLetter, toCamel);
+		          }
+		        }
+		        result[name2] = value2;
+		      }
+		    });
+		  } catch (error) {
+		    if (state.ignoreInvalidStyle) {
+		      return {};
+		    }
+		    const cause = (
+		      /** @type {Error} */
+		      error
+		    );
+		    const message = new VFileMessage("Cannot parse `style` attribute", {
+		      ancestors: state.ancestors,
+		      cause,
+		      ruleId: "style",
+		      source: "hast-util-to-jsx-runtime"
+		    });
+		    message.file = state.filePath || void 0;
+		    message.url = docs + "#cannot-parse-style-attribute";
+		    throw message;
+		  }
+		  return result;
+		}
+		function findComponentFromName(state, name2, allowExpression) {
+		  let result;
+		  if (!allowExpression) {
+		    result = { type: "Literal", value: name2 };
+		  } else if (name2.includes(".")) {
+		    const identifiers = name2.split(".");
+		    let index3 = -1;
+		    let node2;
+		    while (++index3 < identifiers.length) {
+		      const prop = name(identifiers[index3]) ? { type: "Identifier", name: identifiers[index3] } : { type: "Literal", value: identifiers[index3] };
+		      node2 = node2 ? {
+		        type: "MemberExpression",
+		        object: node2,
+		        property: prop,
+		        computed: Boolean(index3 && prop.type === "Literal"),
+		        optional: false
+		      } : prop;
+		    }
+		    ok(node2, "always a result");
+		    result = node2;
+		  } else {
+		    result = name(name2) && !/^[a-z]/.test(name2) ? { type: "Identifier", name: name2 } : { type: "Literal", value: name2 };
+		  }
+		  if (result.type === "Literal") {
+		    const name3 = (
+		      /** @type {string | number} */
+		      result.value
+		    );
+		    return own.call(state.components, name3) ? state.components[name3] : name3;
+		  }
+		  if (state.evaluater) {
+		    return state.evaluater.evaluateExpression(result);
+		  }
+		  crashEstree(state);
+		}
+		function crashEstree(state, place) {
+		  const message = new VFileMessage(
+		    "Cannot handle MDX estrees without `createEvaluater`",
+		    {
+		      ancestors: state.ancestors,
+		      place,
+		      ruleId: "mdx-estree",
+		      source: "hast-util-to-jsx-runtime"
+		    }
+		  );
+		  message.file = state.filePath || void 0;
+		  message.url = docs + "#cannot-handle-mdx-estrees-without-createevaluater";
+		  throw message;
+		}
+		function transformStylesToCssCasing(domCasing) {
+		  const cssCasing = {};
+		  let from;
+		  for (from in domCasing) {
+		    if (own.call(domCasing, from)) {
+		      cssCasing[transformStyleToCssCasing(from)] = domCasing[from];
+		    }
+		  }
+		  return cssCasing;
+		}
+		function transformStyleToCssCasing(from) {
+		  if (from.slice(0, 2) === "--") return from;
+		  let to = from.replace(cap2, toDash);
+		  if (to.slice(0, 3) === "ms-") to = "-" + to;
+		  return to;
+		}
+		function toDash($0) {
+		  return "-" + $0.toLowerCase();
+		}
+		function toCamel(_, $1) {
+		  return $1.toUpperCase();
+		}
+		
+		// node_modules/html-url-attributes/lib/index.js
+		var urlAttributes = {
+		  action: ["form"],
+		  cite: ["blockquote", "del", "ins", "q"],
+		  data: ["object"],
+		  formAction: ["button", "input"],
+		  href: ["a", "area", "base", "link"],
+		  icon: ["menuitem"],
+		  itemId: null,
+		  manifest: ["html"],
+		  ping: ["a", "area"],
+		  poster: ["video"],
+		  src: [
+		    "audio",
+		    "embed",
+		    "iframe",
+		    "img",
+		    "input",
+		    "script",
+		    "source",
+		    "track",
+		    "video"
+		  ]
+		};
+		
+		// node_modules/react-markdown/lib/index.js
+		var import_jsx_runtime = require("react/jsx-runtime");
+		
+		// node_modules/mdast-util-to-string/lib/index.js
+		var emptyOptions2 = {};
+		function toString(value, options) {
+		  const settings = options || emptyOptions2;
+		  const includeImageAlt = typeof settings.includeImageAlt === "boolean" ? settings.includeImageAlt : true;
+		  const includeHtml = typeof settings.includeHtml === "boolean" ? settings.includeHtml : true;
+		  return one2(value, includeImageAlt, includeHtml);
+		}
+		function one2(value, includeImageAlt, includeHtml) {
+		  if (node(value)) {
+		    if ("value" in value) {
+		      return value.type === "html" && !includeHtml ? "" : value.value;
+		    }
+		    if (includeImageAlt && "alt" in value && value.alt) {
+		      return value.alt;
+		    }
+		    if ("children" in value) {
+		      return all(value.children, includeImageAlt, includeHtml);
+		    }
+		  }
+		  if (Array.isArray(value)) {
+		    return all(value, includeImageAlt, includeHtml);
+		  }
+		  return "";
+		}
+		function all(values, includeImageAlt, includeHtml) {
+		  const result = [];
+		  let index3 = -1;
+		  while (++index3 < values.length) {
+		    result[index3] = one2(values[index3], includeImageAlt, includeHtml);
+		  }
+		  return result.join("");
+		}
+		function node(value) {
+		  return Boolean(value && typeof value === "object");
+		}
+		
+		// node_modules/decode-named-character-reference/index.dom.js
+		var element2 = document.createElement("i");
+		function decodeNamedCharacterReference(value) {
+		  const characterReference2 = "&" + value + ";";
+		  element2.innerHTML = characterReference2;
+		  const character = element2.textContent;
+		  if (character.charCodeAt(character.length - 1) === 59 && value !== "semi") {
+		    return false;
+		  }
+		  return character === characterReference2 ? false : character;
+		}
+		
+		// node_modules/micromark-util-chunked/index.js
+		function splice(list4, start2, remove, items) {
+		  const end = list4.length;
+		  let chunkStart = 0;
+		  let parameters;
+		  if (start2 < 0) {
+		    start2 = -start2 > end ? 0 : end + start2;
+		  } else {
+		    start2 = start2 > end ? end : start2;
+		  }
+		  remove = remove > 0 ? remove : 0;
+		  if (items.length < 1e4) {
+		    parameters = Array.from(items);
+		    parameters.unshift(start2, remove);
+		    list4.splice(...parameters);
+		  } else {
+		    if (remove) list4.splice(start2, remove);
+		    while (chunkStart < items.length) {
+		      parameters = items.slice(chunkStart, chunkStart + 1e4);
+		      parameters.unshift(start2, 0);
+		      list4.splice(...parameters);
+		      chunkStart += 1e4;
+		      start2 += 1e4;
+		    }
+		  }
+		}
+		function push(list4, items) {
+		  if (list4.length > 0) {
+		    splice(list4, list4.length, 0, items);
+		    return list4;
+		  }
+		  return items;
+		}
+		
+		// node_modules/micromark-util-combine-extensions/index.js
+		var hasOwnProperty = {}.hasOwnProperty;
+		function combineExtensions(extensions) {
+		  const all2 = {};
+		  let index3 = -1;
+		  while (++index3 < extensions.length) {
+		    syntaxExtension(all2, extensions[index3]);
+		  }
+		  return all2;
+		}
+		function syntaxExtension(all2, extension2) {
+		  let hook;
+		  for (hook in extension2) {
+		    const maybe = hasOwnProperty.call(all2, hook) ? all2[hook] : void 0;
+		    const left = maybe || (all2[hook] = {});
+		    const right = extension2[hook];
+		    let code4;
+		    if (right) {
+		      for (code4 in right) {
+		        if (!hasOwnProperty.call(left, code4)) left[code4] = [];
+		        const value = right[code4];
+		        constructs(
+		          // @ts-expect-error Looks like a list.
+		          left[code4],
+		          Array.isArray(value) ? value : value ? [value] : []
+		        );
+		      }
+		    }
+		  }
+		}
+		function constructs(existing, list4) {
+		  let index3 = -1;
+		  const before = [];
+		  while (++index3 < list4.length) {
+		    ;
+		    (list4[index3].add === "after" ? existing : before).push(list4[index3]);
+		  }
+		  splice(existing, 0, 0, before);
+		}
+		
+		// node_modules/micromark-util-decode-numeric-character-reference/index.js
+		function decodeNumericCharacterReference(value, base) {
+		  const code4 = Number.parseInt(value, base);
+		  if (
+		    // C0 except for HT, LF, FF, CR, space.
+		    code4 < 9 || code4 === 11 || code4 > 13 && code4 < 32 || // Control character (DEL) of C0, and C1 controls.
+		    code4 > 126 && code4 < 160 || // Lone high surrogates and low surrogates.
+		    code4 > 55295 && code4 < 57344 || // Noncharacters.
+		    code4 > 64975 && code4 < 65008 || /* eslint-disable no-bitwise */
+		    (code4 & 65535) === 65535 || (code4 & 65535) === 65534 || /* eslint-enable no-bitwise */
+		    // Out of range
+		    code4 > 1114111
+		  ) {
+		    return "\uFFFD";
+		  }
+		  return String.fromCodePoint(code4);
+		}
+		
+		// node_modules/micromark-util-normalize-identifier/index.js
+		function normalizeIdentifier(value) {
+		  return value.replace(/[\t\n\r ]+/g, " ").replace(/^ | $/g, "").toLowerCase().toUpperCase();
+		}
+		
+		// node_modules/micromark-util-character/index.js
+		var asciiAlpha = regexCheck(/[A-Za-z]/);
+		var asciiAlphanumeric = regexCheck(/[\dA-Za-z]/);
+		var asciiAtext = regexCheck(/[#-'*+\--9=?A-Z^-~]/);
+		function asciiControl(code4) {
+		  return (
+		    // Special whitespace codes (which have negative values), C0 and Control
+		    // character DEL
+		    code4 !== null && (code4 < 32 || code4 === 127)
+		  );
+		}
+		var asciiDigit = regexCheck(/\d/);
+		var asciiHexDigit = regexCheck(/[\dA-Fa-f]/);
+		var asciiPunctuation = regexCheck(/[!-/:-@[-`{-~]/);
+		function markdownLineEnding(code4) {
+		  return code4 !== null && code4 < -2;
+		}
+		function markdownLineEndingOrSpace(code4) {
+		  return code4 !== null && (code4 < 0 || code4 === 32);
+		}
+		function markdownSpace(code4) {
+		  return code4 === -2 || code4 === -1 || code4 === 32;
+		}
+		var unicodePunctuation = regexCheck(/\p{P}|\p{S}/u);
+		var unicodeWhitespace = regexCheck(/\s/);
+		function regexCheck(regex) {
+		  return check2;
+		  function check2(code4) {
+		    return code4 !== null && code4 > -1 && regex.test(String.fromCharCode(code4));
+		  }
+		}
+		
+		// node_modules/micromark-util-sanitize-uri/index.js
+		function normalizeUri(value) {
+		  const result = [];
+		  let index3 = -1;
+		  let start2 = 0;
+		  let skip = 0;
+		  while (++index3 < value.length) {
+		    const code4 = value.charCodeAt(index3);
+		    let replace2 = "";
+		    if (code4 === 37 && asciiAlphanumeric(value.charCodeAt(index3 + 1)) && asciiAlphanumeric(value.charCodeAt(index3 + 2))) {
+		      skip = 2;
+		    } else if (code4 < 128) {
+		      if (!/[!#$&-;=?-Z_a-z~]/.test(String.fromCharCode(code4))) {
+		        replace2 = String.fromCharCode(code4);
+		      }
+		    } else if (code4 > 55295 && code4 < 57344) {
+		      const next = value.charCodeAt(index3 + 1);
+		      if (code4 < 56320 && next > 56319 && next < 57344) {
+		        replace2 = String.fromCharCode(code4, next);
+		        skip = 1;
+		      } else {
+		        replace2 = "\uFFFD";
+		      }
+		    } else {
+		      replace2 = String.fromCharCode(code4);
+		    }
+		    if (replace2) {
+		      result.push(value.slice(start2, index3), encodeURIComponent(replace2));
+		      start2 = index3 + skip + 1;
+		      replace2 = "";
+		    }
+		    if (skip) {
+		      index3 += skip;
+		      skip = 0;
+		    }
+		  }
+		  return result.join("") + value.slice(start2);
+		}
+		
+		// node_modules/micromark-factory-space/index.js
+		function factorySpace(effects, ok3, type, max) {
+		  const limit = max ? max - 1 : Infinity;
+		  let size = 0;
+		  return start2;
+		  function start2(code4) {
+		    if (markdownSpace(code4)) {
+		      effects.enter(type);
+		      return prefix(code4);
+		    }
+		    return ok3(code4);
+		  }
+		  function prefix(code4) {
+		    if (markdownSpace(code4) && size++ < limit) {
+		      effects.consume(code4);
+		      return prefix;
+		    }
+		    effects.exit(type);
+		    return ok3(code4);
+		  }
+		}
+		function factorySpaceMinMax(effects, ok3, nok, type, min, max) {
+		  let size = 0;
+		  return start2;
+		  function start2(code4) {
+		    if (max > 0 && markdownSpace(code4)) {
+		      effects.enter(type);
+		      return prefix(code4);
+		    }
+		    return after(code4);
+		  }
+		  function prefix(code4) {
+		    if (markdownSpace(code4) && size < max) {
+		      effects.consume(code4);
+		      size++;
+		      return prefix;
+		    }
+		    effects.exit(type);
+		    return after(code4);
+		  }
+		  function after(code4) {
+		    return size >= min ? ok3(code4) : nok(code4);
+		  }
+		}
+		
+		// node_modules/micromark/lib/initialize/content.js
+		var content = {
+		  tokenize: initializeContent
+		};
+		function initializeContent(effects) {
+		  const contentStart = effects.attempt(this.parser.constructs.contentInitial, afterContentStartConstruct, paragraphInitial);
+		  let previous3;
+		  return contentStart;
+		  function afterContentStartConstruct(code4) {
+		    if (code4 === null) {
+		      effects.consume(code4);
+		      return;
+		    }
+		    effects.enter("lineEnding");
+		    effects.consume(code4);
+		    effects.exit("lineEnding");
+		    return factorySpace(effects, contentStart, "linePrefix");
+		  }
+		  function paragraphInitial(code4) {
+		    effects.enter("paragraph");
+		    return lineStart(code4);
+		  }
+		  function lineStart(code4) {
+		    const token = effects.enter("chunkText", {
+		      contentType: "text",
+		      previous: previous3
+		    });
+		    if (previous3) {
+		      previous3.next = token;
+		    }
+		    previous3 = token;
+		    return data(code4);
+		  }
+		  function data(code4) {
+		    if (code4 === null) {
+		      effects.exit("chunkText");
+		      effects.exit("paragraph");
+		      effects.consume(code4);
+		      return;
+		    }
+		    if (markdownLineEnding(code4)) {
+		      effects.consume(code4);
+		      effects.exit("chunkText");
+		      return lineStart;
+		    }
+		    effects.consume(code4);
+		    return data;
+		  }
+		}
+		
+		// node_modules/micromark-util-edit-map/index.js
+		var EditMap = class {
+		  /**
+		   * Create a new edit map.
+		   *
+		   * @returns
+		   *   New instance.
+		   */
+		  constructor() {
+		    this.index = /* @__PURE__ */ new Map();
+		    this.map = [];
+		  }
+		  /**
+		   * Create an edit: a remove and/or add at a certain place.
+		   *
+		   * @param {number} index
+		   *   Index at which to apply the edit.
+		   * @param {number} remove
+		   *   Count of items to remove at the index.
+		   * @param {Array<Event>} add
+		   *   Items to add at the index.
+		   * @returns {undefined}
+		   *   Nothing.
+		   */
+		  add(index3, remove, add) {
+		    addImplementation(this, index3, remove, add, false);
+		  }
+		  /**
+		   * Create an edit: but insert `add` before existing additions, instead of
+		   * after them.
+		   *
+		   * @param {number} index
+		   *   Index at which to apply the edit.
+		   * @param {number} remove
+		   *   Count of items to remove at the index.
+		   * @param {Array<Event>} add
+		   *   Items to add at the index.
+		   * @returns {undefined}
+		   *   Nothing.
+		   */
+		  addBefore(index3, remove, add) {
+		    addImplementation(this, index3, remove, add, true);
+		  }
+		  /**
+		   * Done, change the events.
+		   *
+		   * @param {Array<Event>} events
+		   *   List of events to apply the edits to.
+		   * @returns {undefined}
+		   *   Nothing.
+		   */
+		  consume(events) {
+		    this.map.sort(function(a, b) {
+		      return a[0] - b[0];
+		    });
+		    if (this.map.length === 0) {
+		      return;
+		    }
+		    let index3 = this.map.length;
+		    const vecs = [];
+		    while (index3 > 0) {
+		      index3 -= 1;
+		      vecs.push(events.slice(this.map[index3][0] + this.map[index3][1]), this.map[index3][2]);
+		      events.length = this.map[index3][0];
+		    }
+		    vecs.push(events.slice());
+		    events.length = 0;
+		    let slice = vecs.pop();
+		    while (slice) {
+		      for (const element3 of slice) {
+		        events.push(element3);
+		      }
+		      slice = vecs.pop();
+		    }
+		    this.map.length = 0;
+		    this.index.clear();
+		  }
+		};
+		function addImplementation(editMap, at, remove, add, before) {
+		  if (remove === 0 && add.length === 0) {
+		    return;
+		  }
+		  const existing = editMap.index.get(at);
+		  if (existing) {
+		    existing[1] += remove;
+		    if (before) {
+		      add.push(...existing[2]);
+		      existing[2] = add;
+		    } else {
+		      existing[2].push(...add);
+		    }
+		    return;
+		  }
+		  const change = [at, remove, add];
+		  editMap.map.push(change);
+		  editMap.index.set(at, change);
+		}
+		
+		// node_modules/micromark/lib/initialize/document.js
+		var document2 = {
+		  tokenize: initializeDocument
+		};
+		var containerConstruct = {
+		  tokenize: tokenizeContainer
+		};
+		function initializeDocument(effects) {
+		  const self2 = this;
+		  const stack = [];
+		  let continued = 0;
+		  let childFlow;
+		  let childToken;
+		  let lineStartOffset;
+		  return start2;
+		  function start2(code4) {
+		    if (continued < stack.length) {
+		      const item = stack[continued];
+		      self2.containerState = item[1];
+		      return effects.attempt(item[0].continuation, documentContinue, checkNewContainers)(code4);
+		    }
+		    return checkNewContainers(code4);
+		  }
+		  function documentContinue(code4) {
+		    continued++;
+		    if (self2.containerState._closeFlow) {
+		      self2.containerState._closeFlow = void 0;
+		      if (childFlow) {
+		        closeFlow();
+		      }
+		      const indexBeforeExits = self2.events.length;
+		      let indexBeforeFlow = indexBeforeExits;
+		      let point4;
+		      while (indexBeforeFlow--) {
+		        if (self2.events[indexBeforeFlow][0] === "exit" && self2.events[indexBeforeFlow][1].type === "chunkFlow") {
+		          point4 = self2.events[indexBeforeFlow][1].end;
+		          break;
+		        }
+		      }
+		      exitContainers(continued);
+		      let index3 = indexBeforeExits;
+		      while (index3 < self2.events.length) {
+		        self2.events[index3][1].end = {
+		          ...point4
+		        };
+		        index3++;
+		      }
+		      const editMap = new EditMap();
+		      editMap.add(indexBeforeFlow + 1, 0, self2.events.slice(indexBeforeExits));
+		      editMap.add(indexBeforeExits, index3 - indexBeforeExits, []);
+		      editMap.consume(self2.events);
+		      return checkNewContainers(code4);
+		    }
+		    return start2(code4);
+		  }
+		  function checkNewContainers(code4) {
+		    if (continued === stack.length) {
+		      if (!childFlow) {
+		        return documentContinued(code4);
+		      }
+		      if (childFlow.currentConstruct && childFlow.currentConstruct.concrete) {
+		        return flowStart(code4);
+		      }
+		      self2.interrupt = Boolean(childFlow.currentConstruct && !childFlow._gfmTableDynamicInterruptHack);
+		    }
+		    self2.containerState = {};
+		    return effects.check(containerConstruct, thereIsANewContainer, thereIsNoNewContainer)(code4);
+		  }
+		  function thereIsANewContainer(code4) {
+		    if (childFlow) {
+		      closeFlow();
+		    }
+		    exitContainers(continued);
+		    return documentContinued(code4);
+		  }
+		  function thereIsNoNewContainer(code4) {
+		    self2.parser.lazy[self2.now().line] = continued !== stack.length;
+		    lineStartOffset = self2.now().offset;
+		    return flowStart(code4);
+		  }
+		  function documentContinued(code4) {
+		    self2.containerState = {};
+		    return effects.attempt(containerConstruct, containerContinue, flowStart)(code4);
+		  }
+		  function containerContinue(code4) {
+		    continued++;
+		    stack.push([self2.currentConstruct, self2.containerState]);
+		    return documentContinued(code4);
+		  }
+		  function flowStart(code4) {
+		    if (code4 === null) {
+		      if (childFlow) {
+		        closeFlow();
+		      }
+		      exitContainers(0);
+		      effects.consume(code4);
+		      return;
+		    }
+		    childFlow = childFlow || self2.parser.flow(self2.now());
+		    effects.enter("chunkFlow", {
+		      _tokenizer: childFlow,
+		      contentType: "flow",
+		      previous: childToken
+		    });
+		    return flowContinue(code4);
+		  }
+		  function flowContinue(code4) {
+		    if (code4 === null) {
+		      writeToChild(effects.exit("chunkFlow"), true);
+		      exitContainers(0);
+		      effects.consume(code4);
+		      return;
+		    }
+		    if (markdownLineEnding(code4)) {
+		      effects.consume(code4);
+		      writeToChild(effects.exit("chunkFlow"));
+		      continued = 0;
+		      self2.interrupt = void 0;
+		      return start2;
+		    }
+		    effects.consume(code4);
+		    return flowContinue;
+		  }
+		  function writeToChild(token, endOfFile) {
+		    const stream = self2.sliceStream(token);
+		    if (endOfFile) {
+		      stream.push(null);
+		    }
+		    token.previous = childToken;
+		    if (childToken) {
+		      childToken.next = token;
+		    }
+		    childToken = token;
+		    childFlow.defineSkip(token.start);
+		    childFlow.write(stream);
+		    if (self2.parser.lazy[token.start.line]) {
+		      let index3 = childFlow.events.length;
+		      while (index3--) {
+		        if (
+		          // The token starts before the line ending…
+		          childFlow.events[index3][1].start.offset < lineStartOffset && // …and either is not ended yet…
+		          (!childFlow.events[index3][1].end || // …or ends after it.
+		          childFlow.events[index3][1].end.offset > lineStartOffset)
+		        ) {
+		          return;
+		        }
+		      }
+		      const indexBeforeExits = self2.events.length;
+		      let indexBeforeFlow = indexBeforeExits;
+		      let seen;
+		      let point4;
+		      while (indexBeforeFlow--) {
+		        if (self2.events[indexBeforeFlow][0] === "exit" && self2.events[indexBeforeFlow][1].type === "chunkFlow") {
+		          if (seen) {
+		            point4 = self2.events[indexBeforeFlow][1].end;
+		            break;
+		          }
+		          seen = true;
+		        }
+		      }
+		      exitContainers(continued);
+		      index3 = indexBeforeExits;
+		      while (index3 < self2.events.length) {
+		        self2.events[index3][1].end = {
+		          ...point4
+		        };
+		        index3++;
+		      }
+		      const editMap = new EditMap();
+		      editMap.add(indexBeforeFlow + 1, 0, self2.events.slice(indexBeforeExits));
+		      editMap.add(indexBeforeExits, index3 - indexBeforeExits, []);
+		      editMap.consume(self2.events);
+		    }
+		  }
+		  function exitContainers(size) {
+		    let index3 = stack.length;
+		    while (index3-- > size) {
+		      const entry = stack[index3];
+		      self2.containerState = entry[1];
+		      entry[0].exit.call(self2, effects);
+		    }
+		    stack.length = size;
+		  }
+		  function closeFlow() {
+		    childFlow.write([null]);
+		    childToken = void 0;
+		    childFlow = void 0;
+		    self2.containerState._closeFlow = void 0;
+		  }
+		}
+		function tokenizeContainer(effects, ok3, nok) {
+		  return factorySpace(effects, effects.attempt(this.parser.constructs.document, ok3, nok), "linePrefix", this.parser.constructs.disable.null.includes("codeIndented") ? void 0 : 4);
+		}
+		
+		// node_modules/micromark-util-classify-character/index.js
+		function classifyCharacter(code4) {
+		  if (code4 === null || markdownLineEndingOrSpace(code4) || unicodeWhitespace(code4)) {
+		    return 1;
+		  }
+		  if (unicodePunctuation(code4)) {
+		    return 2;
+		  }
+		}
+		
+		// node_modules/micromark-util-resolve-all/index.js
+		function resolveAll(constructs2, events, context) {
+		  const called = [];
+		  let index3 = -1;
+		  while (++index3 < constructs2.length) {
+		    const resolve = constructs2[index3].resolveAll;
+		    if (resolve && !called.includes(resolve)) {
+		      events = resolve(events, context);
+		      called.push(resolve);
+		    }
+		  }
+		  return events;
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/attention.js
+		var attention = {
+		  name: "attention",
+		  resolveAll: resolveAllAttention,
+		  tokenize: tokenizeAttention
+		};
+		function resolveAllAttention(events, context) {
+		  let index3 = -1;
+		  let nextEvents;
+		  while (++index3 < events.length) {
+		    if (events[index3][0] === "enter" && events[index3][1].type === "attentionSequence" && events[index3][1]._close) {
+		      let open = index3;
+		      while (open--) {
+		        if (events[open][0] === "exit" && events[open][1].type === "attentionSequence" && events[open][1]._open && // If the markers are the same:
+		        context.sliceSerialize(events[open][1]).charCodeAt(0) === context.sliceSerialize(events[index3][1]).charCodeAt(0)) {
+		          if ((events[open][1]._close || events[index3][1]._open) && (events[index3][1].end.offset - events[index3][1].start.offset) % 3 && !((events[open][1].end.offset - events[open][1].start.offset + events[index3][1].end.offset - events[index3][1].start.offset) % 3)) {
+		            continue;
+		          }
+		          const use = events[open][1].end.offset - events[open][1].start.offset > 1 && events[index3][1].end.offset - events[index3][1].start.offset > 1 ? 2 : 1;
+		          const start2 = {
+		            ...events[open][1].end
+		          };
+		          const end = {
+		            ...events[index3][1].start
+		          };
+		          movePoint(start2, -use);
+		          movePoint(end, use);
+		          const openingSequence = {
+		            type: use > 1 ? "strongSequence" : "emphasisSequence",
+		            start: start2,
+		            end: {
+		              ...events[open][1].end
+		            }
+		          };
+		          const closingSequence = {
+		            type: use > 1 ? "strongSequence" : "emphasisSequence",
+		            start: {
+		              ...events[index3][1].start
+		            },
+		            end
+		          };
+		          const text7 = {
+		            type: use > 1 ? "strongText" : "emphasisText",
+		            start: {
+		              ...events[open][1].end
+		            },
+		            end: {
+		              ...events[index3][1].start
+		            }
+		          };
+		          const group = {
+		            type: use > 1 ? "strong" : "emphasis",
+		            start: {
+		              ...openingSequence.start
+		            },
+		            end: {
+		              ...closingSequence.end
+		            }
+		          };
+		          events[open][1].end = {
+		            ...openingSequence.start
+		          };
+		          events[index3][1].start = {
+		            ...closingSequence.end
+		          };
+		          nextEvents = [];
+		          if (events[open][1].end.offset - events[open][1].start.offset) {
+		            nextEvents = push(nextEvents, [["enter", events[open][1], context], ["exit", events[open][1], context]]);
+		          }
+		          nextEvents = push(nextEvents, [["enter", group, context], ["enter", openingSequence, context], ["exit", openingSequence, context], ["enter", text7, context]]);
+		          nextEvents = push(nextEvents, resolveAll(context.parser.constructs.insideSpan.null, events.slice(open + 1, index3), context));
+		          nextEvents = push(nextEvents, [["exit", text7, context], ["enter", closingSequence, context], ["exit", closingSequence, context], ["exit", group, context]]);
+		          let offset = 0;
+		          if (events[index3][1].end.offset - events[index3][1].start.offset) {
+		            offset = 2;
+		            nextEvents = push(nextEvents, [["enter", events[index3][1], context], ["exit", events[index3][1], context]]);
+		          }
+		          splice(events, open - 1, index3 - open + 3, nextEvents);
+		          index3 = open + nextEvents.length - offset - 2;
+		          break;
+		        }
+		      }
+		    }
+		  }
+		  index3 = -1;
+		  while (++index3 < events.length) {
+		    if (events[index3][1].type === "attentionSequence") {
+		      events[index3][1].type = "data";
+		    }
+		  }
+		  return events;
+		}
+		function tokenizeAttention(effects, ok3) {
+		  const attentionMarkers2 = this.parser.constructs.attentionMarkers.null;
+		  const previous3 = this.previous;
+		  const before = classifyCharacter(previous3);
+		  let marker;
+		  return start2;
+		  function start2(code4) {
+		    marker = code4;
+		    effects.enter("attentionSequence");
+		    return inside(code4);
+		  }
+		  function inside(code4) {
+		    if (code4 === marker) {
+		      effects.consume(code4);
+		      return inside;
+		    }
+		    const token = effects.exit("attentionSequence");
+		    const after = classifyCharacter(code4);
+		    const open = !after || after === 2 && before || attentionMarkers2.includes(code4) && code4 !== 42 && code4 !== 95;
+		    const close = !before || before === 2 && after || attentionMarkers2.includes(previous3) && previous3 !== 42 && previous3 !== 95;
+		    token._open = Boolean(marker === 42 ? open : open && (before || !close));
+		    token._close = Boolean(marker === 42 ? close : close && (after || !open));
+		    return ok3(code4);
+		  }
+		}
+		function movePoint(point4, offset) {
+		  point4.column += offset;
+		  point4.offset += offset;
+		  point4._bufferIndex += offset;
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/autolink.js
+		var autolink = {
+		  name: "autolink",
+		  tokenize: tokenizeAutolink
+		};
+		function tokenizeAutolink(effects, ok3, nok) {
+		  let size = 0;
+		  return start2;
+		  function start2(code4) {
+		    effects.enter("autolink");
+		    effects.enter("autolinkMarker");
+		    effects.consume(code4);
+		    effects.exit("autolinkMarker");
+		    effects.enter("autolinkProtocol");
+		    return open;
+		  }
+		  function open(code4) {
+		    if (asciiAlpha(code4)) {
+		      effects.consume(code4);
+		      return schemeOrEmailAtext;
+		    }
+		    if (code4 === 64) {
+		      return nok(code4);
+		    }
+		    return emailAtext(code4);
+		  }
+		  function schemeOrEmailAtext(code4) {
+		    if (code4 === 43 || code4 === 45 || code4 === 46 || asciiAlphanumeric(code4)) {
+		      size = 1;
+		      return schemeInsideOrEmailAtext(code4);
+		    }
+		    return emailAtext(code4);
+		  }
+		  function schemeInsideOrEmailAtext(code4) {
+		    if (code4 === 58) {
+		      effects.consume(code4);
+		      size = 0;
+		      return urlInside;
+		    }
+		    if ((code4 === 43 || code4 === 45 || code4 === 46 || asciiAlphanumeric(code4)) && size++ < 32) {
+		      effects.consume(code4);
+		      return schemeInsideOrEmailAtext;
+		    }
+		    size = 0;
+		    return emailAtext(code4);
+		  }
+		  function urlInside(code4) {
+		    if (code4 === 62) {
+		      effects.exit("autolinkProtocol");
+		      effects.enter("autolinkMarker");
+		      effects.consume(code4);
+		      effects.exit("autolinkMarker");
+		      effects.exit("autolink");
+		      return ok3;
+		    }
+		    if (code4 === null || code4 === 32 || code4 === 60 || asciiControl(code4)) {
+		      return nok(code4);
+		    }
+		    effects.consume(code4);
+		    return urlInside;
+		  }
+		  function emailAtext(code4) {
+		    if (code4 === 64) {
+		      effects.consume(code4);
+		      return emailAtSignOrDot;
+		    }
+		    if (asciiAtext(code4)) {
+		      effects.consume(code4);
+		      return emailAtext;
+		    }
+		    return nok(code4);
+		  }
+		  function emailAtSignOrDot(code4) {
+		    return asciiAlphanumeric(code4) ? emailLabel(code4) : nok(code4);
+		  }
+		  function emailLabel(code4) {
+		    if (code4 === 46) {
+		      effects.consume(code4);
+		      size = 0;
+		      return emailAtSignOrDot;
+		    }
+		    if (code4 === 62) {
+		      effects.exit("autolinkProtocol").type = "autolinkEmail";
+		      effects.enter("autolinkMarker");
+		      effects.consume(code4);
+		      effects.exit("autolinkMarker");
+		      effects.exit("autolink");
+		      return ok3;
+		    }
+		    return emailValue(code4);
+		  }
+		  function emailValue(code4) {
+		    if ((code4 === 45 || asciiAlphanumeric(code4)) && size++ < 63) {
+		      const next = code4 === 45 ? emailValue : emailLabel;
+		      effects.consume(code4);
+		      return next;
+		    }
+		    return nok(code4);
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/blank-line.js
+		var blankLine = {
+		  partial: true,
+		  tokenize: tokenizeBlankLine
+		};
+		function tokenizeBlankLine(effects, ok3, nok) {
+		  return start2;
+		  function start2(code4) {
+		    return markdownSpace(code4) ? factorySpace(effects, after, "linePrefix")(code4) : after(code4);
+		  }
+		  function after(code4) {
+		    return code4 === null || markdownLineEnding(code4) ? ok3(code4) : nok(code4);
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/block-quote.js
+		var blockQuote = {
+		  continuation: {
+		    tokenize: tokenizeBlockQuoteContinuation
+		  },
+		  exit,
+		  name: "blockQuote",
+		  tokenize: tokenizeBlockQuoteStart
+		};
+		function tokenizeBlockQuoteStart(effects, ok3, nok) {
+		  const self2 = this;
+		  return start2;
+		  function start2(code4) {
+		    if (code4 === 62) {
+		      const state = self2.containerState;
+		      if (!state.open) {
+		        effects.enter("blockQuote", {
+		          _container: true
+		        });
+		        state.open = true;
+		      }
+		      effects.enter("blockQuotePrefix");
+		      effects.enter("blockQuoteMarker");
+		      effects.consume(code4);
+		      effects.exit("blockQuoteMarker");
+		      return after;
+		    }
+		    return nok(code4);
+		  }
+		  function after(code4) {
+		    if (markdownSpace(code4)) {
+		      effects.enter("blockQuotePrefixWhitespace");
+		      effects.consume(code4);
+		      effects.exit("blockQuotePrefixWhitespace");
+		      effects.exit("blockQuotePrefix");
+		      return ok3;
+		    }
+		    effects.exit("blockQuotePrefix");
+		    return ok3(code4);
+		  }
+		}
+		function tokenizeBlockQuoteContinuation(effects, ok3, nok) {
+		  const self2 = this;
+		  return contStart;
+		  function contStart(code4) {
+		    if (markdownSpace(code4)) {
+		      return factorySpace(effects, contBefore, "linePrefix", self2.parser.constructs.disable.null.includes("codeIndented") ? void 0 : 4)(code4);
+		    }
+		    return contBefore(code4);
+		  }
+		  function contBefore(code4) {
+		    return effects.attempt(blockQuote, ok3, nok)(code4);
+		  }
+		}
+		function exit(effects) {
+		  effects.exit("blockQuote");
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/character-escape.js
+		var characterEscape = {
+		  name: "characterEscape",
+		  tokenize: tokenizeCharacterEscape
+		};
+		function tokenizeCharacterEscape(effects, ok3, nok) {
+		  return start2;
+		  function start2(code4) {
+		    effects.enter("characterEscape");
+		    effects.enter("escapeMarker");
+		    effects.consume(code4);
+		    effects.exit("escapeMarker");
+		    return inside;
+		  }
+		  function inside(code4) {
+		    if (asciiPunctuation(code4)) {
+		      effects.enter("characterEscapeValue");
+		      effects.consume(code4);
+		      effects.exit("characterEscapeValue");
+		      effects.exit("characterEscape");
+		      return ok3;
+		    }
+		    return nok(code4);
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/character-reference.js
+		var characterReference = {
+		  name: "characterReference",
+		  tokenize: tokenizeCharacterReference
+		};
+		function tokenizeCharacterReference(effects, ok3, nok) {
+		  const self2 = this;
+		  let size = 0;
+		  let max;
+		  let test;
+		  return start2;
+		  function start2(code4) {
+		    effects.enter("characterReference");
+		    effects.enter("characterReferenceMarker");
+		    effects.consume(code4);
+		    effects.exit("characterReferenceMarker");
+		    return open;
+		  }
+		  function open(code4) {
+		    if (code4 === 35) {
+		      effects.enter("characterReferenceMarkerNumeric");
+		      effects.consume(code4);
+		      effects.exit("characterReferenceMarkerNumeric");
+		      return numeric;
+		    }
+		    effects.enter("characterReferenceValue");
+		    max = 31;
+		    test = asciiAlphanumeric;
+		    return value(code4);
+		  }
+		  function numeric(code4) {
+		    if (code4 === 88 || code4 === 120) {
+		      effects.enter("characterReferenceMarkerHexadecimal");
+		      effects.consume(code4);
+		      effects.exit("characterReferenceMarkerHexadecimal");
+		      effects.enter("characterReferenceValue");
+		      max = 6;
+		      test = asciiHexDigit;
+		      return value;
+		    }
+		    effects.enter("characterReferenceValue");
+		    max = 7;
+		    test = asciiDigit;
+		    return value(code4);
+		  }
+		  function value(code4) {
+		    if (code4 === 59 && size) {
+		      const token = effects.exit("characterReferenceValue");
+		      if (test === asciiAlphanumeric && !decodeNamedCharacterReference(self2.sliceSerialize(token))) {
+		        return nok(code4);
+		      }
+		      effects.enter("characterReferenceMarker");
+		      effects.consume(code4);
+		      effects.exit("characterReferenceMarker");
+		      effects.exit("characterReference");
+		      return ok3;
+		    }
+		    if (test(code4) && size++ < max) {
+		      effects.consume(code4);
+		      return value;
+		    }
+		    return nok(code4);
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/partial-non-lazy-continuation.js
+		var nonLazyContinuation = {
+		  partial: true,
+		  tokenize: tokenizeNonLazyContinuation
+		};
+		function tokenizeNonLazyContinuation(effects, ok3, nok) {
+		  const self2 = this;
+		  return start2;
+		  function start2(code4) {
+		    if (code4 === null) {
+		      return nok(code4);
+		    }
+		    effects.enter("lineEnding");
+		    effects.consume(code4);
+		    effects.exit("lineEnding");
+		    return after;
+		  }
+		  function after(code4) {
+		    return self2.parser.lazy[self2.now().line] ? nok(code4) : ok3(code4);
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/code-fenced.js
+		var codeFenced = {
+		  concrete: true,
+		  name: "codeFenced",
+		  tokenize: tokenizeCodeFenced
+		};
+		function tokenizeCodeFenced(effects, ok3, nok) {
+		  const self2 = this;
+		  const closeStart = {
+		    partial: true,
+		    tokenize: tokenizeCloseStart
+		  };
+		  let initialPrefix = 0;
+		  let sizeOpen = 0;
+		  let marker;
+		  return start2;
+		  function start2(code4) {
+		    return beforeSequenceOpen(code4);
+		  }
+		  function beforeSequenceOpen(code4) {
+		    const tail = self2.events[self2.events.length - 1];
+		    initialPrefix = tail && tail[1].type === "linePrefix" ? tail[2].sliceSerialize(tail[1], true).length : 0;
+		    marker = code4;
+		    effects.enter("codeFenced");
+		    effects.enter("codeFencedFence");
+		    effects.enter("codeFencedFenceSequence");
+		    return sequenceOpen(code4);
+		  }
+		  function sequenceOpen(code4) {
+		    if (code4 === marker) {
+		      sizeOpen++;
+		      effects.consume(code4);
+		      return sequenceOpen;
+		    }
+		    if (sizeOpen < 3) {
+		      return nok(code4);
+		    }
+		    effects.exit("codeFencedFenceSequence");
+		    return markdownSpace(code4) ? factorySpace(effects, infoBefore, "whitespace")(code4) : infoBefore(code4);
+		  }
+		  function infoBefore(code4) {
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      effects.exit("codeFencedFence");
+		      return self2.interrupt ? ok3(code4) : effects.check(nonLazyContinuation, atNonLazyBreak, after)(code4);
+		    }
+		    effects.enter("codeFencedFenceInfo");
+		    effects.enter("chunkString", {
+		      contentType: "string"
+		    });
+		    return info(code4);
+		  }
+		  function info(code4) {
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      effects.exit("chunkString");
+		      effects.exit("codeFencedFenceInfo");
+		      return infoBefore(code4);
+		    }
+		    if (markdownSpace(code4)) {
+		      effects.exit("chunkString");
+		      effects.exit("codeFencedFenceInfo");
+		      return factorySpace(effects, metaBefore, "whitespace")(code4);
+		    }
+		    if (code4 === 96 && code4 === marker) {
+		      return nok(code4);
+		    }
+		    effects.consume(code4);
+		    return info;
+		  }
+		  function metaBefore(code4) {
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      return infoBefore(code4);
+		    }
+		    effects.enter("codeFencedFenceMeta");
+		    effects.enter("chunkString", {
+		      contentType: "string"
+		    });
+		    return meta(code4);
+		  }
+		  function meta(code4) {
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      effects.exit("chunkString");
+		      effects.exit("codeFencedFenceMeta");
+		      return infoBefore(code4);
+		    }
+		    if (code4 === 96 && code4 === marker) {
+		      return nok(code4);
+		    }
+		    effects.consume(code4);
+		    return meta;
+		  }
+		  function atNonLazyBreak(code4) {
+		    return effects.attempt(closeStart, after, contentBefore)(code4);
+		  }
+		  function contentBefore(code4) {
+		    effects.enter("lineEnding");
+		    effects.consume(code4);
+		    effects.exit("lineEnding");
+		    return contentStart;
+		  }
+		  function contentStart(code4) {
+		    return initialPrefix > 0 && markdownSpace(code4) ? factorySpace(effects, beforeContentChunk, "linePrefix", initialPrefix + 1)(code4) : beforeContentChunk(code4);
+		  }
+		  function beforeContentChunk(code4) {
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      return effects.check(nonLazyContinuation, atNonLazyBreak, after)(code4);
+		    }
+		    effects.enter("codeFlowValue");
+		    return contentChunk(code4);
+		  }
+		  function contentChunk(code4) {
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      effects.exit("codeFlowValue");
+		      return beforeContentChunk(code4);
+		    }
+		    effects.consume(code4);
+		    return contentChunk;
+		  }
+		  function after(code4) {
+		    effects.exit("codeFenced");
+		    return ok3(code4);
+		  }
+		  function tokenizeCloseStart(effects2, ok4, nok2) {
+		    let size = 0;
+		    return startBefore;
+		    function startBefore(code4) {
+		      effects2.enter("lineEnding");
+		      effects2.consume(code4);
+		      effects2.exit("lineEnding");
+		      return start3;
+		    }
+		    function start3(code4) {
+		      effects2.enter("codeFencedFence");
+		      return markdownSpace(code4) ? factorySpace(effects2, beforeSequenceClose, "linePrefix", self2.parser.constructs.disable.null.includes("codeIndented") ? void 0 : 4)(code4) : beforeSequenceClose(code4);
+		    }
+		    function beforeSequenceClose(code4) {
+		      if (code4 === marker) {
+		        effects2.enter("codeFencedFenceSequence");
+		        return sequenceClose(code4);
+		      }
+		      return nok2(code4);
+		    }
+		    function sequenceClose(code4) {
+		      if (code4 === marker) {
+		        size++;
+		        effects2.consume(code4);
+		        return sequenceClose;
+		      }
+		      if (size >= sizeOpen) {
+		        effects2.exit("codeFencedFenceSequence");
+		        return markdownSpace(code4) ? factorySpace(effects2, sequenceCloseAfter, "whitespace")(code4) : sequenceCloseAfter(code4);
+		      }
+		      return nok2(code4);
+		    }
+		    function sequenceCloseAfter(code4) {
+		      if (code4 === null || markdownLineEnding(code4)) {
+		        effects2.exit("codeFencedFence");
+		        return ok4(code4);
+		      }
+		      return nok2(code4);
+		    }
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/code-indented.js
+		var codeIndented = {
+		  name: "codeIndented",
+		  tokenize: tokenizeCodeIndented
+		};
+		var furtherStart = {
+		  partial: true,
+		  tokenize: tokenizeFurtherStart
+		};
+		function tokenizeCodeIndented(effects, ok3, nok) {
+		  return start2;
+		  function start2(code4) {
+		    effects.enter("codeIndented");
+		    return factorySpaceMinMax(effects, atBreak, nok, "linePrefix", 4, 4)(code4);
+		  }
+		  function atBreak(code4) {
+		    if (code4 === null) {
+		      return after(code4);
+		    }
+		    if (markdownLineEnding(code4)) {
+		      return effects.attempt(furtherStart, atBreak, after)(code4);
+		    }
+		    effects.enter("codeFlowValue");
+		    return inside(code4);
+		  }
+		  function inside(code4) {
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      effects.exit("codeFlowValue");
+		      return atBreak(code4);
+		    }
+		    effects.consume(code4);
+		    return inside;
+		  }
+		  function after(code4) {
+		    effects.exit("codeIndented");
+		    return ok3(code4);
+		  }
+		}
+		function tokenizeFurtherStart(effects, ok3, nok) {
+		  const self2 = this;
+		  return furtherStart2;
+		  function furtherStart2(code4) {
+		    if (self2.parser.lazy[self2.now().line]) {
+		      return nok(code4);
+		    }
+		    if (markdownLineEnding(code4)) {
+		      effects.enter("lineEnding");
+		      effects.consume(code4);
+		      effects.exit("lineEnding");
+		      return furtherStart2;
+		    }
+		    return factorySpaceMinMax(effects, ok3, onNotEnoughPrefix, "linePrefix", 4, 4)(code4);
+		  }
+		  function onNotEnoughPrefix(code4) {
+		    return markdownLineEnding(code4) ? furtherStart2(code4) : nok(code4);
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/code-text.js
+		var codeText = {
+		  name: "codeText",
+		  previous,
+		  resolve: resolveCodeText,
+		  tokenize: tokenizeCodeText
+		};
+		function resolveCodeText(events) {
+		  let tailExitIndex = events.length - 4;
+		  let headEnterIndex = 3;
+		  let index3;
+		  let enter;
+		  if ((events[headEnterIndex][1].type === "lineEnding" || events[headEnterIndex][1].type === "space") && (events[tailExitIndex][1].type === "lineEnding" || events[tailExitIndex][1].type === "space")) {
+		    index3 = headEnterIndex;
+		    while (++index3 < tailExitIndex) {
+		      if (events[index3][1].type === "codeTextData") {
+		        events[headEnterIndex][1].type = "codeTextPadding";
+		        events[tailExitIndex][1].type = "codeTextPadding";
+		        headEnterIndex += 2;
+		        tailExitIndex -= 2;
+		        break;
+		      }
+		    }
+		  }
+		  index3 = headEnterIndex - 1;
+		  tailExitIndex++;
+		  while (++index3 <= tailExitIndex) {
+		    if (enter === void 0) {
+		      if (index3 !== tailExitIndex && events[index3][1].type !== "lineEnding") {
+		        enter = index3;
+		      }
+		    } else if (index3 === tailExitIndex || events[index3][1].type === "lineEnding") {
+		      events[enter][1].type = "codeTextData";
+		      if (index3 !== enter + 2) {
+		        events[enter][1].end = events[index3 - 1][1].end;
+		        events.splice(enter + 2, index3 - enter - 2);
+		        tailExitIndex -= index3 - enter - 2;
+		        index3 = enter + 2;
+		      }
+		      enter = void 0;
+		    }
+		  }
+		  return events;
+		}
+		function previous(code4) {
+		  return code4 !== 96 || this.events[this.events.length - 1][1].type === "characterEscape";
+		}
+		function tokenizeCodeText(effects, ok3, nok) {
+		  const self2 = this;
+		  let sizeOpen = 0;
+		  let size;
+		  let token;
+		  return start2;
+		  function start2(code4) {
+		    effects.enter("codeText");
+		    effects.enter("codeTextSequence");
+		    return sequenceOpen(code4);
+		  }
+		  function sequenceOpen(code4) {
+		    if (code4 === 96) {
+		      effects.consume(code4);
+		      sizeOpen++;
+		      return sequenceOpen;
+		    }
+		    effects.exit("codeTextSequence");
+		    return between(code4);
+		  }
+		  function between(code4) {
+		    if (code4 === null) {
+		      return nok(code4);
+		    }
+		    if (code4 === 32) {
+		      effects.enter("space");
+		      effects.consume(code4);
+		      effects.exit("space");
+		      return between;
+		    }
+		    if (code4 === 96) {
+		      token = effects.enter("codeTextSequence");
+		      size = 0;
+		      return sequenceClose(code4);
+		    }
+		    if (markdownLineEnding(code4)) {
+		      effects.enter("lineEnding");
+		      effects.consume(code4);
+		      effects.exit("lineEnding");
+		      return between;
+		    }
+		    effects.enter("codeTextData");
+		    return data(code4);
+		  }
+		  function data(code4) {
+		    if (code4 === null || code4 === 32 || code4 === 96 || markdownLineEnding(code4)) {
+		      effects.exit("codeTextData");
+		      return between(code4);
+		    }
+		    effects.consume(code4);
+		    return data;
+		  }
+		  function sequenceClose(code4) {
+		    if (code4 === 96) {
+		      effects.consume(code4);
+		      size++;
+		      return sequenceClose;
+		    }
+		    if (size === sizeOpen) {
+		      effects.exit("codeTextSequence");
+		      effects.exit("codeText");
+		      return ok3(code4);
+		    }
+		    token.type = "codeTextData";
+		    return data(code4);
+		  }
+		}
+		
+		// node_modules/micromark-util-subtokenize/lib/splice-buffer.js
+		var SpliceBuffer = class {
+		  /**
+		   * @param {ReadonlyArray<T> | null | undefined} [initial]
+		   *   Initial items (optional).
+		   * @returns
+		   *   Splice buffer.
+		   */
+		  constructor(initial) {
+		    this.left = initial ? [...initial] : [];
+		    this.right = [];
+		  }
+		  /**
+		   * Array access;
+		   * does not move the cursor.
+		   *
+		   * @param {number} index
+		   *   Index.
+		   * @return {T}
+		   *   Item.
+		   */
+		  get(index3) {
+		    if (index3 < 0 || index3 >= this.left.length + this.right.length) {
+		      throw new RangeError("Cannot access index `" + index3 + "` in a splice buffer of size `" + (this.left.length + this.right.length) + "`");
+		    }
+		    if (index3 < this.left.length) return this.left[index3];
+		    return this.right[this.right.length - index3 + this.left.length - 1];
+		  }
+		  /**
+		   * The length of the splice buffer, one greater than the largest index in the
+		   * array.
+		   */
+		  get length() {
+		    return this.left.length + this.right.length;
+		  }
+		  /**
+		   * Remove and return `list[0]`;
+		   * moves the cursor to `0`.
+		   *
+		   * @returns {T | undefined}
+		   *   Item, optional.
+		   */
+		  shift() {
+		    this.setCursor(0);
+		    return this.right.pop();
+		  }
+		  /**
+		   * Slice the buffer to get an array;
+		   * does not move the cursor.
+		   *
+		   * @param {number} start
+		   *   Start.
+		   * @param {number | null | undefined} [end]
+		   *   End (optional).
+		   * @returns {Array<T>}
+		   *   Array of items.
+		   */
+		  slice(start2, end) {
+		    const stop = end === null || end === void 0 ? Number.POSITIVE_INFINITY : end;
+		    if (stop < this.left.length) {
+		      return this.left.slice(start2, stop);
+		    }
+		    if (start2 > this.left.length) {
+		      return this.right.slice(this.right.length - stop + this.left.length, this.right.length - start2 + this.left.length).reverse();
+		    }
+		    return this.left.slice(start2).concat(this.right.slice(this.right.length - stop + this.left.length).reverse());
+		  }
+		  /**
+		   * Mimics the behavior of Array.prototype.splice() except for the change of
+		   * interface necessary to avoid segfaults when patching in very large arrays.
+		   *
+		   * This operation moves cursor is moved to `start` and results in the cursor
+		   * placed after any inserted items.
+		   *
+		   * @param {number} start
+		   *   Start;
+		   *   zero-based index at which to start changing the array;
+		   *   negative numbers count backwards from the end of the array and values
+		   *   that are out-of bounds are clamped to the appropriate end of the array.
+		   * @param {number | null | undefined} [deleteCount=0]
+		   *   Delete count (default: `0`);
+		   *   maximum number of elements to delete, starting from start.
+		   * @param {Array<T> | null | undefined} [items=[]]
+		   *   Items to include in place of the deleted items (default: `[]`).
+		   * @return {Array<T>}
+		   *   Any removed items.
+		   */
+		  splice(start2, deleteCount, items) {
+		    const count = deleteCount || 0;
+		    this.setCursor(Math.trunc(start2));
+		    const removed = this.right.splice(this.right.length - count, Number.POSITIVE_INFINITY);
+		    if (items) chunkedPush(this.left, items);
+		    return removed.reverse();
+		  }
+		  /**
+		   * Remove and return the highest-numbered item in the array, so
+		   * `list[list.length - 1]`;
+		   * Moves the cursor to `length`.
+		   *
+		   * @returns {T | undefined}
+		   *   Item, optional.
+		   */
+		  pop() {
+		    this.setCursor(Number.POSITIVE_INFINITY);
+		    return this.left.pop();
+		  }
+		  /**
+		   * Inserts a single item to the high-numbered side of the array;
+		   * moves the cursor to `length`.
+		   *
+		   * @param {T} item
+		   *   Item.
+		   * @returns {undefined}
+		   *   Nothing.
+		   */
+		  push(item) {
+		    this.setCursor(Number.POSITIVE_INFINITY);
+		    this.left.push(item);
+		  }
+		  /**
+		   * Inserts many items to the high-numbered side of the array.
+		   * Moves the cursor to `length`.
+		   *
+		   * @param {Array<T>} items
+		   *   Items.
+		   * @returns {undefined}
+		   *   Nothing.
+		   */
+		  pushMany(items) {
+		    this.setCursor(Number.POSITIVE_INFINITY);
+		    chunkedPush(this.left, items);
+		  }
+		  /**
+		   * Inserts a single item to the low-numbered side of the array;
+		   * Moves the cursor to `0`.
+		   *
+		   * @param {T} item
+		   *   Item.
+		   * @returns {undefined}
+		   *   Nothing.
+		   */
+		  unshift(item) {
+		    this.setCursor(0);
+		    this.right.push(item);
+		  }
+		  /**
+		   * Inserts many items to the low-numbered side of the array;
+		   * moves the cursor to `0`.
+		   *
+		   * @param {Array<T>} items
+		   *   Items.
+		   * @returns {undefined}
+		   *   Nothing.
+		   */
+		  unshiftMany(items) {
+		    this.setCursor(0);
+		    chunkedPush(this.right, items.reverse());
+		  }
+		  /**
+		   * Move the cursor to a specific position in the array. Requires
+		   * time proportional to the distance moved.
+		   *
+		   * If `n < 0`, the cursor will end up at the beginning.
+		   * If `n > length`, the cursor will end up at the end.
+		   *
+		   * @param {number} n
+		   *   Position.
+		   * @return {undefined}
+		   *   Nothing.
+		   */
+		  setCursor(n) {
+		    if (n === this.left.length || n > this.left.length && this.right.length === 0 || n < 0 && this.left.length === 0) return;
+		    if (n < this.left.length) {
+		      const removed = this.left.splice(n, Number.POSITIVE_INFINITY);
+		      chunkedPush(this.right, removed.reverse());
+		    } else {
+		      const removed = this.right.splice(this.left.length + this.right.length - n, Number.POSITIVE_INFINITY);
+		      chunkedPush(this.left, removed.reverse());
+		    }
+		  }
+		};
+		function chunkedPush(list4, right) {
+		  let chunkStart = 0;
+		  if (right.length < 1e4) {
+		    list4.push(...right);
+		  } else {
+		    while (chunkStart < right.length) {
+		      list4.push(...right.slice(chunkStart, chunkStart + 1e4));
+		      chunkStart += 1e4;
+		    }
+		  }
+		}
+		
+		// node_modules/micromark-util-subtokenize/index.js
+		function subtokenize(eventsArray) {
+		  const jumps = {};
+		  let index3 = -1;
+		  let event;
+		  let lineIndex;
+		  let otherIndex;
+		  let otherEvent;
+		  let parameters;
+		  let subevents;
+		  let more;
+		  const events = new SpliceBuffer(eventsArray);
+		  while (++index3 < events.length) {
+		    while (index3 in jumps) {
+		      index3 = jumps[index3];
+		    }
+		    event = events.get(index3);
+		    if (index3 && event[1].type === "chunkFlow" && events.get(index3 - 1)[1].type === "listItemPrefix") {
+		      subevents = event[1]._tokenizer.events;
+		      otherIndex = 0;
+		      if (otherIndex < subevents.length && subevents[otherIndex][1].type === "lineEndingBlank") {
+		        otherIndex += 2;
+		      }
+		      if (otherIndex < subevents.length && subevents[otherIndex][1].type === "content") {
+		        while (++otherIndex < subevents.length) {
+		          if (subevents[otherIndex][1].type === "content") {
+		            break;
+		          }
+		          if (subevents[otherIndex][1].type === "chunkText") {
+		            subevents[otherIndex][1]._isInFirstContentOfListItem = true;
+		            otherIndex++;
+		          }
+		        }
+		      }
+		    }
+		    if (event[0] === "enter") {
+		      if (event[1].contentType) {
+		        Object.assign(jumps, subcontent(events, index3));
+		        index3 = jumps[index3];
+		        more = true;
+		      }
+		    } else if (event[1]._container) {
+		      otherIndex = index3;
+		      lineIndex = void 0;
+		      while (otherIndex--) {
+		        otherEvent = events.get(otherIndex);
+		        if (otherEvent[1].type === "lineEnding" || otherEvent[1].type === "lineEndingBlank") {
+		          if (otherEvent[0] === "enter") {
+		            if (lineIndex) {
+		              events.get(lineIndex)[1].type = "lineEndingBlank";
+		            }
+		            otherEvent[1].type = "lineEnding";
+		            lineIndex = otherIndex;
+		          }
+		        } else if (otherEvent[1].type === "linePrefix" || otherEvent[1].type === "listItemIndent") {
+		        } else {
+		          break;
+		        }
+		      }
+		      if (lineIndex) {
+		        event[1].end = {
+		          ...events.get(lineIndex)[1].start
+		        };
+		        parameters = events.slice(lineIndex, index3);
+		        parameters.unshift(event);
+		        events.splice(lineIndex, index3 - lineIndex + 1, parameters);
+		      }
+		    }
+		  }
+		  splice(eventsArray, 0, Number.POSITIVE_INFINITY, events.slice(0));
+		  return !more;
+		}
+		function subcontent(events, eventIndex) {
+		  const token = events.get(eventIndex)[1];
+		  const context = events.get(eventIndex)[2];
+		  let startPosition = eventIndex - 1;
+		  const startPositions = [];
+		  let tokenizer = token._tokenizer;
+		  if (!tokenizer) {
+		    tokenizer = context.parser[token.contentType](token.start);
+		    if (token._contentTypeTextTrailing) {
+		      tokenizer._contentTypeTextTrailing = true;
+		    }
+		  }
+		  const childEvents = tokenizer.events;
+		  const jumps = [];
+		  const gaps = {};
+		  let stream;
+		  let previous3;
+		  let index3 = -1;
+		  let current = token;
+		  let adjust = 0;
+		  let start2 = 0;
+		  const breaks = [start2];
+		  while (current) {
+		    while (events.get(++startPosition)[1] !== current) {
+		    }
+		    startPositions.push(startPosition);
+		    if (!current._tokenizer) {
+		      stream = context.sliceStream(current);
+		      if (!current.next) {
+		        stream.push(null);
+		      }
+		      if (previous3) {
+		        tokenizer.defineSkip(current.start);
+		      }
+		      if (current._isInFirstContentOfListItem) {
+		        tokenizer._gfmTasklistFirstContentOfListItem = true;
+		      }
+		      tokenizer.write(stream);
+		      if (current._isInFirstContentOfListItem) {
+		        tokenizer._gfmTasklistFirstContentOfListItem = void 0;
+		      }
+		    }
+		    previous3 = current;
+		    current = current.next;
+		  }
+		  current = token;
+		  while (++index3 < childEvents.length) {
+		    if (
+		      // Find a void token that includes a break.
+		      childEvents[index3][0] === "exit" && childEvents[index3 - 1][0] === "enter" && childEvents[index3][1].type === childEvents[index3 - 1][1].type && childEvents[index3][1].start.line !== childEvents[index3][1].end.line
+		    ) {
+		      start2 = index3 + 1;
+		      breaks.push(start2);
+		      current._tokenizer = void 0;
+		      current.previous = void 0;
+		      current = current.next;
+		    }
+		  }
+		  tokenizer.events = [];
+		  if (current) {
+		    current._tokenizer = void 0;
+		    current.previous = void 0;
+		  } else {
+		    breaks.pop();
+		  }
+		  index3 = breaks.length;
+		  while (index3--) {
+		    const slice = childEvents.slice(breaks[index3], breaks[index3 + 1]);
+		    const start3 = startPositions.pop();
+		    jumps.push([start3, start3 + slice.length - 1]);
+		    events.splice(start3, 2, slice);
+		  }
+		  jumps.reverse();
+		  index3 = -1;
+		  while (++index3 < jumps.length) {
+		    gaps[adjust + jumps[index3][0]] = adjust + jumps[index3][1];
+		    adjust += jumps[index3][1] - jumps[index3][0] - 1;
+		  }
+		  return gaps;
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/content.js
+		var content2 = {
+		  resolve: resolveContent,
+		  tokenize: tokenizeContent
+		};
+		var continuationConstruct = {
+		  partial: true,
+		  tokenize: tokenizeContinuation
+		};
+		function resolveContent(events) {
+		  subtokenize(events);
+		  return events;
+		}
+		function tokenizeContent(effects, ok3) {
+		  let previous3;
+		  return chunkStart;
+		  function chunkStart(code4) {
+		    effects.enter("content");
+		    previous3 = effects.enter("chunkContent", {
+		      contentType: "content"
+		    });
+		    return chunkInside(code4);
+		  }
+		  function chunkInside(code4) {
+		    if (code4 === null) {
+		      return contentEnd(code4);
+		    }
+		    if (markdownLineEnding(code4)) {
+		      return effects.check(continuationConstruct, contentContinue, contentEnd)(code4);
+		    }
+		    effects.consume(code4);
+		    return chunkInside;
+		  }
+		  function contentEnd(code4) {
+		    effects.exit("chunkContent");
+		    effects.exit("content");
+		    return ok3(code4);
+		  }
+		  function contentContinue(code4) {
+		    effects.consume(code4);
+		    effects.exit("chunkContent");
+		    previous3.next = effects.enter("chunkContent", {
+		      contentType: "content",
+		      previous: previous3
+		    });
+		    previous3 = previous3.next;
+		    return chunkInside;
+		  }
+		}
+		function tokenizeContinuation(effects, ok3, nok) {
+		  const self2 = this;
+		  return startLookahead;
+		  function startLookahead(code4) {
+		    effects.exit("chunkContent");
+		    effects.enter("lineEnding");
+		    effects.consume(code4);
+		    effects.exit("lineEnding");
+		    return factorySpace(effects, prefixed, "linePrefix");
+		  }
+		  function prefixed(code4) {
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      return nok(code4);
+		    }
+		    const tail = self2.events[self2.events.length - 1];
+		    if (!self2.parser.constructs.disable.null.includes("codeIndented") && tail && tail[1].type === "linePrefix" && tail[2].sliceSerialize(tail[1], true).length >= 4) {
+		      return ok3(code4);
+		    }
+		    return effects.interrupt(self2.parser.constructs.flow, nok, ok3)(code4);
+		  }
+		}
+		
+		// node_modules/micromark-factory-destination/index.js
+		function factoryDestination(effects, ok3, nok, type, literalType, literalMarkerType, rawType, stringType, max) {
+		  const limit = max || Number.POSITIVE_INFINITY;
+		  let balance = 0;
+		  return start2;
+		  function start2(code4) {
+		    if (code4 === 60) {
+		      effects.enter(type);
+		      effects.enter(literalType);
+		      effects.enter(literalMarkerType);
+		      effects.consume(code4);
+		      effects.exit(literalMarkerType);
+		      return enclosedBefore;
+		    }
+		    if (code4 === null || code4 === 32 || code4 === 41 || asciiControl(code4)) {
+		      return nok(code4);
+		    }
+		    effects.enter(type);
+		    effects.enter(rawType);
+		    effects.enter(stringType);
+		    effects.enter("chunkString", {
+		      contentType: "string"
+		    });
+		    return raw(code4);
+		  }
+		  function enclosedBefore(code4) {
+		    if (code4 === 62) {
+		      effects.enter(literalMarkerType);
+		      effects.consume(code4);
+		      effects.exit(literalMarkerType);
+		      effects.exit(literalType);
+		      effects.exit(type);
+		      return ok3;
+		    }
+		    effects.enter(stringType);
+		    effects.enter("chunkString", {
+		      contentType: "string"
+		    });
+		    return enclosed(code4);
+		  }
+		  function enclosed(code4) {
+		    if (code4 === 62) {
+		      effects.exit("chunkString");
+		      effects.exit(stringType);
+		      return enclosedBefore(code4);
+		    }
+		    if (code4 === null || code4 === 60 || markdownLineEnding(code4)) {
+		      return nok(code4);
+		    }
+		    effects.consume(code4);
+		    return code4 === 92 ? enclosedEscape : enclosed;
+		  }
+		  function enclosedEscape(code4) {
+		    if (code4 === 60 || code4 === 62 || code4 === 92) {
+		      effects.consume(code4);
+		      return enclosed;
+		    }
+		    return enclosed(code4);
+		  }
+		  function raw(code4) {
+		    if (!balance && (code4 === null || code4 === 41 || markdownLineEndingOrSpace(code4))) {
+		      effects.exit("chunkString");
+		      effects.exit(stringType);
+		      effects.exit(rawType);
+		      effects.exit(type);
+		      return ok3(code4);
+		    }
+		    if (balance < limit && code4 === 40) {
+		      effects.consume(code4);
+		      balance++;
+		      return raw;
+		    }
+		    if (code4 === 41) {
+		      effects.consume(code4);
+		      balance--;
+		      return raw;
+		    }
+		    if (code4 === null || code4 === 32 || code4 === 40 || asciiControl(code4)) {
+		      return nok(code4);
+		    }
+		    effects.consume(code4);
+		    return code4 === 92 ? rawEscape : raw;
+		  }
+		  function rawEscape(code4) {
+		    if (code4 === 40 || code4 === 41 || code4 === 92) {
+		      effects.consume(code4);
+		      return raw;
+		    }
+		    return raw(code4);
+		  }
+		}
+		
+		// node_modules/micromark-factory-label/index.js
+		function factoryLabel(effects, ok3, nok, type, markerType, stringType) {
+		  const self2 = this;
+		  let size = 0;
+		  let seen;
+		  return start2;
+		  function start2(code4) {
+		    effects.enter(type);
+		    effects.enter(markerType);
+		    effects.consume(code4);
+		    effects.exit(markerType);
+		    effects.enter(stringType);
+		    return atBreak;
+		  }
+		  function atBreak(code4) {
+		    if (size > 999 || code4 === null || code4 === 91 || code4 === 93 && !seen || // To do: remove in the future once we’ve switched from
+		    // `micromark-extension-footnote` to `micromark-extension-gfm-footnote`,
+		    // which doesn’t need this.
+		    // Hidden footnotes hook.
+		    /* c8 ignore next 3 */
+		    code4 === 94 && !size && "_hiddenFootnoteSupport" in self2.parser.constructs) {
+		      return nok(code4);
+		    }
+		    if (code4 === 93) {
+		      effects.exit(stringType);
+		      effects.enter(markerType);
+		      effects.consume(code4);
+		      effects.exit(markerType);
+		      effects.exit(type);
+		      return ok3;
+		    }
+		    if (markdownLineEnding(code4)) {
+		      effects.enter("lineEnding");
+		      effects.consume(code4);
+		      effects.exit("lineEnding");
+		      return atBreak;
+		    }
+		    effects.enter("chunkString", {
+		      contentType: "string"
+		    });
+		    return labelInside(code4);
+		  }
+		  function labelInside(code4) {
+		    if (code4 === null || code4 === 91 || code4 === 93 || markdownLineEnding(code4) || size++ > 999) {
+		      effects.exit("chunkString");
+		      return atBreak(code4);
+		    }
+		    effects.consume(code4);
+		    if (!seen) seen = !markdownSpace(code4);
+		    return code4 === 92 ? labelEscape : labelInside;
+		  }
+		  function labelEscape(code4) {
+		    if (code4 === 91 || code4 === 92 || code4 === 93) {
+		      effects.consume(code4);
+		      size++;
+		      return labelInside;
+		    }
+		    return labelInside(code4);
+		  }
+		}
+		
+		// node_modules/micromark-factory-title/index.js
+		function factoryTitle(effects, ok3, nok, type, markerType, stringType) {
+		  let marker;
+		  return start2;
+		  function start2(code4) {
+		    if (code4 === 34 || code4 === 39 || code4 === 40) {
+		      effects.enter(type);
+		      effects.enter(markerType);
+		      effects.consume(code4);
+		      effects.exit(markerType);
+		      marker = code4 === 40 ? 41 : code4;
+		      return begin;
+		    }
+		    return nok(code4);
+		  }
+		  function begin(code4) {
+		    if (code4 === marker) {
+		      effects.enter(markerType);
+		      effects.consume(code4);
+		      effects.exit(markerType);
+		      effects.exit(type);
+		      return ok3;
+		    }
+		    effects.enter(stringType);
+		    return atBreak(code4);
+		  }
+		  function atBreak(code4) {
+		    if (code4 === marker) {
+		      effects.exit(stringType);
+		      return begin(marker);
+		    }
+		    if (code4 === null) {
+		      return nok(code4);
+		    }
+		    if (markdownLineEnding(code4)) {
+		      effects.enter("lineEnding");
+		      effects.consume(code4);
+		      effects.exit("lineEnding");
+		      return factorySpace(effects, atBreak, "linePrefix");
+		    }
+		    effects.enter("chunkString", {
+		      contentType: "string"
+		    });
+		    return inside(code4);
+		  }
+		  function inside(code4) {
+		    if (code4 === marker || code4 === null || markdownLineEnding(code4)) {
+		      effects.exit("chunkString");
+		      return atBreak(code4);
+		    }
+		    effects.consume(code4);
+		    return code4 === 92 ? escape : inside;
+		  }
+		  function escape(code4) {
+		    if (code4 === marker || code4 === 92) {
+		      effects.consume(code4);
+		      return inside;
+		    }
+		    return inside(code4);
+		  }
+		}
+		
+		// node_modules/micromark-factory-whitespace/index.js
+		function factoryWhitespace(effects, ok3) {
+		  let seen;
+		  return start2;
+		  function start2(code4) {
+		    if (markdownLineEnding(code4)) {
+		      effects.enter("lineEnding");
+		      effects.consume(code4);
+		      effects.exit("lineEnding");
+		      seen = true;
+		      return start2;
+		    }
+		    if (markdownSpace(code4)) {
+		      return factorySpace(effects, start2, seen ? "linePrefix" : "lineSuffix")(code4);
+		    }
+		    return ok3(code4);
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/definition.js
+		var definition = {
+		  name: "definition",
+		  tokenize: tokenizeDefinition
+		};
+		var titleBefore = {
+		  partial: true,
+		  tokenize: tokenizeTitleBefore
+		};
+		function tokenizeDefinition(effects, ok3, nok) {
+		  const self2 = this;
+		  let identifier;
+		  return start2;
+		  function start2(code4) {
+		    effects.enter("definition");
+		    return before(code4);
+		  }
+		  function before(code4) {
+		    return factoryLabel.call(
+		      self2,
+		      effects,
+		      labelAfter,
+		      // Note: we don’t need to reset the way `markdown-rs` does.
+		      nok,
+		      "definitionLabel",
+		      "definitionLabelMarker",
+		      "definitionLabelString"
+		    )(code4);
+		  }
+		  function labelAfter(code4) {
+		    identifier = normalizeIdentifier(self2.sliceSerialize(self2.events[self2.events.length - 1][1]).slice(1, -1));
+		    if (code4 === 58) {
+		      effects.enter("definitionMarker");
+		      effects.consume(code4);
+		      effects.exit("definitionMarker");
+		      return markerAfter;
+		    }
+		    return nok(code4);
+		  }
+		  function markerAfter(code4) {
+		    return markdownLineEndingOrSpace(code4) ? factoryWhitespace(effects, destinationBefore)(code4) : destinationBefore(code4);
+		  }
+		  function destinationBefore(code4) {
+		    return factoryDestination(
+		      effects,
+		      destinationAfter,
+		      // Note: we don’t need to reset the way `markdown-rs` does.
+		      nok,
+		      "definitionDestination",
+		      "definitionDestinationLiteral",
+		      "definitionDestinationLiteralMarker",
+		      "definitionDestinationRaw",
+		      "definitionDestinationString"
+		    )(code4);
+		  }
+		  function destinationAfter(code4) {
+		    return effects.attempt(titleBefore, after, after)(code4);
+		  }
+		  function after(code4) {
+		    return markdownSpace(code4) ? factorySpace(effects, afterWhitespace, "whitespace")(code4) : afterWhitespace(code4);
+		  }
+		  function afterWhitespace(code4) {
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      effects.exit("definition");
+		      self2.parser.defined.push(identifier);
+		      return ok3(code4);
+		    }
+		    return nok(code4);
+		  }
+		}
+		function tokenizeTitleBefore(effects, ok3, nok) {
+		  return titleBefore2;
+		  function titleBefore2(code4) {
+		    return markdownLineEndingOrSpace(code4) ? factoryWhitespace(effects, beforeMarker)(code4) : nok(code4);
+		  }
+		  function beforeMarker(code4) {
+		    return factoryTitle(effects, titleAfter, nok, "definitionTitle", "definitionTitleMarker", "definitionTitleString")(code4);
+		  }
+		  function titleAfter(code4) {
+		    return markdownSpace(code4) ? factorySpace(effects, titleAfterOptionalWhitespace, "whitespace")(code4) : titleAfterOptionalWhitespace(code4);
+		  }
+		  function titleAfterOptionalWhitespace(code4) {
+		    return code4 === null || markdownLineEnding(code4) ? ok3(code4) : nok(code4);
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/hard-break-escape.js
+		var hardBreakEscape = {
+		  name: "hardBreakEscape",
+		  tokenize: tokenizeHardBreakEscape
+		};
+		function tokenizeHardBreakEscape(effects, ok3, nok) {
+		  return start2;
+		  function start2(code4) {
+		    effects.enter("hardBreakEscape");
+		    effects.consume(code4);
+		    return after;
+		  }
+		  function after(code4) {
+		    if (markdownLineEnding(code4)) {
+		      effects.exit("hardBreakEscape");
+		      return ok3(code4);
+		    }
+		    return nok(code4);
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/heading-atx.js
+		var headingAtx = {
+		  name: "headingAtx",
+		  resolve: resolveHeadingAtx,
+		  tokenize: tokenizeHeadingAtx
+		};
+		function resolveHeadingAtx(events, context) {
+		  let contentEnd = events.length - 2;
+		  let contentStart = 3;
+		  if (events[contentStart][1].type === "whitespace") {
+		    contentStart += 2;
+		  }
+		  if (contentEnd - 2 > contentStart && events[contentEnd][1].type === "whitespace") {
+		    contentEnd -= 2;
+		  }
+		  if (events[contentEnd][1].type === "atxHeadingSequence" && (contentStart === contentEnd - 1 || contentEnd - 4 > contentStart && events[contentEnd - 2][1].type === "whitespace")) {
+		    contentEnd -= contentStart + 1 === contentEnd ? 2 : 4;
+		  }
+		  if (contentEnd > contentStart) {
+		    const content3 = {
+		      type: "atxHeadingText",
+		      start: events[contentStart][1].start,
+		      end: events[contentEnd][1].end
+		    };
+		    const text7 = {
+		      type: "chunkText",
+		      start: events[contentStart][1].start,
+		      end: events[contentEnd][1].end,
+		      contentType: "text"
+		    };
+		    splice(events, contentStart, contentEnd - contentStart + 1, [["enter", content3, context], ["enter", text7, context], ["exit", text7, context], ["exit", content3, context]]);
+		  }
+		  return events;
+		}
+		function tokenizeHeadingAtx(effects, ok3, nok) {
+		  let size = 0;
+		  return start2;
+		  function start2(code4) {
+		    effects.enter("atxHeading");
+		    return before(code4);
+		  }
+		  function before(code4) {
+		    effects.enter("atxHeadingSequence");
+		    return sequenceOpen(code4);
+		  }
+		  function sequenceOpen(code4) {
+		    if (code4 === 35 && size++ < 6) {
+		      effects.consume(code4);
+		      return sequenceOpen;
+		    }
+		    if (code4 === null || markdownLineEndingOrSpace(code4)) {
+		      effects.exit("atxHeadingSequence");
+		      return atBreak(code4);
+		    }
+		    return nok(code4);
+		  }
+		  function atBreak(code4) {
+		    if (code4 === 35) {
+		      effects.enter("atxHeadingSequence");
+		      return sequenceFurther(code4);
+		    }
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      effects.exit("atxHeading");
+		      return ok3(code4);
+		    }
+		    if (markdownSpace(code4)) {
+		      return factorySpace(effects, atBreak, "whitespace")(code4);
+		    }
+		    effects.enter("atxHeadingText");
+		    return data(code4);
+		  }
+		  function sequenceFurther(code4) {
+		    if (code4 === 35) {
+		      effects.consume(code4);
+		      return sequenceFurther;
+		    }
+		    effects.exit("atxHeadingSequence");
+		    return atBreak(code4);
+		  }
+		  function data(code4) {
+		    if (code4 === null || code4 === 35 || markdownLineEndingOrSpace(code4)) {
+		      effects.exit("atxHeadingText");
+		      return atBreak(code4);
+		    }
+		    effects.consume(code4);
+		    return data;
+		  }
+		}
+		
+		// node_modules/micromark-util-html-tag-name/index.js
+		var htmlBlockNames = [
+		  "address",
+		  "article",
+		  "aside",
+		  "base",
+		  "basefont",
+		  "blockquote",
+		  "body",
+		  "caption",
+		  "center",
+		  "col",
+		  "colgroup",
+		  "dd",
+		  "details",
+		  "dialog",
+		  "dir",
+		  "div",
+		  "dl",
+		  "dt",
+		  "fieldset",
+		  "figcaption",
+		  "figure",
+		  "footer",
+		  "form",
+		  "frame",
+		  "frameset",
+		  "h1",
+		  "h2",
+		  "h3",
+		  "h4",
+		  "h5",
+		  "h6",
+		  "head",
+		  "header",
+		  "hr",
+		  "html",
+		  "iframe",
+		  "legend",
+		  "li",
+		  "link",
+		  "main",
+		  "menu",
+		  "menuitem",
+		  "nav",
+		  "noframes",
+		  "ol",
+		  "optgroup",
+		  "option",
+		  "p",
+		  "param",
+		  "search",
+		  "section",
+		  "summary",
+		  "table",
+		  "tbody",
+		  "td",
+		  "tfoot",
+		  "th",
+		  "thead",
+		  "title",
+		  "tr",
+		  "track",
+		  "ul"
+		];
+		var htmlRawNames = ["pre", "script", "style", "textarea"];
+		
+		// node_modules/micromark-core-commonmark/lib/html-flow.js
+		var htmlFlow = {
+		  concrete: true,
+		  name: "htmlFlow",
+		  resolveTo: resolveToHtmlFlow,
+		  tokenize: tokenizeHtmlFlow
+		};
+		var blankLineBefore = {
+		  partial: true,
+		  tokenize: tokenizeBlankLineBefore
+		};
+		function resolveToHtmlFlow(events) {
+		  let index3 = events.length;
+		  while (index3--) {
+		    if (events[index3][0] === "enter" && events[index3][1].type === "htmlFlow") {
+		      break;
+		    }
+		  }
+		  if (index3 > 1 && events[index3 - 2][1].type === "linePrefix") {
+		    events[index3][1].start = events[index3 - 2][1].start;
+		    events[index3 + 1][1].start = events[index3 - 2][1].start;
+		    events.splice(index3 - 2, 2);
+		  }
+		  return events;
+		}
+		function tokenizeHtmlFlow(effects, ok3, nok) {
+		  const self2 = this;
+		  let marker;
+		  let closingTag;
+		  let buffer;
+		  let index3;
+		  let markerB;
+		  return start2;
+		  function start2(code4) {
+		    return before(code4);
+		  }
+		  function before(code4) {
+		    effects.enter("htmlFlow");
+		    effects.enter("htmlFlowData");
+		    effects.consume(code4);
+		    return open;
+		  }
+		  function open(code4) {
+		    if (code4 === 33) {
+		      effects.consume(code4);
+		      return declarationOpen;
+		    }
+		    if (code4 === 47) {
+		      effects.consume(code4);
+		      closingTag = true;
+		      return tagCloseStart;
+		    }
+		    if (code4 === 63) {
+		      effects.consume(code4);
+		      marker = 3;
+		      return self2.interrupt ? ok3 : continuationDeclarationInside;
+		    }
+		    if (asciiAlpha(code4)) {
+		      effects.consume(code4);
+		      buffer = String.fromCharCode(code4);
+		      return tagName;
+		    }
+		    return nok(code4);
+		  }
+		  function declarationOpen(code4) {
+		    if (code4 === 45) {
+		      effects.consume(code4);
+		      marker = 2;
+		      return commentOpenInside;
+		    }
+		    if (code4 === 91) {
+		      effects.consume(code4);
+		      marker = 5;
+		      index3 = 0;
+		      return cdataOpenInside;
+		    }
+		    if (asciiAlpha(code4)) {
+		      effects.consume(code4);
+		      marker = 4;
+		      return self2.interrupt ? ok3 : continuationDeclarationInside;
+		    }
+		    return nok(code4);
+		  }
+		  function commentOpenInside(code4) {
+		    if (code4 === 45) {
+		      effects.consume(code4);
+		      return self2.interrupt ? ok3 : continuationDeclarationInside;
+		    }
+		    return nok(code4);
+		  }
+		  function cdataOpenInside(code4) {
+		    const value = "CDATA[";
+		    if (code4 === value.charCodeAt(index3++)) {
+		      effects.consume(code4);
+		      if (index3 === value.length) {
+		        return self2.interrupt ? ok3 : continuation;
+		      }
+		      return cdataOpenInside;
+		    }
+		    return nok(code4);
+		  }
+		  function tagCloseStart(code4) {
+		    if (asciiAlpha(code4)) {
+		      effects.consume(code4);
+		      buffer = String.fromCharCode(code4);
+		      return tagName;
+		    }
+		    return nok(code4);
+		  }
+		  function tagName(code4) {
+		    if (code4 === null || code4 === 47 || code4 === 62 || markdownLineEndingOrSpace(code4)) {
+		      const slash = code4 === 47;
+		      const name2 = buffer.toLowerCase();
+		      if (!slash && !closingTag && htmlRawNames.includes(name2)) {
+		        marker = 1;
+		        return self2.interrupt ? ok3(code4) : continuation(code4);
+		      }
+		      if (htmlBlockNames.includes(buffer.toLowerCase())) {
+		        marker = 6;
+		        if (slash) {
+		          effects.consume(code4);
+		          return basicSelfClosing;
+		        }
+		        return self2.interrupt ? ok3(code4) : continuation(code4);
+		      }
+		      marker = 7;
+		      return self2.interrupt && !self2.parser.lazy[self2.now().line] ? nok(code4) : closingTag ? completeClosingTagAfter(code4) : completeAttributeNameBefore(code4);
+		    }
+		    if (code4 === 45 || asciiAlphanumeric(code4)) {
+		      effects.consume(code4);
+		      buffer += String.fromCharCode(code4);
+		      return tagName;
+		    }
+		    return nok(code4);
+		  }
+		  function basicSelfClosing(code4) {
+		    if (code4 === 62) {
+		      effects.consume(code4);
+		      return self2.interrupt ? ok3 : continuation;
+		    }
+		    return nok(code4);
+		  }
+		  function completeClosingTagAfter(code4) {
+		    if (markdownSpace(code4)) {
+		      effects.consume(code4);
+		      return completeClosingTagAfter;
+		    }
+		    return completeEnd(code4);
+		  }
+		  function completeAttributeNameBefore(code4) {
+		    if (code4 === 47) {
+		      effects.consume(code4);
+		      return completeEnd;
+		    }
+		    if (code4 === 58 || code4 === 95 || asciiAlpha(code4)) {
+		      effects.consume(code4);
+		      return completeAttributeName;
+		    }
+		    if (markdownSpace(code4)) {
+		      effects.consume(code4);
+		      return completeAttributeNameBefore;
+		    }
+		    return completeEnd(code4);
+		  }
+		  function completeAttributeName(code4) {
+		    if (code4 === 45 || code4 === 46 || code4 === 58 || code4 === 95 || asciiAlphanumeric(code4)) {
+		      effects.consume(code4);
+		      return completeAttributeName;
+		    }
+		    return completeAttributeNameAfter(code4);
+		  }
+		  function completeAttributeNameAfter(code4) {
+		    if (code4 === 61) {
+		      effects.consume(code4);
+		      return completeAttributeValueBefore;
+		    }
+		    if (markdownSpace(code4)) {
+		      effects.consume(code4);
+		      return completeAttributeNameAfter;
+		    }
+		    return completeAttributeNameBefore(code4);
+		  }
+		  function completeAttributeValueBefore(code4) {
+		    if (code4 === null || code4 === 60 || code4 === 61 || code4 === 62 || code4 === 96) {
+		      return nok(code4);
+		    }
+		    if (code4 === 34 || code4 === 39) {
+		      effects.consume(code4);
+		      markerB = code4;
+		      return completeAttributeValueQuoted;
+		    }
+		    if (markdownSpace(code4)) {
+		      effects.consume(code4);
+		      return completeAttributeValueBefore;
+		    }
+		    return completeAttributeValueUnquoted(code4);
+		  }
+		  function completeAttributeValueQuoted(code4) {
+		    if (code4 === markerB) {
+		      effects.consume(code4);
+		      markerB = null;
+		      return completeAttributeValueQuotedAfter;
+		    }
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      return nok(code4);
+		    }
+		    effects.consume(code4);
+		    return completeAttributeValueQuoted;
+		  }
+		  function completeAttributeValueUnquoted(code4) {
+		    if (code4 === null || code4 === 34 || code4 === 39 || code4 === 47 || code4 === 60 || code4 === 61 || code4 === 62 || code4 === 96 || markdownLineEndingOrSpace(code4)) {
+		      return completeAttributeNameAfter(code4);
+		    }
+		    effects.consume(code4);
+		    return completeAttributeValueUnquoted;
+		  }
+		  function completeAttributeValueQuotedAfter(code4) {
+		    if (code4 === 47 || code4 === 62 || markdownSpace(code4)) {
+		      return completeAttributeNameBefore(code4);
+		    }
+		    return nok(code4);
+		  }
+		  function completeEnd(code4) {
+		    if (code4 === 62) {
+		      effects.consume(code4);
+		      return completeAfter;
+		    }
+		    return nok(code4);
+		  }
+		  function completeAfter(code4) {
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      return continuation(code4);
+		    }
+		    if (markdownSpace(code4)) {
+		      effects.consume(code4);
+		      return completeAfter;
+		    }
+		    return nok(code4);
+		  }
+		  function continuation(code4) {
+		    if (code4 === 45 && marker === 2) {
+		      effects.consume(code4);
+		      return continuationCommentInside;
+		    }
+		    if (code4 === 60 && marker === 1) {
+		      effects.consume(code4);
+		      return continuationRawTagOpen;
+		    }
+		    if (code4 === 62 && marker === 4) {
+		      effects.consume(code4);
+		      return continuationClose;
+		    }
+		    if (code4 === 63 && marker === 3) {
+		      effects.consume(code4);
+		      return continuationDeclarationInside;
+		    }
+		    if (code4 === 93 && marker === 5) {
+		      effects.consume(code4);
+		      return continuationCdataInside;
+		    }
+		    if (markdownLineEnding(code4) && (marker === 6 || marker === 7)) {
+		      effects.exit("htmlFlowData");
+		      return effects.check(blankLineBefore, continuationAfter, continuationStart)(code4);
+		    }
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      effects.exit("htmlFlowData");
+		      return continuationStart(code4);
+		    }
+		    effects.consume(code4);
+		    return continuation;
+		  }
+		  function continuationStart(code4) {
+		    return effects.check(nonLazyContinuation, continuationStartNonLazy, continuationAfter)(code4);
+		  }
+		  function continuationStartNonLazy(code4) {
+		    effects.enter("lineEnding");
+		    effects.consume(code4);
+		    effects.exit("lineEnding");
+		    return continuationBefore;
+		  }
+		  function continuationBefore(code4) {
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      return continuationStart(code4);
+		    }
+		    effects.enter("htmlFlowData");
+		    return continuation(code4);
+		  }
+		  function continuationCommentInside(code4) {
+		    if (code4 === 45) {
+		      effects.consume(code4);
+		      return continuationDeclarationInside;
+		    }
+		    return continuation(code4);
+		  }
+		  function continuationRawTagOpen(code4) {
+		    if (code4 === 47) {
+		      effects.consume(code4);
+		      buffer = "";
+		      return continuationRawEndTag;
+		    }
+		    return continuation(code4);
+		  }
+		  function continuationRawEndTag(code4) {
+		    if (code4 === 62) {
+		      const name2 = buffer.toLowerCase();
+		      if (htmlRawNames.includes(name2)) {
+		        effects.consume(code4);
+		        return continuationClose;
+		      }
+		      return continuation(code4);
+		    }
+		    if (asciiAlpha(code4) && buffer.length < 8) {
+		      effects.consume(code4);
+		      buffer += String.fromCharCode(code4);
+		      return continuationRawEndTag;
+		    }
+		    return continuation(code4);
+		  }
+		  function continuationCdataInside(code4) {
+		    if (code4 === 93) {
+		      effects.consume(code4);
+		      return continuationDeclarationInside;
+		    }
+		    return continuation(code4);
+		  }
+		  function continuationDeclarationInside(code4) {
+		    if (code4 === 62) {
+		      effects.consume(code4);
+		      return continuationClose;
+		    }
+		    if (code4 === 45 && marker === 2) {
+		      effects.consume(code4);
+		      return continuationDeclarationInside;
+		    }
+		    return continuation(code4);
+		  }
+		  function continuationClose(code4) {
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      effects.exit("htmlFlowData");
+		      return continuationAfter(code4);
+		    }
+		    effects.consume(code4);
+		    return continuationClose;
+		  }
+		  function continuationAfter(code4) {
+		    effects.exit("htmlFlow");
+		    return ok3(code4);
+		  }
+		}
+		function tokenizeBlankLineBefore(effects, ok3, nok) {
+		  return start2;
+		  function start2(code4) {
+		    effects.enter("lineEnding");
+		    effects.consume(code4);
+		    effects.exit("lineEnding");
+		    return effects.attempt(blankLine, ok3, nok);
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/html-text.js
+		var htmlText = {
+		  name: "htmlText",
+		  tokenize: tokenizeHtmlText
+		};
+		function tokenizeHtmlText(effects, ok3, nok) {
+		  const self2 = this;
+		  let marker;
+		  let index3;
+		  let returnState;
+		  return start2;
+		  function start2(code4) {
+		    effects.enter("htmlText");
+		    effects.enter("htmlTextData");
+		    effects.consume(code4);
+		    return open;
+		  }
+		  function open(code4) {
+		    if (code4 === 33) {
+		      effects.consume(code4);
+		      return declarationOpen;
+		    }
+		    if (code4 === 47) {
+		      effects.consume(code4);
+		      return tagCloseStart;
+		    }
+		    if (code4 === 63) {
+		      effects.consume(code4);
+		      return instruction;
+		    }
+		    if (asciiAlpha(code4)) {
+		      effects.consume(code4);
+		      return tagOpen;
+		    }
+		    return nok(code4);
+		  }
+		  function declarationOpen(code4) {
+		    if (code4 === 45) {
+		      effects.consume(code4);
+		      return commentOpenInside;
+		    }
+		    if (code4 === 91) {
+		      effects.consume(code4);
+		      index3 = 0;
+		      return cdataOpenInside;
+		    }
+		    if (asciiAlpha(code4)) {
+		      effects.consume(code4);
+		      return declaration;
+		    }
+		    return nok(code4);
+		  }
+		  function commentOpenInside(code4) {
+		    if (code4 === 45) {
+		      effects.consume(code4);
+		      return commentEnd;
+		    }
+		    return nok(code4);
+		  }
+		  function comment(code4) {
+		    if (code4 === null) {
+		      return nok(code4);
+		    }
+		    if (code4 === 45) {
+		      effects.consume(code4);
+		      return commentClose;
+		    }
+		    if (markdownLineEnding(code4)) {
+		      returnState = comment;
+		      return lineEndingBefore(code4);
+		    }
+		    effects.consume(code4);
+		    return comment;
+		  }
+		  function commentClose(code4) {
+		    if (code4 === 45) {
+		      effects.consume(code4);
+		      return commentEnd;
+		    }
+		    return comment(code4);
+		  }
+		  function commentEnd(code4) {
+		    return code4 === 62 ? end(code4) : code4 === 45 ? commentClose(code4) : comment(code4);
+		  }
+		  function cdataOpenInside(code4) {
+		    const value = "CDATA[";
+		    if (code4 === value.charCodeAt(index3++)) {
+		      effects.consume(code4);
+		      return index3 === value.length ? cdata : cdataOpenInside;
+		    }
+		    return nok(code4);
+		  }
+		  function cdata(code4) {
+		    if (code4 === null) {
+		      return nok(code4);
+		    }
+		    if (code4 === 93) {
+		      effects.consume(code4);
+		      return cdataClose;
+		    }
+		    if (markdownLineEnding(code4)) {
+		      returnState = cdata;
+		      return lineEndingBefore(code4);
+		    }
+		    effects.consume(code4);
+		    return cdata;
+		  }
+		  function cdataClose(code4) {
+		    if (code4 === 93) {
+		      effects.consume(code4);
+		      return cdataEnd;
+		    }
+		    return cdata(code4);
+		  }
+		  function cdataEnd(code4) {
+		    if (code4 === 62) {
+		      return end(code4);
+		    }
+		    if (code4 === 93) {
+		      effects.consume(code4);
+		      return cdataEnd;
+		    }
+		    return cdata(code4);
+		  }
+		  function declaration(code4) {
+		    if (code4 === null || code4 === 62) {
+		      return end(code4);
+		    }
+		    if (markdownLineEnding(code4)) {
+		      returnState = declaration;
+		      return lineEndingBefore(code4);
+		    }
+		    effects.consume(code4);
+		    return declaration;
+		  }
+		  function instruction(code4) {
+		    if (code4 === null) {
+		      return nok(code4);
+		    }
+		    if (code4 === 63) {
+		      effects.consume(code4);
+		      return instructionClose;
+		    }
+		    if (markdownLineEnding(code4)) {
+		      returnState = instruction;
+		      return lineEndingBefore(code4);
+		    }
+		    effects.consume(code4);
+		    return instruction;
+		  }
+		  function instructionClose(code4) {
+		    return code4 === 62 ? end(code4) : instruction(code4);
+		  }
+		  function tagCloseStart(code4) {
+		    if (asciiAlpha(code4)) {
+		      effects.consume(code4);
+		      return tagClose;
+		    }
+		    return nok(code4);
+		  }
+		  function tagClose(code4) {
+		    if (code4 === 45 || asciiAlphanumeric(code4)) {
+		      effects.consume(code4);
+		      return tagClose;
+		    }
+		    return tagCloseBetween(code4);
+		  }
+		  function tagCloseBetween(code4) {
+		    if (markdownLineEnding(code4)) {
+		      returnState = tagCloseBetween;
+		      return lineEndingBefore(code4);
+		    }
+		    if (markdownSpace(code4)) {
+		      effects.consume(code4);
+		      return tagCloseBetween;
+		    }
+		    return end(code4);
+		  }
+		  function tagOpen(code4) {
+		    if (code4 === 45 || asciiAlphanumeric(code4)) {
+		      effects.consume(code4);
+		      return tagOpen;
+		    }
+		    if (code4 === 47 || code4 === 62 || markdownLineEndingOrSpace(code4)) {
+		      return tagOpenBetween(code4);
+		    }
+		    return nok(code4);
+		  }
+		  function tagOpenBetween(code4) {
+		    if (code4 === 47) {
+		      effects.consume(code4);
+		      return end;
+		    }
+		    if (code4 === 58 || code4 === 95 || asciiAlpha(code4)) {
+		      effects.consume(code4);
+		      return tagOpenAttributeName;
+		    }
+		    if (markdownLineEnding(code4)) {
+		      returnState = tagOpenBetween;
+		      return lineEndingBefore(code4);
+		    }
+		    if (markdownSpace(code4)) {
+		      effects.consume(code4);
+		      return tagOpenBetween;
+		    }
+		    return end(code4);
+		  }
+		  function tagOpenAttributeName(code4) {
+		    if (code4 === 45 || code4 === 46 || code4 === 58 || code4 === 95 || asciiAlphanumeric(code4)) {
+		      effects.consume(code4);
+		      return tagOpenAttributeName;
+		    }
+		    return tagOpenAttributeNameAfter(code4);
+		  }
+		  function tagOpenAttributeNameAfter(code4) {
+		    if (code4 === 61) {
+		      effects.consume(code4);
+		      return tagOpenAttributeValueBefore;
+		    }
+		    if (markdownLineEnding(code4)) {
+		      returnState = tagOpenAttributeNameAfter;
+		      return lineEndingBefore(code4);
+		    }
+		    if (markdownSpace(code4)) {
+		      effects.consume(code4);
+		      return tagOpenAttributeNameAfter;
+		    }
+		    return tagOpenBetween(code4);
+		  }
+		  function tagOpenAttributeValueBefore(code4) {
+		    if (code4 === null || code4 === 60 || code4 === 61 || code4 === 62 || code4 === 96) {
+		      return nok(code4);
+		    }
+		    if (code4 === 34 || code4 === 39) {
+		      effects.consume(code4);
+		      marker = code4;
+		      return tagOpenAttributeValueQuoted;
+		    }
+		    if (markdownLineEnding(code4)) {
+		      returnState = tagOpenAttributeValueBefore;
+		      return lineEndingBefore(code4);
+		    }
+		    if (markdownSpace(code4)) {
+		      effects.consume(code4);
+		      return tagOpenAttributeValueBefore;
+		    }
+		    effects.consume(code4);
+		    return tagOpenAttributeValueUnquoted;
+		  }
+		  function tagOpenAttributeValueQuoted(code4) {
+		    if (code4 === marker) {
+		      effects.consume(code4);
+		      marker = void 0;
+		      return tagOpenAttributeValueQuotedAfter;
+		    }
+		    if (code4 === null) {
+		      return nok(code4);
+		    }
+		    if (markdownLineEnding(code4)) {
+		      returnState = tagOpenAttributeValueQuoted;
+		      return lineEndingBefore(code4);
+		    }
+		    effects.consume(code4);
+		    return tagOpenAttributeValueQuoted;
+		  }
+		  function tagOpenAttributeValueUnquoted(code4) {
+		    if (code4 === null || code4 === 34 || code4 === 39 || code4 === 60 || code4 === 61 || code4 === 96) {
+		      return nok(code4);
+		    }
+		    if (code4 === 47 || code4 === 62 || markdownLineEndingOrSpace(code4)) {
+		      return tagOpenBetween(code4);
+		    }
+		    effects.consume(code4);
+		    return tagOpenAttributeValueUnquoted;
+		  }
+		  function tagOpenAttributeValueQuotedAfter(code4) {
+		    if (code4 === 47 || code4 === 62 || markdownLineEndingOrSpace(code4)) {
+		      return tagOpenBetween(code4);
+		    }
+		    return nok(code4);
+		  }
+		  function end(code4) {
+		    if (code4 === 62) {
+		      effects.consume(code4);
+		      effects.exit("htmlTextData");
+		      effects.exit("htmlText");
+		      return ok3;
+		    }
+		    return nok(code4);
+		  }
+		  function lineEndingBefore(code4) {
+		    effects.exit("htmlTextData");
+		    effects.enter("lineEnding");
+		    effects.consume(code4);
+		    effects.exit("lineEnding");
+		    return lineEndingAfter;
+		  }
+		  function lineEndingAfter(code4) {
+		    return markdownSpace(code4) ? factorySpace(effects, lineEndingAfterPrefix, "linePrefix", self2.parser.constructs.disable.null.includes("codeIndented") ? void 0 : 4)(code4) : lineEndingAfterPrefix(code4);
+		  }
+		  function lineEndingAfterPrefix(code4) {
+		    effects.enter("htmlTextData");
+		    return returnState(code4);
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/label-end.js
+		var labelEnd = {
+		  name: "labelEnd",
+		  resolveAll: resolveAllLabelEnd,
+		  resolveTo: resolveToLabelEnd,
+		  tokenize: tokenizeLabelEnd
+		};
+		var resourceConstruct = {
+		  tokenize: tokenizeResource
+		};
+		var referenceFullConstruct = {
+		  tokenize: tokenizeReferenceFull
+		};
+		var referenceCollapsedConstruct = {
+		  tokenize: tokenizeReferenceCollapsed
+		};
+		function resolveAllLabelEnd(events) {
+		  let index3 = -1;
+		  const newEvents = [];
+		  while (++index3 < events.length) {
+		    const token = events[index3][1];
+		    newEvents.push(events[index3]);
+		    if (token.type === "labelImage" || token.type === "labelLink" || token.type === "labelEnd") {
+		      const offset = token.type === "labelImage" ? 4 : 2;
+		      token.type = "data";
+		      index3 += offset;
+		    }
+		  }
+		  if (events.length !== newEvents.length) {
+		    splice(events, 0, events.length, newEvents);
+		  }
+		  return events;
+		}
+		function resolveToLabelEnd(events, context) {
+		  let index3 = events.length;
+		  let offset = 0;
+		  let open;
+		  let close;
+		  let media;
+		  while (index3--) {
+		    const token = events[index3][1];
+		    if (open) {
+		      if (token.type === "link" || token.type === "labelLink" && token._inactive) {
+		        break;
+		      }
+		      if (events[index3][0] === "enter" && token.type === "labelLink") {
+		        token._inactive = true;
+		      }
+		    } else if (close) {
+		      if (events[index3][0] === "enter" && (token.type === "labelImage" || token.type === "labelLink") && !token._balanced) {
+		        open = index3;
+		        if (token.type !== "labelLink") {
+		          offset = 2;
+		          break;
+		        }
+		      }
+		    } else if (token.type === "labelEnd") {
+		      close = index3;
+		    }
+		  }
+		  const group = {
+		    type: events[open][1].type === "labelLink" ? "link" : "image",
+		    start: {
+		      ...events[open][1].start
+		    },
+		    end: {
+		      ...events[events.length - 1][1].end
+		    }
+		  };
+		  const label = {
+		    type: "label",
+		    start: {
+		      ...events[open][1].start
+		    },
+		    end: {
+		      ...events[close][1].end
+		    }
+		  };
+		  const text7 = {
+		    type: "labelText",
+		    start: {
+		      ...events[open + offset + 2][1].end
+		    },
+		    end: {
+		      ...events[close - 2][1].start
+		    }
+		  };
+		  media = [["enter", group, context], ["enter", label, context]];
+		  media = push(media, events.slice(open + 1, open + offset + 3));
+		  media = push(media, [["enter", text7, context]]);
+		  media = push(media, resolveAll(context.parser.constructs.insideSpan.null, events.slice(open + offset + 4, close - 3), context));
+		  media = push(media, [["exit", text7, context], events[close - 2], events[close - 1], ["exit", label, context]]);
+		  media = push(media, events.slice(close + 1));
+		  media = push(media, [["exit", group, context]]);
+		  splice(events, open, events.length, media);
+		  return events;
+		}
+		function tokenizeLabelEnd(effects, ok3, nok) {
+		  const self2 = this;
+		  const labelStarts = self2._labelStarts;
+		  let labelStart;
+		  let defined;
+		  if (labelStarts) {
+		    while (labelStarts.length > 0 && labelStarts[labelStarts.length - 1]._balanced) {
+		      labelStarts.pop();
+		    }
+		    labelStart = labelStarts[labelStarts.length - 1];
+		  }
+		  return start2;
+		  function start2(code4) {
+		    if (!labelStart) {
+		      return nok(code4);
+		    }
+		    if (labelStart._inactive) {
+		      return labelEndNok(code4);
+		    }
+		    defined = self2.parser.defined.includes(normalizeIdentifier(self2.sliceSerialize({
+		      start: labelStart.end,
+		      end: self2.now()
+		    })));
+		    effects.enter("labelEnd");
+		    effects.enter("labelMarker");
+		    effects.consume(code4);
+		    effects.exit("labelMarker");
+		    effects.exit("labelEnd");
+		    return after;
+		  }
+		  function after(code4) {
+		    if (code4 === 40) {
+		      return effects.attempt(resourceConstruct, labelEndOk, defined ? labelEndOk : labelEndNok)(code4);
+		    }
+		    if (code4 === 91) {
+		      return effects.attempt(referenceFullConstruct, labelEndOk, defined ? referenceNotFull : labelEndNok)(code4);
+		    }
+		    return defined ? labelEndOk(code4) : labelEndNok(code4);
+		  }
+		  function referenceNotFull(code4) {
+		    return effects.attempt(referenceCollapsedConstruct, labelEndOk, labelEndNok)(code4);
+		  }
+		  function labelEndOk(code4) {
+		    labelStarts.pop();
+		    return ok3(code4);
+		  }
+		  function labelEndNok(code4) {
+		    labelStart._balanced = true;
+		    return nok(code4);
+		  }
+		}
+		function tokenizeResource(effects, ok3, nok) {
+		  return resourceStart;
+		  function resourceStart(code4) {
+		    effects.enter("resource");
+		    effects.enter("resourceMarker");
+		    effects.consume(code4);
+		    effects.exit("resourceMarker");
+		    return resourceBefore;
+		  }
+		  function resourceBefore(code4) {
+		    return markdownLineEndingOrSpace(code4) ? factoryWhitespace(effects, resourceOpen)(code4) : resourceOpen(code4);
+		  }
+		  function resourceOpen(code4) {
+		    if (code4 === 41) {
+		      return resourceEnd(code4);
+		    }
+		    return factoryDestination(effects, resourceDestinationAfter, resourceDestinationMissing, "resourceDestination", "resourceDestinationLiteral", "resourceDestinationLiteralMarker", "resourceDestinationRaw", "resourceDestinationString", 32)(code4);
+		  }
+		  function resourceDestinationAfter(code4) {
+		    return markdownLineEndingOrSpace(code4) ? factoryWhitespace(effects, resourceBetween)(code4) : resourceEnd(code4);
+		  }
+		  function resourceDestinationMissing(code4) {
+		    return nok(code4);
+		  }
+		  function resourceBetween(code4) {
+		    if (code4 === 34 || code4 === 39 || code4 === 40) {
+		      return factoryTitle(effects, resourceTitleAfter, nok, "resourceTitle", "resourceTitleMarker", "resourceTitleString")(code4);
+		    }
+		    return resourceEnd(code4);
+		  }
+		  function resourceTitleAfter(code4) {
+		    return markdownLineEndingOrSpace(code4) ? factoryWhitespace(effects, resourceEnd)(code4) : resourceEnd(code4);
+		  }
+		  function resourceEnd(code4) {
+		    if (code4 === 41) {
+		      effects.enter("resourceMarker");
+		      effects.consume(code4);
+		      effects.exit("resourceMarker");
+		      effects.exit("resource");
+		      return ok3;
+		    }
+		    return nok(code4);
+		  }
+		}
+		function tokenizeReferenceFull(effects, ok3, nok) {
+		  const self2 = this;
+		  return referenceFull;
+		  function referenceFull(code4) {
+		    return factoryLabel.call(self2, effects, referenceFullAfter, referenceFullMissing, "reference", "referenceMarker", "referenceString")(code4);
+		  }
+		  function referenceFullAfter(code4) {
+		    return self2.parser.defined.includes(normalizeIdentifier(self2.sliceSerialize(self2.events[self2.events.length - 1][1]).slice(1, -1))) ? ok3(code4) : nok(code4);
+		  }
+		  function referenceFullMissing(code4) {
+		    return nok(code4);
+		  }
+		}
+		function tokenizeReferenceCollapsed(effects, ok3, nok) {
+		  return referenceCollapsedStart;
+		  function referenceCollapsedStart(code4) {
+		    effects.enter("reference");
+		    effects.enter("referenceMarker");
+		    effects.consume(code4);
+		    effects.exit("referenceMarker");
+		    return referenceCollapsedOpen;
+		  }
+		  function referenceCollapsedOpen(code4) {
+		    if (code4 === 93) {
+		      effects.enter("referenceMarker");
+		      effects.consume(code4);
+		      effects.exit("referenceMarker");
+		      effects.exit("reference");
+		      return ok3;
+		    }
+		    return nok(code4);
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/label-start-image.js
+		var labelStartImage = {
+		  name: "labelStartImage",
+		  resolveAll: labelEnd.resolveAll,
+		  tokenize: tokenizeLabelStartImage
+		};
+		function tokenizeLabelStartImage(effects, ok3, nok) {
+		  const self2 = this;
+		  let labelImage;
+		  return start2;
+		  function start2(code4) {
+		    effects.enter("labelImage");
+		    effects.enter("labelImageMarker");
+		    effects.consume(code4);
+		    effects.exit("labelImageMarker");
+		    return open;
+		  }
+		  function open(code4) {
+		    if (code4 === 91) {
+		      effects.enter("labelMarker");
+		      effects.consume(code4);
+		      effects.exit("labelMarker");
+		      labelImage = effects.exit("labelImage");
+		      return after;
+		    }
+		    return nok(code4);
+		  }
+		  function after(code4) {
+		    if (code4 === 94 && "_hiddenFootnoteSupport" in self2.parser.constructs) {
+		      return nok(code4);
+		    }
+		    self2._labelStarts = self2._labelStarts || [];
+		    self2._labelStarts.push(labelImage);
+		    return ok3(code4);
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/label-start-link.js
+		var labelStartLink = {
+		  name: "labelStartLink",
+		  resolveAll: labelEnd.resolveAll,
+		  tokenize: tokenizeLabelStartLink
+		};
+		function tokenizeLabelStartLink(effects, ok3, nok) {
+		  const self2 = this;
+		  let labelLink;
+		  return start2;
+		  function start2(code4) {
+		    effects.enter("labelLink");
+		    effects.enter("labelMarker");
+		    effects.consume(code4);
+		    effects.exit("labelMarker");
+		    labelLink = effects.exit("labelLink");
+		    return after;
+		  }
+		  function after(code4) {
+		    if (code4 === 94 && "_hiddenFootnoteSupport" in self2.parser.constructs) {
+		      return nok(code4);
+		    }
+		    self2._labelStarts = self2._labelStarts || [];
+		    self2._labelStarts.push(labelLink);
+		    return ok3(code4);
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/line-ending.js
+		var lineEnding = {
+		  name: "lineEnding",
+		  tokenize: tokenizeLineEnding
+		};
+		function tokenizeLineEnding(effects, ok3) {
+		  return start2;
+		  function start2(code4) {
+		    effects.enter("lineEnding");
+		    effects.consume(code4);
+		    effects.exit("lineEnding");
+		    return factorySpace(effects, ok3, "linePrefix");
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/thematic-break.js
+		var thematicBreak = {
+		  name: "thematicBreak",
+		  tokenize: tokenizeThematicBreak
+		};
+		function tokenizeThematicBreak(effects, ok3, nok) {
+		  let size = 0;
+		  let marker;
+		  return start2;
+		  function start2(code4) {
+		    effects.enter("thematicBreak");
+		    return before(code4);
+		  }
+		  function before(code4) {
+		    marker = code4;
+		    return atBreak(code4);
+		  }
+		  function atBreak(code4) {
+		    if (code4 === marker) {
+		      effects.enter("thematicBreakSequence");
+		      return sequence(code4);
+		    }
+		    if (size >= 3 && (code4 === null || markdownLineEnding(code4))) {
+		      effects.exit("thematicBreak");
+		      return ok3(code4);
+		    }
+		    return nok(code4);
+		  }
+		  function sequence(code4) {
+		    if (code4 === marker) {
+		      effects.consume(code4);
+		      size++;
+		      return sequence;
+		    }
+		    effects.exit("thematicBreakSequence");
+		    return markdownSpace(code4) ? factorySpace(effects, atBreak, "whitespace")(code4) : atBreak(code4);
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/list.js
+		var list = {
+		  continuation: {
+		    tokenize: tokenizeListContinuation
+		  },
+		  exit: tokenizeListEnd,
+		  name: "list",
+		  tokenize: tokenizeListStart
+		};
+		var listItemPrefixWhitespaceConstruct = {
+		  partial: true,
+		  tokenize: tokenizeListItemPrefixWhitespace
+		};
+		var indentConstruct = {
+		  partial: true,
+		  tokenize: tokenizeIndent
+		};
+		function tokenizeListStart(effects, ok3, nok) {
+		  const self2 = this;
+		  const tail = self2.events[self2.events.length - 1];
+		  let initialSize = tail && tail[1].type === "linePrefix" ? tail[2].sliceSerialize(tail[1], true).length : 0;
+		  let size = 0;
+		  return start2;
+		  function start2(code4) {
+		    const kind = self2.containerState.type || (code4 === 42 || code4 === 43 || code4 === 45 ? "listUnordered" : "listOrdered");
+		    if (kind === "listUnordered" ? !self2.containerState.marker || code4 === self2.containerState.marker : asciiDigit(code4)) {
+		      if (!self2.containerState.type) {
+		        self2.containerState.type = kind;
+		        effects.enter(kind, {
+		          _container: true
+		        });
+		      }
+		      if (kind === "listUnordered") {
+		        effects.enter("listItemPrefix");
+		        return code4 === 42 || code4 === 45 ? effects.check(thematicBreak, nok, atMarker)(code4) : atMarker(code4);
+		      }
+		      if (!self2.interrupt || code4 === 49) {
+		        effects.enter("listItemPrefix");
+		        effects.enter("listItemValue");
+		        return inside(code4);
+		      }
+		    }
+		    return nok(code4);
+		  }
+		  function inside(code4) {
+		    if (asciiDigit(code4) && ++size < 10) {
+		      effects.consume(code4);
+		      return inside;
+		    }
+		    if ((!self2.interrupt || size < 2) && (self2.containerState.marker ? code4 === self2.containerState.marker : code4 === 41 || code4 === 46)) {
+		      effects.exit("listItemValue");
+		      return atMarker(code4);
+		    }
+		    return nok(code4);
+		  }
+		  function atMarker(code4) {
+		    effects.enter("listItemMarker");
+		    effects.consume(code4);
+		    effects.exit("listItemMarker");
+		    self2.containerState.marker = self2.containerState.marker || code4;
+		    return effects.check(
+		      blankLine,
+		      // Can’t be empty when interrupting.
+		      self2.interrupt ? nok : onBlank,
+		      effects.attempt(listItemPrefixWhitespaceConstruct, endOfPrefix, otherPrefix)
+		    );
+		  }
+		  function onBlank(code4) {
+		    self2.containerState.initialBlankLine = true;
+		    initialSize++;
+		    return endOfPrefix(code4);
+		  }
+		  function otherPrefix(code4) {
+		    if (markdownSpace(code4)) {
+		      effects.enter("listItemPrefixWhitespace");
+		      effects.consume(code4);
+		      effects.exit("listItemPrefixWhitespace");
+		      return endOfPrefix;
+		    }
+		    return nok(code4);
+		  }
+		  function endOfPrefix(code4) {
+		    self2.containerState.size = initialSize + self2.sliceSerialize(effects.exit("listItemPrefix"), true).length;
+		    return ok3(code4);
+		  }
+		}
+		function tokenizeListContinuation(effects, ok3, nok) {
+		  const self2 = this;
+		  self2.containerState._closeFlow = void 0;
+		  return effects.check(blankLine, onBlank, notBlank);
+		  function onBlank(code4) {
+		    self2.containerState.furtherBlankLines = self2.containerState.furtherBlankLines || self2.containerState.initialBlankLine;
+		    return factorySpace(effects, ok3, "listItemIndent", self2.containerState.size + 1)(code4);
+		  }
+		  function notBlank(code4) {
+		    if (self2.containerState.furtherBlankLines || !markdownSpace(code4)) {
+		      self2.containerState.furtherBlankLines = void 0;
+		      self2.containerState.initialBlankLine = void 0;
+		      return notInCurrentItem(code4);
+		    }
+		    self2.containerState.furtherBlankLines = void 0;
+		    self2.containerState.initialBlankLine = void 0;
+		    return effects.attempt(indentConstruct, ok3, notInCurrentItem)(code4);
+		  }
+		  function notInCurrentItem(code4) {
+		    self2.containerState._closeFlow = true;
+		    self2.interrupt = void 0;
+		    return factorySpace(effects, effects.attempt(list, ok3, nok), "linePrefix", self2.parser.constructs.disable.null.includes("codeIndented") ? void 0 : 4)(code4);
+		  }
+		}
+		function tokenizeIndent(effects, ok3, nok) {
+		  const self2 = this;
+		  return factorySpace(effects, afterPrefix, "listItemIndent", self2.containerState.size + 1);
+		  function afterPrefix(code4) {
+		    const tail = self2.events[self2.events.length - 1];
+		    return tail && tail[1].type === "listItemIndent" && tail[2].sliceSerialize(tail[1], true).length === self2.containerState.size ? ok3(code4) : nok(code4);
+		  }
+		}
+		function tokenizeListEnd(effects) {
+		  effects.exit(this.containerState.type);
+		}
+		function tokenizeListItemPrefixWhitespace(effects, ok3, nok) {
+		  const self2 = this;
+		  return factorySpace(effects, afterPrefix, "listItemPrefixWhitespace", self2.parser.constructs.disable.null.includes("codeIndented") ? void 0 : 4 + 1);
+		  function afterPrefix(code4) {
+		    const tail = self2.events[self2.events.length - 1];
+		    return !markdownSpace(code4) && tail && tail[1].type === "listItemPrefixWhitespace" ? ok3(code4) : nok(code4);
+		  }
+		}
+		
+		// node_modules/micromark-core-commonmark/lib/setext-underline.js
+		var setextUnderline = {
+		  name: "setextUnderline",
+		  resolveTo: resolveToSetextUnderline,
+		  tokenize: tokenizeSetextUnderline
+		};
+		function resolveToSetextUnderline(events, context) {
+		  const editMap = new EditMap();
+		  let index3 = events.length;
+		  let content3;
+		  let text7;
+		  let definition3;
+		  while (index3--) {
+		    if (events[index3][0] === "enter") {
+		      if (events[index3][1].type === "content") {
+		        content3 = index3;
+		        break;
+		      }
+		      if (events[index3][1].type === "paragraph") {
+		        text7 = index3;
+		      }
+		    } else {
+		      if (events[index3][1].type === "content") {
+		        editMap.add(index3, 1, []);
+		      }
+		      if (!definition3 && events[index3][1].type === "definition") {
+		        definition3 = index3;
+		      }
+		    }
+		  }
+		  const heading3 = {
+		    type: "setextHeading",
+		    start: {
+		      ...events[content3][1].start
+		    },
+		    end: {
+		      ...events[events.length - 1][1].end
+		    }
+		  };
+		  events[text7][1].type = "setextHeadingText";
+		  if (definition3) {
+		    editMap.add(text7, 0, [["enter", heading3, context]]);
+		    editMap.add(definition3 + 1, 0, [["exit", events[content3][1], context]]);
+		    events[content3][1].end = {
+		      ...events[definition3][1].end
+		    };
+		  } else {
+		    events[content3][1] = heading3;
+		  }
+		  editMap.add(events.length, 0, [["exit", heading3, context]]);
+		  editMap.consume(events);
+		  return events;
+		}
+		function tokenizeSetextUnderline(effects, ok3, nok) {
+		  const self2 = this;
+		  let marker;
+		  return start2;
+		  function start2(code4) {
+		    let index3 = self2.events.length;
+		    let paragraph3;
+		    while (index3--) {
+		      if (self2.events[index3][1].type !== "lineEnding" && self2.events[index3][1].type !== "linePrefix" && self2.events[index3][1].type !== "content") {
+		        paragraph3 = self2.events[index3][1].type === "paragraph";
+		        break;
+		      }
+		    }
+		    if (!self2.parser.lazy[self2.now().line] && (self2.interrupt || paragraph3)) {
+		      effects.enter("setextHeadingLine");
+		      marker = code4;
+		      return before(code4);
+		    }
+		    return nok(code4);
+		  }
+		  function before(code4) {
+		    effects.enter("setextHeadingLineSequence");
+		    return inside(code4);
+		  }
+		  function inside(code4) {
+		    if (code4 === marker) {
+		      effects.consume(code4);
+		      return inside;
+		    }
+		    effects.exit("setextHeadingLineSequence");
+		    return markdownSpace(code4) ? factorySpace(effects, after, "lineSuffix")(code4) : after(code4);
+		  }
+		  function after(code4) {
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      effects.exit("setextHeadingLine");
+		      return ok3(code4);
+		    }
+		    return nok(code4);
+		  }
+		}
+		
+		// node_modules/micromark/lib/initialize/flow.js
+		var flow = {
+		  tokenize: initializeFlow
+		};
+		function initializeFlow(effects) {
+		  const self2 = this;
+		  const initial = effects.attempt(
+		    // Try to parse a blank line.
+		    blankLine,
+		    atBlankEnding,
+		    // Try to parse initial flow (essentially, only code).
+		    effects.attempt(this.parser.constructs.flowInitial, afterConstruct, factorySpace(effects, effects.attempt(this.parser.constructs.flow, afterConstruct, effects.attempt(content2, afterConstruct)), "linePrefix"))
+		  );
+		  return initial;
+		  function atBlankEnding(code4) {
+		    if (code4 === null) {
+		      effects.consume(code4);
+		      return;
+		    }
+		    effects.enter("lineEndingBlank");
+		    effects.consume(code4);
+		    effects.exit("lineEndingBlank");
+		    self2.currentConstruct = void 0;
+		    return initial;
+		  }
+		  function afterConstruct(code4) {
+		    if (code4 === null) {
+		      effects.consume(code4);
+		      return;
+		    }
+		    effects.enter("lineEnding");
+		    effects.consume(code4);
+		    effects.exit("lineEnding");
+		    self2.currentConstruct = void 0;
+		    return initial;
+		  }
+		}
+		
+		// node_modules/micromark/lib/initialize/text.js
+		var resolver = {
+		  resolveAll: createResolver()
+		};
+		var string = initializeFactory("string");
+		var text2 = initializeFactory("text");
+		function initializeFactory(field) {
+		  return {
+		    resolveAll: createResolver(field === "text" ? resolveAllLineSuffixes : void 0),
+		    tokenize: initializeText
+		  };
+		  function initializeText(effects) {
+		    const self2 = this;
+		    const constructs2 = this.parser.constructs[field];
+		    const text7 = effects.attempt(constructs2, start2, notText);
+		    return start2;
+		    function start2(code4) {
+		      return atBreak(code4) ? text7(code4) : notText(code4);
+		    }
+		    function notText(code4) {
+		      if (code4 === null) {
+		        effects.consume(code4);
+		        return;
+		      }
+		      effects.enter("data");
+		      effects.consume(code4);
+		      return data;
+		    }
+		    function data(code4) {
+		      if (atBreak(code4)) {
+		        effects.exit("data");
+		        return text7(code4);
+		      }
+		      effects.consume(code4);
+		      return data;
+		    }
+		    function atBreak(code4) {
+		      if (code4 === null) {
+		        return true;
+		      }
+		      const list4 = constructs2[code4];
+		      let index3 = -1;
+		      if (list4) {
+		        while (++index3 < list4.length) {
+		          const item = list4[index3];
+		          if (!item.previous || item.previous.call(self2, self2.previous)) {
+		            return true;
+		          }
+		        }
+		      }
+		      return false;
+		    }
+		  }
+		}
+		function createResolver(extraResolver) {
+		  return resolveAllText;
+		  function resolveAllText(events, context) {
+		    let index3 = -1;
+		    let enter;
+		    while (++index3 <= events.length) {
+		      if (enter === void 0) {
+		        if (events[index3] && events[index3][1].type === "data") {
+		          enter = index3;
+		          index3++;
+		        }
+		      } else if (!events[index3] || events[index3][1].type !== "data") {
+		        if (index3 !== enter + 2) {
+		          events[enter][1].end = events[index3 - 1][1].end;
+		          events.splice(enter + 2, index3 - enter - 2);
+		          index3 = enter + 2;
+		        }
+		        enter = void 0;
+		      }
+		    }
+		    return extraResolver ? extraResolver(events, context) : events;
+		  }
+		}
+		function resolveAllLineSuffixes(events, context) {
+		  const editMap = new EditMap();
+		  let eventIndex = 0;
+		  while (++eventIndex <= events.length) {
+		    if ((eventIndex === events.length || events[eventIndex][1].type === "lineEnding") && events[eventIndex - 1][1].type === "data") {
+		      const data = events[eventIndex - 1][1];
+		      const chunks = context.sliceStream(data);
+		      let index3 = chunks.length;
+		      let bufferIndex = -1;
+		      let size = 0;
+		      let tabs;
+		      while (index3--) {
+		        const chunk = chunks[index3];
+		        if (typeof chunk === "string") {
+		          bufferIndex = chunk.length;
+		          while (chunk.charCodeAt(bufferIndex - 1) === 32) {
+		            size++;
+		            bufferIndex--;
+		          }
+		          if (bufferIndex) {
+		            break;
+		          }
+		          bufferIndex = -1;
+		        } else if (chunk === -2) {
+		          tabs = true;
+		          size++;
+		        } else if (chunk === -1) {
+		        } else {
+		          index3++;
+		          break;
+		        }
+		      }
+		      if (context._contentTypeTextTrailing && eventIndex === events.length) {
+		        size = 0;
+		      }
+		      if (size) {
+		        const token = {
+		          type: eventIndex === events.length || tabs || size < 2 ? "lineSuffix" : "hardBreakTrailing",
+		          start: {
+		            _bufferIndex: index3 ? bufferIndex : data.start._bufferIndex + bufferIndex,
+		            _index: data.start._index + index3,
+		            line: data.end.line,
+		            column: data.end.column - size,
+		            offset: data.end.offset - size
+		          },
+		          end: {
+		            ...data.end
+		          }
+		        };
+		        data.end = {
+		          ...token.start
+		        };
+		        if (data.start.offset === data.end.offset) {
+		          Object.assign(data, token);
+		        } else {
+		          editMap.add(eventIndex, 0, [["enter", token, context], ["exit", token, context]]);
+		        }
+		      }
+		      eventIndex++;
+		    }
+		  }
+		  editMap.consume(events);
+		  return events;
+		}
+		
+		// node_modules/micromark/lib/constructs.js
+		var constructs_exports = {};
+		__export(constructs_exports, {
+		  attentionMarkers: () => attentionMarkers,
+		  contentInitial: () => contentInitial,
+		  disable: () => disable,
+		  document: () => document3,
+		  flow: () => flow2,
+		  flowInitial: () => flowInitial,
+		  insideSpan: () => insideSpan,
+		  string: () => string2,
+		  text: () => text3
+		});
+		var document3 = {
+		  [42]: list,
+		  [43]: list,
+		  [45]: list,
+		  [48]: list,
+		  [49]: list,
+		  [50]: list,
+		  [51]: list,
+		  [52]: list,
+		  [53]: list,
+		  [54]: list,
+		  [55]: list,
+		  [56]: list,
+		  [57]: list,
+		  [62]: blockQuote
+		};
+		var contentInitial = {
+		  [91]: definition
+		};
+		var flowInitial = {
+		  [-2]: codeIndented,
+		  [-1]: codeIndented,
+		  [32]: codeIndented
+		};
+		var flow2 = {
+		  [35]: headingAtx,
+		  [42]: thematicBreak,
+		  [45]: [setextUnderline, thematicBreak],
+		  [60]: htmlFlow,
+		  [61]: setextUnderline,
+		  [95]: thematicBreak,
+		  [96]: codeFenced,
+		  [126]: codeFenced
+		};
+		var string2 = {
+		  [38]: characterReference,
+		  [92]: characterEscape
+		};
+		var text3 = {
+		  [-5]: lineEnding,
+		  [-4]: lineEnding,
+		  [-3]: lineEnding,
+		  [33]: labelStartImage,
+		  [38]: characterReference,
+		  [42]: attention,
+		  [60]: [autolink, htmlText],
+		  [91]: labelStartLink,
+		  [92]: [hardBreakEscape, characterEscape],
+		  [93]: labelEnd,
+		  [95]: attention,
+		  [96]: codeText
+		};
+		var insideSpan = {
+		  null: [attention, resolver]
+		};
+		var attentionMarkers = {
+		  null: [42, 95]
+		};
+		var disable = {
+		  null: []
+		};
+		
+		// node_modules/micromark/lib/create-tokenizer.js
+		function createTokenizer(parser, initialize, from) {
+		  let point4 = {
+		    _bufferIndex: -1,
+		    _index: 0,
+		    line: from && from.line || 1,
+		    column: from && from.column || 1,
+		    offset: from && from.offset || 0
+		  };
+		  const columnStart = {};
+		  const resolveAllConstructs = [];
+		  let chunks = [];
+		  let stack = [];
+		  let consumed = true;
+		  const effects = {
+		    attempt: constructFactory(onsuccessfulconstruct),
+		    check: constructFactory(onsuccessfulcheck),
+		    consume,
+		    enter,
+		    exit: exit3,
+		    interrupt: constructFactory(onsuccessfulcheck, {
+		      interrupt: true
+		    })
+		  };
+		  const context = {
+		    code: null,
+		    containerState: {},
+		    defineSkip,
+		    events: [],
+		    now,
+		    parser,
+		    previous: null,
+		    sliceSerialize,
+		    sliceStream,
+		    write
+		  };
+		  let state = initialize.tokenize.call(context, effects);
+		  let expectedCode;
+		  if (initialize.resolveAll) {
+		    resolveAllConstructs.push(initialize);
+		  }
+		  return context;
+		  function write(slice) {
+		    chunks = push(chunks, slice);
+		    main();
+		    if (chunks[chunks.length - 1] !== null) {
+		      return [];
+		    }
+		    addResult(initialize, 0);
+		    context.events = resolveAll(resolveAllConstructs, context.events, context);
+		    return context.events;
+		  }
+		  function sliceSerialize(token, expandTabs) {
+		    return serializeChunks(sliceStream(token), expandTabs);
+		  }
+		  function sliceStream(token) {
+		    return sliceChunks(chunks, token);
+		  }
+		  function now() {
+		    const {
+		      _bufferIndex,
+		      _index,
+		      line,
+		      column,
+		      offset
+		    } = point4;
+		    return {
+		      _bufferIndex,
+		      _index,
+		      line,
+		      column,
+		      offset
+		    };
+		  }
+		  function defineSkip(value) {
+		    columnStart[value.line] = value.column;
+		    accountForPotentialSkip();
+		  }
+		  function main() {
+		    while (point4._index < chunks.length) {
+		      const chunk = chunks[point4._index];
+		      if (typeof chunk === "string") {
+		        const chunkIndex = point4._index;
+		        if (point4._bufferIndex < 0) {
+		          point4._bufferIndex = 0;
+		        }
+		        while (point4._index === chunkIndex && point4._bufferIndex < chunk.length) {
+		          go(chunk.charCodeAt(point4._bufferIndex));
+		        }
+		      } else {
+		        go(chunk);
+		      }
+		    }
+		  }
+		  function go(code4) {
+		    consumed = void 0;
+		    expectedCode = code4;
+		    state = state(code4);
+		  }
+		  function consume(code4) {
+		    if (markdownLineEnding(code4)) {
+		      point4.line++;
+		      point4.column = 1;
+		      point4.offset += code4 === -3 ? 2 : 1;
+		      accountForPotentialSkip();
+		    } else if (code4 !== -1) {
+		      point4.column++;
+		      point4.offset++;
+		    }
+		    if (point4._bufferIndex < 0) {
+		      point4._index++;
+		    } else {
+		      point4._bufferIndex++;
+		      if (point4._bufferIndex === // Points w/ non-negative `_bufferIndex` reference
+		      // strings.
+		      /** @type {string} */
+		      chunks[point4._index].length) {
+		        point4._bufferIndex = -1;
+		        point4._index++;
+		      }
+		    }
+		    context.previous = code4;
+		    consumed = true;
+		  }
+		  function enter(type, fields) {
+		    const token = fields || {};
+		    token.type = type;
+		    token.start = now();
+		    context.events.push(["enter", token, context]);
+		    stack.push(token);
+		    return token;
+		  }
+		  function exit3(type) {
+		    const token = stack.pop();
+		    token.end = now();
+		    context.events.push(["exit", token, context]);
+		    return token;
+		  }
+		  function onsuccessfulconstruct(construct, info) {
+		    addResult(construct, info.from);
+		  }
+		  function onsuccessfulcheck(_, info) {
+		    info.restore();
+		  }
+		  function constructFactory(onreturn, fields) {
+		    return hook;
+		    function hook(constructs2, returnState, bogusState) {
+		      let listOfConstructs;
+		      let constructIndex;
+		      let currentConstruct;
+		      let info;
+		      return Array.isArray(constructs2) ? (
+		        /* c8 ignore next 1 */
+		        handleListOfConstructs(constructs2)
+		      ) : "tokenize" in constructs2 ? (
+		        // Looks like a construct.
+		        handleListOfConstructs([
+		          /** @type {Construct} */
+		          constructs2
+		        ])
+		      ) : handleMapOfConstructs(constructs2);
+		      function handleMapOfConstructs(map3) {
+		        return start2;
+		        function start2(code4) {
+		          const left = code4 !== null && map3[code4];
+		          const all2 = code4 !== null && map3.null;
+		          const list4 = [
+		            // To do: add more extension tests.
+		            /* c8 ignore next 2 */
+		            ...Array.isArray(left) ? left : left ? [left] : [],
+		            ...Array.isArray(all2) ? all2 : all2 ? [all2] : []
+		          ];
+		          return handleListOfConstructs(list4)(code4);
+		        }
+		      }
+		      function handleListOfConstructs(list4) {
+		        listOfConstructs = list4;
+		        constructIndex = 0;
+		        if (list4.length === 0) {
+		          return bogusState;
+		        }
+		        return handleConstruct(list4[constructIndex]);
+		      }
+		      function handleConstruct(construct) {
+		        return start2;
+		        function start2(code4) {
+		          info = store();
+		          currentConstruct = construct;
+		          if (!construct.partial) {
+		            context.currentConstruct = construct;
+		          }
+		          if (construct.name && context.parser.constructs.disable.null.includes(construct.name)) {
+		            return nok(code4);
+		          }
+		          return construct.tokenize.call(
+		            // If we do have fields, create an object w/ `context` as its
+		            // prototype.
+		            // This allows a “live binding”, which is needed for `interrupt`.
+		            fields ? Object.assign(Object.create(context), fields) : context,
+		            effects,
+		            ok3,
+		            nok
+		          )(code4);
+		        }
+		      }
+		      function ok3(code4) {
+		        consumed = true;
+		        onreturn(currentConstruct, info);
+		        return returnState;
+		      }
+		      function nok(code4) {
+		        consumed = true;
+		        info.restore();
+		        if (++constructIndex < listOfConstructs.length) {
+		          return handleConstruct(listOfConstructs[constructIndex]);
+		        }
+		        return bogusState;
+		      }
+		    }
+		  }
+		  function addResult(construct, from2) {
+		    if (construct.resolveAll && !resolveAllConstructs.includes(construct)) {
+		      resolveAllConstructs.push(construct);
+		    }
+		    if (construct.resolve) {
+		      splice(context.events, from2, context.events.length - from2, construct.resolve(context.events.slice(from2), context));
+		    }
+		    if (construct.resolveTo) {
+		      context.events = construct.resolveTo(context.events, context);
+		    }
+		  }
+		  function store() {
+		    const startPoint = now();
+		    const startPrevious = context.previous;
+		    const startCurrentConstruct = context.currentConstruct;
+		    const startEventsIndex = context.events.length;
+		    const startStack = Array.from(stack);
+		    return {
+		      from: startEventsIndex,
+		      restore
+		    };
+		    function restore() {
+		      point4 = startPoint;
+		      context.previous = startPrevious;
+		      context.currentConstruct = startCurrentConstruct;
+		      context.events.length = startEventsIndex;
+		      stack = startStack;
+		      accountForPotentialSkip();
+		    }
+		  }
+		  function accountForPotentialSkip() {
+		    if (point4.line in columnStart && point4.column < 2) {
+		      point4.column = columnStart[point4.line];
+		      point4.offset += columnStart[point4.line] - 1;
+		    }
+		  }
+		}
+		function sliceChunks(chunks, token) {
+		  const startIndex = token.start._index;
+		  const startBufferIndex = token.start._bufferIndex;
+		  const endIndex = token.end._index;
+		  const endBufferIndex = token.end._bufferIndex;
+		  let view;
+		  if (startIndex === endIndex) {
+		    view = [chunks[startIndex].slice(startBufferIndex, endBufferIndex)];
+		  } else {
+		    view = chunks.slice(startIndex, endIndex);
+		    if (startBufferIndex > -1) {
+		      const head = view[0];
+		      if (typeof head === "string") {
+		        view[0] = head.slice(startBufferIndex);
+		      } else {
+		        view.shift();
+		      }
+		    }
+		    if (endBufferIndex > 0) {
+		      view.push(chunks[endIndex].slice(0, endBufferIndex));
+		    }
+		  }
+		  return view;
+		}
+		function serializeChunks(chunks, expandTabs) {
+		  let index3 = -1;
+		  const result = [];
+		  let atTab;
+		  while (++index3 < chunks.length) {
+		    const chunk = chunks[index3];
+		    let value;
+		    if (typeof chunk === "string") {
+		      value = chunk;
+		    } else {
+		      switch (chunk) {
+		        case -5: {
+		          value = "\r";
+		          break;
+		        }
+		        case -4: {
+		          value = "\n";
+		          break;
+		        }
+		        case -3: {
+		          value = "\r\n";
+		          break;
+		        }
+		        case -2: {
+		          value = expandTabs ? " " : "	";
+		          break;
+		        }
+		        case -1: {
+		          if (!expandTabs && atTab) {
+		            continue;
+		          }
+		          value = " ";
+		          break;
+		        }
+		        default: {
+		          value = String.fromCharCode(chunk);
+		        }
+		      }
+		    }
+		    atTab = chunk === -2;
+		    result.push(value);
+		  }
+		  return result.join("");
+		}
+		
+		// node_modules/micromark/lib/parse.js
+		function parse(options) {
+		  const settings = options || {};
+		  const constructs2 = (
+		    /** @type {FullNormalizedExtension} */
+		    combineExtensions([constructs_exports, ...settings.extensions || []])
+		  );
+		  const parser = {
+		    constructs: constructs2,
+		    content: create2(content),
+		    defined: [],
+		    document: create2(document2),
+		    flow: create2(flow),
+		    lazy: {},
+		    string: create2(string),
+		    text: create2(text2)
+		  };
+		  return parser;
+		  function create2(initial) {
+		    return creator;
+		    function creator(from) {
+		      return createTokenizer(parser, initial, from);
+		    }
+		  }
+		}
+		
+		// node_modules/micromark/lib/postprocess.js
+		function postprocess(events) {
+		  while (!subtokenize(events)) {
+		  }
+		  return events;
+		}
+		
+		// node_modules/micromark/lib/preprocess.js
+		var search = /[\0\t\n\r]/g;
+		function preprocess() {
+		  let column = 1;
+		  let buffer = "";
+		  let start2 = true;
+		  let atCarriageReturn;
+		  return preprocessor;
+		  function preprocessor(value, encoding, end) {
+		    value = buffer + (typeof value === "string" ? value.toString() : new TextDecoder(encoding || void 0).decode(value));
+		    const chunks = [];
+		    let startPosition = 0;
+		    buffer = "";
+		    if (start2) {
+		      if (value.charCodeAt(0) === 65279) {
+		        startPosition++;
+		      }
+		      start2 = void 0;
+		    }
+		    while (startPosition < value.length) {
+		      search.lastIndex = startPosition;
+		      const match = search.exec(value);
+		      const endPosition = match && match.index !== void 0 ? match.index : value.length;
+		      const code4 = value.charCodeAt(endPosition);
+		      if (!match) {
+		        buffer = value.slice(startPosition);
+		        break;
+		      }
+		      if (code4 === 10 && startPosition === endPosition && atCarriageReturn) {
+		        chunks.push(-3);
+		        atCarriageReturn = void 0;
+		      } else {
+		        if (atCarriageReturn) {
+		          chunks.push(-5);
+		          atCarriageReturn = void 0;
+		        }
+		        if (startPosition < endPosition) {
+		          chunks.push(value.slice(startPosition, endPosition));
+		          column += endPosition - startPosition;
+		        }
+		        switch (code4) {
+		          case 0: {
+		            chunks.push(65533);
+		            column++;
+		            break;
+		          }
+		          case 9: {
+		            const next = Math.ceil(column / 4) * 4;
+		            chunks.push(-2);
+		            while (column++ < next) {
+		              chunks.push(-1);
+		            }
+		            break;
+		          }
+		          case 10: {
+		            chunks.push(-4);
+		            column = 1;
+		            break;
+		          }
+		          default: {
+		            atCarriageReturn = true;
+		            column = 1;
+		          }
+		        }
+		      }
+		      startPosition = endPosition + 1;
+		    }
+		    if (end) {
+		      if (atCarriageReturn) {
+		        chunks.push(-5);
+		      }
+		      if (buffer) {
+		        chunks.push(buffer);
+		      }
+		      chunks.push(null);
+		    }
+		    return chunks;
+		  }
+		}
+		
+		// node_modules/micromark-util-decode-string/index.js
+		var characterEscapeOrReference = /\\([!-/:-@[-`{-~])|&(#(?:\d{1,7}|x[\da-f]{1,6})|[\da-z]{1,31});/gi;
+		function decodeString(value) {
+		  return value.replace(characterEscapeOrReference, decode);
+		}
+		function decode($0, $1, $2) {
+		  if ($1) {
+		    return $1;
+		  }
+		  const head = $2.charCodeAt(0);
+		  if (head === 35) {
+		    const head2 = $2.charCodeAt(1);
+		    const hex = head2 === 120 || head2 === 88;
+		    return decodeNumericCharacterReference($2.slice(hex ? 2 : 1), hex ? 16 : 10);
+		  }
+		  return decodeNamedCharacterReference($2) || $0;
+		}
+		
+		// node_modules/mdast-util-from-markdown/lib/index.js
+		var own2 = {}.hasOwnProperty;
+		function fromMarkdown(value, encoding, options) {
+		  if (encoding && typeof encoding === "object") {
+		    options = encoding;
+		    encoding = void 0;
+		  }
+		  return compiler(options)(postprocess(parse(options).document().write(preprocess()(value, encoding, true))));
+		}
+		function compiler(options) {
+		  const config = {
+		    afterExit: [],
+		    beforeEnter: [],
+		    transforms: [],
+		    canContainEols: ["emphasis", "fragment", "heading", "paragraph", "strong"],
+		    enter: {
+		      autolink: opener(link3),
+		      autolinkProtocol: onenterdata,
+		      autolinkEmail: onenterdata,
+		      atxHeading: opener(heading3),
+		      blockQuote: opener(blockQuote2),
+		      characterEscape: onenterdata,
+		      characterReference: onenterdata,
+		      codeFenced: opener(codeFlow),
+		      codeFencedFenceInfo: buffer,
+		      codeFencedFenceMeta: buffer,
+		      codeIndented: opener(codeFlow, buffer),
+		      codeText: opener(codeText2, buffer),
+		      codeTextData: onenterdata,
+		      data: onenterdata,
+		      codeFlowValue: onenterdata,
+		      definition: opener(definition3),
+		      definitionDestinationString: buffer,
+		      definitionLabelString: buffer,
+		      definitionTitleString: buffer,
+		      emphasis: opener(emphasis3),
+		      hardBreakEscape: opener(hardBreak3),
+		      hardBreakTrailing: opener(hardBreak3),
+		      htmlFlow: opener(html5, buffer),
+		      htmlFlowData: onenterdata,
+		      htmlText: opener(html5, buffer),
+		      htmlTextData: onenterdata,
+		      image: opener(image3),
+		      label: buffer,
+		      link: opener(link3),
+		      listItem: opener(listItem3),
+		      listItemValue: onenterlistitemvalue,
+		      listOrdered: opener(list4, onenterlistordered),
+		      listUnordered: opener(list4),
+		      paragraph: opener(paragraph3),
+		      reference: onenterreference,
+		      referenceString: buffer,
+		      resourceDestinationString: buffer,
+		      resourceTitleString: buffer,
+		      setextHeading: opener(heading3),
+		      strong: opener(strong3),
+		      thematicBreak: opener(thematicBreak4)
+		    },
+		    exit: {
+		      atxHeading: closer(),
+		      atxHeadingSequence: onexitatxheadingsequence,
+		      autolink: closer(),
+		      autolinkEmail: onexitautolinkemail,
+		      autolinkProtocol: onexitautolinkprotocol,
+		      blockQuote: closer(),
+		      characterEscapeValue: onexitdata,
+		      characterReferenceMarkerHexadecimal: onexitcharacterreferencemarker,
+		      characterReferenceMarkerNumeric: onexitcharacterreferencemarker,
+		      characterReferenceValue: onexitcharacterreferencevalue,
+		      characterReference: onexitcharacterreference,
+		      codeFenced: closer(onexitcodefenced),
+		      codeFencedFence: onexitcodefencedfence,
+		      codeFencedFenceInfo: onexitcodefencedfenceinfo,
+		      codeFencedFenceMeta: onexitcodefencedfencemeta,
+		      codeFlowValue: onexitdata,
+		      codeIndented: closer(onexitcodeindented),
+		      codeText: closer(onexitcodetext),
+		      codeTextData: onexitdata,
+		      data: onexitdata,
+		      definition: closer(),
+		      definitionDestinationString: onexitdefinitiondestinationstring,
+		      definitionLabelString: onexitdefinitionlabelstring,
+		      definitionTitleString: onexitdefinitiontitlestring,
+		      emphasis: closer(),
+		      hardBreakEscape: closer(onexithardbreak),
+		      hardBreakTrailing: closer(onexithardbreak),
+		      htmlFlow: closer(onexithtmlflow),
+		      htmlFlowData: onexitdata,
+		      htmlText: closer(onexithtmltext),
+		      htmlTextData: onexitdata,
+		      image: closer(onexitimage),
+		      label: onexitlabel,
+		      labelText: onexitlabeltext,
+		      lineEnding: onexitlineending,
+		      link: closer(onexitlink),
+		      listItem: closer(),
+		      listOrdered: closer(),
+		      listUnordered: closer(),
+		      paragraph: closer(),
+		      referenceString: onexitreferencestring,
+		      resourceDestinationString: onexitresourcedestinationstring,
+		      resourceTitleString: onexitresourcetitlestring,
+		      resource: onexitresource,
+		      setextHeading: closer(onexitsetextheading),
+		      setextHeadingLineSequence: onexitsetextheadinglinesequence,
+		      setextHeadingText: onexitsetextheadingtext,
+		      strong: closer(),
+		      thematicBreak: closer()
+		    }
+		  };
+		  configure(config, (options || {}).mdastExtensions || []);
+		  const data = {};
+		  return compile;
+		  function compile(events) {
+		    let tree = {
+		      type: "root",
+		      children: [],
+		      position: void 0
+		    };
+		    const context = {
+		      stack: [tree],
+		      tokenStack: [],
+		      config,
+		      enter,
+		      exit: exit3,
+		      buffer,
+		      resume,
+		      data
+		    };
+		    const listStack = [];
+		    const prepared = [];
+		    let index3 = -1;
+		    while (++index3 < events.length) {
+		      prepared.push(events[index3]);
+		      if (events[index3][1].type === "listOrdered" || events[index3][1].type === "listUnordered") {
+		        if (events[index3][0] === "enter") {
+		          listStack.push(prepared.length - 1);
+		        } else {
+		          const tail = listStack.pop();
+		          prepareList(prepared, tail);
+		        }
+		      }
+		    }
+		    events = prepared;
+		    index3 = -1;
+		    while (++index3 < events.length) {
+		      const handler = config[events[index3][0]];
+		      if (events[index3][0] === "enter" && config.beforeEnter.length > 0) {
+		        callListeners(config.beforeEnter, {
+		          ...context,
+		          sliceSerialize: events[index3][2].sliceSerialize
+		        }, events[index3][1]);
+		      }
+		      if (own2.call(handler, events[index3][1].type)) {
+		        handler[events[index3][1].type].call({
+		          ...context,
+		          sliceSerialize: events[index3][2].sliceSerialize
+		        }, events[index3][1]);
+		      }
+		      if (events[index3][0] === "exit" && config.afterExit.length > 0) {
+		        callListeners(config.afterExit, {
+		          ...context,
+		          sliceSerialize: events[index3][2].sliceSerialize
+		        }, events[index3][1]);
+		      }
+		    }
+		    if (context.tokenStack.length > 0) {
+		      const tail = context.tokenStack[context.tokenStack.length - 1];
+		      const handler = tail[1] || defaultOnError;
+		      handler.call(context, void 0, tail[0]);
+		    }
+		    tree.position = {
+		      start: point3(events.length > 0 ? events[0][1].start : {
+		        line: 1,
+		        column: 1,
+		        offset: 0
+		      }),
+		      end: point3(events.length > 0 ? events[events.length - 2][1].end : {
+		        line: 1,
+		        column: 1,
+		        offset: 0
+		      })
+		    };
+		    index3 = -1;
+		    while (++index3 < config.transforms.length) {
+		      tree = config.transforms[index3](tree) || tree;
+		    }
+		    return tree;
+		  }
+		  function callListeners(listeners2, context, token) {
+		    let index3 = -1;
+		    while (++index3 < listeners2.length) {
+		      listeners2[index3].call(context, token);
+		    }
+		  }
+		  function prepareList(events, start2) {
+		    const end = events.length - 1;
+		    let index3 = start2 - 1;
+		    let containerBalance = -1;
+		    let listSpread = false;
+		    let listItem4;
+		    let lineIndex;
+		    let firstBlankLineIndex;
+		    let atMarker;
+		    const insertions = [];
+		    while (++index3 <= end) {
+		      const event = events[index3];
+		      switch (event[1].type) {
+		        case "listUnordered":
+		        case "listOrdered":
+		        case "blockQuote": {
+		          if (event[0] === "enter") {
+		            containerBalance++;
+		          } else {
+		            containerBalance--;
+		          }
+		          atMarker = void 0;
+		          break;
+		        }
+		        case "lineEndingBlank": {
+		          if (event[0] === "enter") {
+		            if (listItem4 && !atMarker && !containerBalance && !firstBlankLineIndex) {
+		              firstBlankLineIndex = index3;
+		            }
+		            atMarker = void 0;
+		          }
+		          break;
+		        }
+		        case "linePrefix":
+		        case "listItemValue":
+		        case "listItemMarker":
+		        case "listItemPrefix":
+		        case "listItemPrefixWhitespace": {
+		          break;
+		        }
+		        default: {
+		          atMarker = void 0;
+		        }
+		      }
+		      if (!containerBalance && event[0] === "enter" && event[1].type === "listItemPrefix" || containerBalance === -1 && event[0] === "exit" && (event[1].type === "listUnordered" || event[1].type === "listOrdered")) {
+		        if (listItem4) {
+		          let tailIndex = index3;
+		          lineIndex = void 0;
+		          while (tailIndex--) {
+		            const tailEvent = events[tailIndex];
+		            if (tailEvent[1].type === "lineEnding" || tailEvent[1].type === "lineEndingBlank") {
+		              if (tailEvent[0] === "exit") continue;
+		              if (lineIndex) {
+		                events[lineIndex][1].type = "lineEndingBlank";
+		                listSpread = true;
+		              }
+		              tailEvent[1].type = "lineEnding";
+		              lineIndex = tailIndex;
+		            } else if (tailEvent[1].type === "linePrefix" || tailEvent[1].type === "blockQuotePrefix" || tailEvent[1].type === "blockQuotePrefixWhitespace" || tailEvent[1].type === "blockQuoteMarker" || tailEvent[1].type === "listItemIndent") {
+		            } else {
+		              break;
+		            }
+		          }
+		          if (firstBlankLineIndex && (!lineIndex || firstBlankLineIndex < lineIndex)) {
+		            listItem4._spread = true;
+		          }
+		          listItem4.end = Object.assign({}, lineIndex ? events[lineIndex][1].start : event[1].end);
+		          insertions.push({
+		            at: lineIndex || index3,
+		            event: ["exit", listItem4, event[2]]
+		          });
+		        }
+		        if (event[1].type === "listItemPrefix") {
+		          const item = {
+		            type: "listItem",
+		            _spread: false,
+		            start: Object.assign({}, event[1].start),
+		            // @ts-expect-error: we’ll add `end` in a second.
+		            end: void 0
+		          };
+		          listItem4 = item;
+		          insertions.push({
+		            at: index3,
+		            event: ["enter", item, event[2]]
+		          });
+		          firstBlankLineIndex = void 0;
+		          atMarker = true;
+		        }
+		      }
+		    }
+		    const listEvents = events.splice(start2);
+		    let insertion = 0;
+		    index3 = -1;
+		    while (++index3 < listEvents.length) {
+		      while (insertion < insertions.length && insertions[insertion].at === start2 + index3) {
+		        events.push(insertions[insertion++].event);
+		      }
+		      events.push(listEvents[index3]);
+		    }
+		    events[start2][1]._spread = listSpread;
+		  }
+		  function opener(create2, and) {
+		    return open;
+		    function open(token) {
+		      enter.call(this, create2(token), token);
+		      if (and) and.call(this, token);
+		    }
+		  }
+		  function buffer() {
+		    this.stack.push({
+		      type: "fragment",
+		      children: []
+		    });
+		  }
+		  function enter(node2, token, errorHandler) {
+		    const parent = this.stack[this.stack.length - 1];
+		    const siblings = parent.children;
+		    siblings.push(node2);
+		    this.stack.push(node2);
+		    this.tokenStack.push([token, errorHandler || void 0]);
+		    node2.position = {
+		      start: point3(token.start),
+		      // @ts-expect-error: `end` will be patched later.
+		      end: void 0
+		    };
+		  }
+		  function closer(and) {
+		    return close;
+		    function close(token) {
+		      if (and) and.call(this, token);
+		      exit3.call(this, token);
+		    }
+		  }
+		  function exit3(token, onExitError) {
+		    const node2 = this.stack.pop();
+		    const open = this.tokenStack.pop();
+		    if (!open) {
+		      throw new Error("Cannot close `" + token.type + "` (" + stringifyPosition({
+		        start: token.start,
+		        end: token.end
+		      }) + "): it\u2019s not open");
+		    }
+		    if (open[0].type !== token.type) {
+		      if (onExitError) {
+		        onExitError.call(this, token, open[0]);
+		      } else {
+		        const handler = open[1] || defaultOnError;
+		        handler.call(this, token, open[0]);
+		      }
+		    }
+		    node2.position.end = point3(token.end);
+		  }
+		  function resume() {
+		    return toString(this.stack.pop());
+		  }
+		  function onenterlistordered() {
+		    this.data.expectingFirstListItemValue = true;
+		  }
+		  function onenterlistitemvalue(token) {
+		    if (this.data.expectingFirstListItemValue) {
+		      const ancestor = this.stack[this.stack.length - 2];
+		      ancestor.start = Number.parseInt(this.sliceSerialize(token), 10);
+		      this.data.expectingFirstListItemValue = void 0;
+		    }
+		  }
+		  function onexitcodefencedfenceinfo() {
+		    const data2 = this.resume();
+		    const node2 = this.stack[this.stack.length - 1];
+		    node2.lang = data2;
+		  }
+		  function onexitcodefencedfencemeta() {
+		    const data2 = this.resume();
+		    const node2 = this.stack[this.stack.length - 1];
+		    node2.meta = data2;
+		  }
+		  function onexitcodefencedfence() {
+		    if (this.data.flowCodeInside) return;
+		    this.buffer();
+		    this.data.flowCodeInside = true;
+		  }
+		  function onexitcodefenced() {
+		    const data2 = this.resume();
+		    const node2 = this.stack[this.stack.length - 1];
+		    node2.value = data2.replace(/^(\r?\n|\r)|(\r?\n|\r)$/g, "");
+		    this.data.flowCodeInside = void 0;
+		  }
+		  function onexitcodeindented() {
+		    const data2 = this.resume();
+		    const node2 = this.stack[this.stack.length - 1];
+		    node2.value = data2.replace(/(\r?\n|\r)$/g, "");
+		  }
+		  function onexitdefinitionlabelstring(token) {
+		    const label = this.resume();
+		    const node2 = this.stack[this.stack.length - 1];
+		    node2.label = label;
+		    node2.identifier = normalizeIdentifier(this.sliceSerialize(token)).toLowerCase();
+		  }
+		  function onexitdefinitiontitlestring() {
+		    const data2 = this.resume();
+		    const node2 = this.stack[this.stack.length - 1];
+		    node2.title = data2;
+		  }
+		  function onexitdefinitiondestinationstring() {
+		    const data2 = this.resume();
+		    const node2 = this.stack[this.stack.length - 1];
+		    node2.url = data2;
+		  }
+		  function onexitatxheadingsequence(token) {
+		    const node2 = this.stack[this.stack.length - 1];
+		    if (!node2.depth) {
+		      const depth = this.sliceSerialize(token).length;
+		      node2.depth = depth;
+		    }
+		  }
+		  function onexitsetextheadingtext() {
+		    this.data.setextHeadingSlurpLineEnding = true;
+		  }
+		  function onexitsetextheadinglinesequence(token) {
+		    const node2 = this.stack[this.stack.length - 1];
+		    node2.depth = this.sliceSerialize(token).codePointAt(0) === 61 ? 1 : 2;
+		  }
+		  function onexitsetextheading() {
+		    this.data.setextHeadingSlurpLineEnding = void 0;
+		  }
+		  function onenterdata(token) {
+		    const node2 = this.stack[this.stack.length - 1];
+		    const siblings = node2.children;
+		    let tail = siblings[siblings.length - 1];
+		    if (!tail || tail.type !== "text") {
+		      tail = text7();
+		      tail.position = {
+		        start: point3(token.start),
+		        // @ts-expect-error: we’ll add `end` later.
+		        end: void 0
+		      };
+		      siblings.push(tail);
+		    }
+		    this.stack.push(tail);
+		  }
+		  function onexitdata(token) {
+		    const tail = this.stack.pop();
+		    tail.value += this.sliceSerialize(token);
+		    tail.position.end = point3(token.end);
+		  }
+		  function onexitlineending(token) {
+		    const context = this.stack[this.stack.length - 1];
+		    if (this.data.atHardBreak) {
+		      const tail = context.children[context.children.length - 1];
+		      tail.position.end = point3(token.end);
+		      this.data.atHardBreak = void 0;
+		      return;
+		    }
+		    if (!this.data.setextHeadingSlurpLineEnding && config.canContainEols.includes(context.type)) {
+		      onenterdata.call(this, token);
+		      onexitdata.call(this, token);
+		    }
+		  }
+		  function onexithardbreak() {
+		    this.data.atHardBreak = true;
+		  }
+		  function onexithtmlflow() {
+		    const data2 = this.resume();
+		    const node2 = this.stack[this.stack.length - 1];
+		    node2.value = data2;
+		  }
+		  function onexithtmltext() {
+		    const data2 = this.resume();
+		    const node2 = this.stack[this.stack.length - 1];
+		    node2.value = data2;
+		  }
+		  function onexitcodetext() {
+		    const data2 = this.resume();
+		    const node2 = this.stack[this.stack.length - 1];
+		    node2.value = data2;
+		  }
+		  function onexitlink() {
+		    const node2 = this.stack[this.stack.length - 1];
+		    if (this.data.inReference) {
+		      const referenceType = this.data.referenceType || "shortcut";
+		      node2.type += "Reference";
+		      node2.referenceType = referenceType;
+		      delete node2.url;
+		      delete node2.title;
+		    } else {
+		      delete node2.identifier;
+		      delete node2.label;
+		    }
+		    this.data.referenceType = void 0;
+		  }
+		  function onexitimage() {
+		    const node2 = this.stack[this.stack.length - 1];
+		    if (this.data.inReference) {
+		      const referenceType = this.data.referenceType || "shortcut";
+		      node2.type += "Reference";
+		      node2.referenceType = referenceType;
+		      delete node2.url;
+		      delete node2.title;
+		    } else {
+		      delete node2.identifier;
+		      delete node2.label;
+		    }
+		    this.data.referenceType = void 0;
+		  }
+		  function onexitlabeltext(token) {
+		    const string3 = this.sliceSerialize(token);
+		    const ancestor = this.stack[this.stack.length - 2];
+		    ancestor.label = decodeString(string3);
+		    ancestor.identifier = normalizeIdentifier(string3).toLowerCase();
+		  }
+		  function onexitlabel() {
+		    const fragment = this.stack[this.stack.length - 1];
+		    const value = this.resume();
+		    const node2 = this.stack[this.stack.length - 1];
+		    this.data.inReference = true;
+		    if (node2.type === "link") {
+		      const children = fragment.children;
+		      node2.children = children;
+		    } else {
+		      node2.alt = value;
+		    }
+		  }
+		  function onexitresourcedestinationstring() {
+		    const data2 = this.resume();
+		    const node2 = this.stack[this.stack.length - 1];
+		    node2.url = data2;
+		  }
+		  function onexitresourcetitlestring() {
+		    const data2 = this.resume();
+		    const node2 = this.stack[this.stack.length - 1];
+		    node2.title = data2;
+		  }
+		  function onexitresource() {
+		    this.data.inReference = void 0;
+		  }
+		  function onenterreference() {
+		    this.data.referenceType = "collapsed";
+		  }
+		  function onexitreferencestring(token) {
+		    const label = this.resume();
+		    const node2 = this.stack[this.stack.length - 1];
+		    node2.label = label;
+		    node2.identifier = normalizeIdentifier(this.sliceSerialize(token)).toLowerCase();
+		    this.data.referenceType = "full";
+		  }
+		  function onexitcharacterreferencemarker(token) {
+		    this.data.characterReferenceType = token.type;
+		  }
+		  function onexitcharacterreferencevalue(token) {
+		    const data2 = this.sliceSerialize(token);
+		    const type = this.data.characterReferenceType;
+		    let value;
+		    if (type) {
+		      value = decodeNumericCharacterReference(data2, type === "characterReferenceMarkerNumeric" ? 10 : 16);
+		      this.data.characterReferenceType = void 0;
+		    } else {
+		      const result = decodeNamedCharacterReference(data2);
+		      value = result;
+		    }
+		    const tail = this.stack[this.stack.length - 1];
+		    tail.value += value;
+		  }
+		  function onexitcharacterreference(token) {
+		    const tail = this.stack.pop();
+		    tail.position.end = point3(token.end);
+		  }
+		  function onexitautolinkprotocol(token) {
+		    onexitdata.call(this, token);
+		    const node2 = this.stack[this.stack.length - 1];
+		    node2.url = this.sliceSerialize(token);
+		  }
+		  function onexitautolinkemail(token) {
+		    onexitdata.call(this, token);
+		    const node2 = this.stack[this.stack.length - 1];
+		    node2.url = "mailto:" + this.sliceSerialize(token);
+		  }
+		  function blockQuote2() {
+		    return {
+		      type: "blockquote",
+		      children: [],
+		      position: void 0
+		    };
+		  }
+		  function codeFlow() {
+		    return {
+		      type: "code",
+		      lang: null,
+		      meta: null,
+		      value: "",
+		      position: void 0
+		    };
+		  }
+		  function codeText2() {
+		    return {
+		      type: "inlineCode",
+		      value: "",
+		      position: void 0
+		    };
+		  }
+		  function definition3() {
+		    return {
+		      type: "definition",
+		      identifier: "",
+		      label: null,
+		      title: null,
+		      url: "",
+		      position: void 0
+		    };
+		  }
+		  function emphasis3() {
+		    return {
+		      type: "emphasis",
+		      children: [],
+		      position: void 0
+		    };
+		  }
+		  function heading3() {
+		    return {
+		      type: "heading",
+		      // @ts-expect-error `depth` will be set later.
+		      depth: 0,
+		      children: [],
+		      position: void 0
+		    };
+		  }
+		  function hardBreak3() {
+		    return {
+		      type: "break",
+		      position: void 0
+		    };
+		  }
+		  function html5() {
+		    return {
+		      type: "html",
+		      value: "",
+		      position: void 0
+		    };
+		  }
+		  function image3() {
+		    return {
+		      type: "image",
+		      title: null,
+		      url: "",
+		      alt: null,
+		      position: void 0
+		    };
+		  }
+		  function link3() {
+		    return {
+		      type: "link",
+		      title: null,
+		      url: "",
+		      children: [],
+		      position: void 0
+		    };
+		  }
+		  function list4(token) {
+		    return {
+		      type: "list",
+		      ordered: token.type === "listOrdered",
+		      start: null,
+		      spread: token._spread,
+		      children: [],
+		      position: void 0
+		    };
+		  }
+		  function listItem3(token) {
+		    return {
+		      type: "listItem",
+		      spread: token._spread,
+		      checked: null,
+		      children: [],
+		      position: void 0
+		    };
+		  }
+		  function paragraph3() {
+		    return {
+		      type: "paragraph",
+		      children: [],
+		      position: void 0
+		    };
+		  }
+		  function strong3() {
+		    return {
+		      type: "strong",
+		      children: [],
+		      position: void 0
+		    };
+		  }
+		  function text7() {
+		    return {
+		      type: "text",
+		      value: "",
+		      position: void 0
+		    };
+		  }
+		  function thematicBreak4() {
+		    return {
+		      type: "thematicBreak",
+		      position: void 0
+		    };
+		  }
+		}
+		function point3(d) {
+		  return {
+		    line: d.line,
+		    column: d.column,
+		    offset: d.offset
+		  };
+		}
+		function configure(combined, extensions) {
+		  let index3 = -1;
+		  while (++index3 < extensions.length) {
+		    const value = extensions[index3];
+		    if (Array.isArray(value)) {
+		      configure(combined, value);
+		    } else {
+		      extension(combined, value);
+		    }
+		  }
+		}
+		function extension(combined, extension2) {
+		  let key;
+		  for (key in extension2) {
+		    if (own2.call(extension2, key)) {
+		      switch (key) {
+		        case "canContainEols": {
+		          const right = extension2[key];
+		          if (right) {
+		            combined[key].push(...right);
+		          }
+		          break;
+		        }
+		        case "transforms": {
+		          const right = extension2[key];
+		          if (right) {
+		            combined[key].push(...right);
+		          }
+		          break;
+		        }
+		        case "afterExit":
+		        case "beforeEnter": {
+		          const right = extension2[key];
+		          if (right) {
+		            combined[key].push(right);
+		          }
+		          break;
+		        }
+		        case "enter":
+		        case "exit": {
+		          const right = extension2[key];
+		          if (right) {
+		            Object.assign(combined[key], right);
+		          }
+		          break;
+		        }
+		      }
+		    }
+		  }
+		}
+		function defaultOnError(left, right) {
+		  if (left) {
+		    throw new Error("Cannot close `" + left.type + "` (" + stringifyPosition({
+		      start: left.start,
+		      end: left.end
+		    }) + "): a different token (`" + right.type + "`, " + stringifyPosition({
+		      start: right.start,
+		      end: right.end
+		    }) + ") is open");
+		  }
+		  throw new Error("Cannot close document, a token (`" + right.type + "`, " + stringifyPosition({
+		    start: right.start,
+		    end: right.end
+		  }) + ") is still open");
+		}
+		
+		// node_modules/remark-parse/lib/index.js
+		function remarkParse(options) {
+		  const self2 = this;
+		  self2.parser = parser;
+		  function parser(doc) {
+		    return fromMarkdown(doc, {
+		      ...self2.data("settings"),
+		      ...options,
+		      // Note: these options are not in the readme.
+		      // The goal is for them to be set by plugins on `data` instead of being
+		      // passed by users.
+		      extensions: self2.data("micromarkExtensions") || [],
+		      mdastExtensions: self2.data("fromMarkdownExtensions") || []
+		    });
+		  }
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/blockquote.js
+		function blockquote(state, node2) {
+		  const result = {
+		    type: "element",
+		    tagName: "blockquote",
+		    properties: {},
+		    children: state.wrap(state.all(node2), true)
+		  };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/break.js
+		function hardBreak(state, node2) {
+		  const result = { type: "element", tagName: "br", properties: {}, children: [] };
+		  state.patch(node2, result);
+		  return [state.applyData(node2, result), { type: "text", value: "\n" }];
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/code.js
+		function code(state, node2) {
+		  const value = node2.value ? node2.value + "\n" : "";
+		  const properties = {};
+		  const language = node2.lang ? node2.lang.split(/\s+/) : [];
+		  if (language.length > 0) {
+		    properties.className = ["language-" + language[0]];
+		  }
+		  let result = {
+		    type: "element",
+		    tagName: "code",
+		    properties,
+		    children: [{ type: "text", value }]
+		  };
+		  if (node2.meta) {
+		    result.data = { meta: node2.meta };
+		  }
+		  state.patch(node2, result);
+		  result = state.applyData(node2, result);
+		  result = { type: "element", tagName: "pre", properties: {}, children: [result] };
+		  state.patch(node2, result);
+		  return result;
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/delete.js
+		function strikethrough(state, node2) {
+		  const result = {
+		    type: "element",
+		    tagName: "del",
+		    properties: {},
+		    children: state.all(node2)
+		  };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/emphasis.js
+		function emphasis(state, node2) {
+		  const result = {
+		    type: "element",
+		    tagName: "em",
+		    properties: {},
+		    children: state.all(node2)
+		  };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/footnote-reference.js
+		function footnoteReference(state, node2) {
+		  const clobberPrefix = typeof state.options.clobberPrefix === "string" ? state.options.clobberPrefix : "user-content-";
+		  const id = String(node2.identifier).toUpperCase();
+		  const safeId = normalizeUri(id.toLowerCase());
+		  const index3 = state.footnoteOrder.indexOf(id);
+		  let counter;
+		  let reuseCounter = state.footnoteCounts.get(id);
+		  if (reuseCounter === void 0) {
+		    reuseCounter = 0;
+		    state.footnoteOrder.push(id);
+		    counter = state.footnoteOrder.length;
+		  } else {
+		    counter = index3 + 1;
+		  }
+		  reuseCounter += 1;
+		  state.footnoteCounts.set(id, reuseCounter);
+		  const link3 = {
+		    type: "element",
+		    tagName: "a",
+		    properties: {
+		      href: "#" + clobberPrefix + "fn-" + safeId,
+		      id: clobberPrefix + "fnref-" + safeId + (reuseCounter > 1 ? "-" + reuseCounter : ""),
+		      dataFootnoteRef: true,
+		      ariaDescribedBy: ["footnote-label"]
+		    },
+		    children: [{ type: "text", value: String(counter) }]
+		  };
+		  state.patch(node2, link3);
+		  const sup = {
+		    type: "element",
+		    tagName: "sup",
+		    properties: {},
+		    children: [link3]
+		  };
+		  state.patch(node2, sup);
+		  return state.applyData(node2, sup);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/heading.js
+		function heading(state, node2) {
+		  const result = {
+		    type: "element",
+		    tagName: "h" + node2.depth,
+		    properties: {},
+		    children: state.all(node2)
+		  };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/html.js
+		function html3(state, node2) {
+		  if (state.options.allowDangerousHtml) {
+		    const result = { type: "raw", value: node2.value };
+		    state.patch(node2, result);
+		    return state.applyData(node2, result);
+		  }
+		  return void 0;
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/revert.js
+		function revert(state, node2) {
+		  const subtype = node2.referenceType;
+		  let suffix = "]";
+		  if (subtype === "collapsed") {
+		    suffix += "[]";
+		  } else if (subtype === "full") {
+		    suffix += "[" + (node2.label || node2.identifier) + "]";
+		  }
+		  if (node2.type === "imageReference") {
+		    return [{ type: "text", value: "![" + node2.alt + suffix }];
+		  }
+		  const contents = state.all(node2);
+		  const head = contents[0];
+		  if (head && head.type === "text") {
+		    head.value = "[" + head.value;
+		  } else {
+		    contents.unshift({ type: "text", value: "[" });
+		  }
+		  const tail = contents[contents.length - 1];
+		  if (tail && tail.type === "text") {
+		    tail.value += suffix;
+		  } else {
+		    contents.push({ type: "text", value: suffix });
+		  }
+		  return contents;
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/image-reference.js
+		function imageReference(state, node2) {
+		  const id = String(node2.identifier).toUpperCase();
+		  const definition3 = state.definitionById.get(id);
+		  if (!definition3) {
+		    return revert(state, node2);
+		  }
+		  const properties = { src: normalizeUri(definition3.url || "") };
+		  if (node2.alt !== null && node2.alt !== void 0) {
+		    properties.alt = node2.alt;
+		  }
+		  if (definition3.title !== null && definition3.title !== void 0) {
+		    properties.title = definition3.title;
+		  }
+		  const result = { type: "element", tagName: "img", properties, children: [] };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/image.js
+		function image(state, node2) {
+		  const properties = { src: normalizeUri(node2.url) };
+		  if (node2.alt !== null && node2.alt !== void 0) {
+		    properties.alt = node2.alt;
+		  }
+		  if (node2.title !== null && node2.title !== void 0) {
+		    properties.title = node2.title;
+		  }
+		  const result = { type: "element", tagName: "img", properties, children: [] };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/inline-code.js
+		function inlineCode(state, node2) {
+		  const text7 = { type: "text", value: node2.value.replace(/\r?\n|\r/g, " ") };
+		  state.patch(node2, text7);
+		  const result = {
+		    type: "element",
+		    tagName: "code",
+		    properties: {},
+		    children: [text7]
+		  };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/link-reference.js
+		function linkReference(state, node2) {
+		  const id = String(node2.identifier).toUpperCase();
+		  const definition3 = state.definitionById.get(id);
+		  if (!definition3) {
+		    return revert(state, node2);
+		  }
+		  const properties = { href: normalizeUri(definition3.url || "") };
+		  if (definition3.title !== null && definition3.title !== void 0) {
+		    properties.title = definition3.title;
+		  }
+		  const result = {
+		    type: "element",
+		    tagName: "a",
+		    properties,
+		    children: state.all(node2)
+		  };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/link.js
+		function link(state, node2) {
+		  const properties = { href: normalizeUri(node2.url) };
+		  if (node2.title !== null && node2.title !== void 0) {
+		    properties.title = node2.title;
+		  }
+		  const result = {
+		    type: "element",
+		    tagName: "a",
+		    properties,
+		    children: state.all(node2)
+		  };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/list-item.js
+		function listItem(state, node2, parent) {
+		  const results = state.all(node2);
+		  const loose = parent ? listLoose(parent) : listItemLoose(node2);
+		  const properties = {};
+		  const children = [];
+		  if (typeof node2.checked === "boolean") {
+		    const head = results[0];
+		    let paragraph3;
+		    if (head && head.type === "element" && head.tagName === "p") {
+		      paragraph3 = head;
+		    } else {
+		      paragraph3 = { type: "element", tagName: "p", properties: {}, children: [] };
+		      results.unshift(paragraph3);
+		    }
+		    if (paragraph3.children.length > 0) {
+		      paragraph3.children.unshift({ type: "text", value: " " });
+		    }
+		    paragraph3.children.unshift({
+		      type: "element",
+		      tagName: "input",
+		      properties: { type: "checkbox", checked: node2.checked, disabled: true },
+		      children: []
+		    });
+		    properties.className = ["task-list-item"];
+		  }
+		  let index3 = -1;
+		  while (++index3 < results.length) {
+		    const child = results[index3];
+		    if (loose || index3 !== 0 || child.type !== "element" || child.tagName !== "p") {
+		      children.push({ type: "text", value: "\n" });
+		    }
+		    if (child.type === "element" && child.tagName === "p" && !loose) {
+		      children.push(...child.children);
+		    } else {
+		      children.push(child);
+		    }
+		  }
+		  const tail = results[results.length - 1];
+		  if (tail && (loose || tail.type !== "element" || tail.tagName !== "p")) {
+		    children.push({ type: "text", value: "\n" });
+		  }
+		  const result = { type: "element", tagName: "li", properties, children };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		function listLoose(node2) {
+		  let loose = false;
+		  if (node2.type === "list") {
+		    loose = node2.spread || false;
+		    const { children } = node2;
+		    let index3 = -1;
+		    while (!loose && ++index3 < children.length) {
+		      loose = listItemLoose(children[index3]);
+		    }
+		  }
+		  return loose;
+		}
+		function listItemLoose(node2) {
+		  const { spread } = node2;
+		  return spread === null || spread === void 0 ? node2.children.length > 1 : spread;
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/list.js
+		function list2(state, node2) {
+		  const properties = {};
+		  const results = state.all(node2);
+		  let index3 = -1;
+		  if (typeof node2.start === "number" && node2.start !== 1) {
+		    properties.start = node2.start;
+		  }
+		  while (++index3 < results.length) {
+		    const child = results[index3];
+		    if (child.type === "element" && child.tagName === "li" && child.properties && Array.isArray(child.properties.className) && child.properties.className.includes("task-list-item")) {
+		      properties.className = ["contains-task-list"];
+		      break;
+		    }
+		  }
+		  const result = {
+		    type: "element",
+		    tagName: node2.ordered ? "ol" : "ul",
+		    properties,
+		    children: state.wrap(results, true)
+		  };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/paragraph.js
+		function paragraph(state, node2) {
+		  const result = {
+		    type: "element",
+		    tagName: "p",
+		    properties: {},
+		    children: state.all(node2)
+		  };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/root.js
+		function root2(state, node2) {
+		  const result = { type: "root", children: state.wrap(state.all(node2)) };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/strong.js
+		function strong(state, node2) {
+		  const result = {
+		    type: "element",
+		    tagName: "strong",
+		    properties: {},
+		    children: state.all(node2)
+		  };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/table.js
+		function table(state, node2) {
+		  const rows = state.all(node2);
+		  const firstRow = rows.shift();
+		  const tableContent = [];
+		  if (firstRow) {
+		    const head = {
+		      type: "element",
+		      tagName: "thead",
+		      properties: {},
+		      children: state.wrap([firstRow], true)
+		    };
+		    state.patch(node2.children[0], head);
+		    tableContent.push(head);
+		  }
+		  if (rows.length > 0) {
+		    const body = {
+		      type: "element",
+		      tagName: "tbody",
+		      properties: {},
+		      children: state.wrap(rows, true)
+		    };
+		    const start2 = pointStart(node2.children[1]);
+		    const end = pointEnd(node2.children[node2.children.length - 1]);
+		    if (start2 && end) body.position = { start: start2, end };
+		    tableContent.push(body);
+		  }
+		  const result = {
+		    type: "element",
+		    tagName: "table",
+		    properties: {},
+		    children: state.wrap(tableContent, true)
+		  };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/table-row.js
+		function tableRow(state, node2, parent) {
+		  const siblings = parent ? parent.children : void 0;
+		  const rowIndex = siblings ? siblings.indexOf(node2) : 1;
+		  const tagName = rowIndex === 0 ? "th" : "td";
+		  const align = parent && parent.type === "table" ? parent.align : void 0;
+		  const length = align ? align.length : node2.children.length;
+		  let cellIndex = -1;
+		  const cells = [];
+		  while (++cellIndex < length) {
+		    const cell = node2.children[cellIndex];
+		    const properties = {};
+		    const alignValue = align ? align[cellIndex] : void 0;
+		    if (alignValue) {
+		      properties.align = alignValue;
+		    }
+		    let result2 = { type: "element", tagName, properties, children: [] };
+		    if (cell) {
+		      result2.children = state.all(cell);
+		      state.patch(cell, result2);
+		      result2 = state.applyData(cell, result2);
+		    }
+		    cells.push(result2);
+		  }
+		  const result = {
+		    type: "element",
+		    tagName: "tr",
+		    properties: {},
+		    children: state.wrap(cells, true)
+		  };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/table-cell.js
+		function tableCell(state, node2) {
+		  const result = {
+		    type: "element",
+		    tagName: "td",
+		    // Assume body cell.
+		    properties: {},
+		    children: state.all(node2)
+		  };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/trim-lines/index.js
+		var tab = 9;
+		var space = 32;
+		function trimLines(value) {
+		  const source = String(value);
+		  const search2 = /\r?\n|\r/g;
+		  let match = search2.exec(source);
+		  let last = 0;
+		  const lines = [];
+		  while (match) {
+		    lines.push(
+		      trimLine(source.slice(last, match.index), last > 0, true),
+		      match[0]
+		    );
+		    last = match.index + match[0].length;
+		    match = search2.exec(source);
+		  }
+		  lines.push(trimLine(source.slice(last), last > 0, false));
+		  return lines.join("");
+		}
+		function trimLine(value, start2, end) {
+		  let startIndex = 0;
+		  let endIndex = value.length;
+		  if (start2) {
+		    let code4 = value.codePointAt(startIndex);
+		    while (code4 === tab || code4 === space) {
+		      startIndex++;
+		      code4 = value.codePointAt(startIndex);
+		    }
+		  }
+		  if (end) {
+		    let code4 = value.codePointAt(endIndex - 1);
+		    while (code4 === tab || code4 === space) {
+		      endIndex--;
+		      code4 = value.codePointAt(endIndex - 1);
+		    }
+		  }
+		  return endIndex > startIndex ? value.slice(startIndex, endIndex) : "";
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/text.js
+		function text4(state, node2) {
+		  const result = { type: "text", value: trimLines(String(node2.value)) };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/thematic-break.js
+		function thematicBreak2(state, node2) {
+		  const result = {
+		    type: "element",
+		    tagName: "hr",
+		    properties: {},
+		    children: []
+		  };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/handlers/index.js
+		var handlers = {
+		  blockquote,
+		  break: hardBreak,
+		  code,
+		  delete: strikethrough,
+		  emphasis,
+		  footnoteReference,
+		  heading,
+		  html: html3,
+		  imageReference,
+		  image,
+		  inlineCode,
+		  linkReference,
+		  link,
+		  listItem,
+		  list: list2,
+		  paragraph,
+		  // @ts-expect-error: root is different, but hard to type.
+		  root: root2,
+		  strong,
+		  table,
+		  tableCell,
+		  tableRow,
+		  text: text4,
+		  thematicBreak: thematicBreak2,
+		  toml: ignore,
+		  yaml: ignore,
+		  definition: ignore,
+		  footnoteDefinition: ignore
+		};
+		function ignore() {
+		  return void 0;
+		}
+		
+		// node_modules/@ungap/structured-clone/esm/types.js
+		var VOID = -1;
+		var PRIMITIVE = 0;
+		var ARRAY = 1;
+		var OBJECT = 2;
+		var DATE = 3;
+		var REGEXP = 4;
+		var MAP = 5;
+		var SET = 6;
+		var ERROR = 7;
+		var BIGINT = 8;
+		
+		// node_modules/@ungap/structured-clone/esm/deserialize.js
+		var { defineProperty } = Object;
+		var env = typeof self === "object" ? self : globalThis;
+		var guard = (name2, init) => {
+		  switch (name2) {
+		    case "Function":
+		    case "SharedWorker":
+		    case "Worker":
+		    case "eval":
+		    case "setInterval":
+		    case "setTimeout":
+		      throw new TypeError("unable to deserialize " + name2);
+		  }
+		  return new env[name2](init);
+		};
+		var deserializer = ($, _) => {
+		  const as = (out, index3) => {
+		    $.set(index3, out);
+		    return out;
+		  };
+		  const unpair = (index3) => {
+		    if ($.has(index3))
+		      return $.get(index3);
+		    const [type, value] = _[index3];
+		    switch (type) {
+		      case PRIMITIVE:
+		      case VOID:
+		        return as(value, index3);
+		      case ARRAY: {
+		        const arr = as([], index3);
+		        for (const index4 of value)
+		          arr.push(unpair(index4));
+		        return arr;
+		      }
+		      case OBJECT: {
+		        const object = as({}, index3);
+		        for (const [key, index4] of value) {
+		          const k = unpair(key), value2 = unpair(index4);
+		          if (k === "__proto__") defineProperty(object, k, {
+		            value: value2,
+		            configurable: true,
+		            enumerable: true,
+		            writable: true
+		          });
+		          else object[k] = value2;
+		        }
+		        return object;
+		      }
+		      case DATE:
+		        return as(new Date(value), index3);
+		      case REGEXP: {
+		        const { source, flags } = value;
+		        return as(new RegExp(source, flags), index3);
+		      }
+		      case MAP: {
+		        const map3 = as(/* @__PURE__ */ new Map(), index3);
+		        for (const [key, index4] of value)
+		          map3.set(unpair(key), unpair(index4));
+		        return map3;
+		      }
+		      case SET: {
+		        const set = as(/* @__PURE__ */ new Set(), index3);
+		        for (const index4 of value)
+		          set.add(unpair(index4));
+		        return set;
+		      }
+		      case ERROR: {
+		        const { name: name2, message } = value;
+		        return as(
+		          typeof env[name2] === "function" ? guard(name2, message) : new Error(message),
+		          index3
+		        );
+		      }
+		      case BIGINT:
+		        return as(BigInt(value), index3);
+		      case "BigInt":
+		        return as(Object(BigInt(value)), index3);
+		      case "ArrayBuffer":
+		        return as(new Uint8Array(value).buffer, value);
+		      case "DataView": {
+		        const { buffer } = new Uint8Array(value);
+		        return as(new DataView(buffer), value);
+		      }
+		      case "-0":
+		        return -0;
+		    }
+		    return as(guard(type, value), index3);
+		  };
+		  return unpair;
+		};
+		var deserialize = (serialized) => deserializer(/* @__PURE__ */ new Map(), serialized)(0);
+		
+		// node_modules/@ungap/structured-clone/esm/serialize.js
+		var EMPTY = "";
+		var { toString: toString2 } = {};
+		var { keys, is } = Object;
+		var typeOf = (value) => {
+		  const type = typeof value;
+		  if (type !== "object" || !value)
+		    return [PRIMITIVE, type];
+		  const asString = toString2.call(value).slice(8, -1);
+		  switch (asString) {
+		    case "Array":
+		      return [ARRAY, EMPTY];
+		    case "Object":
+		      return [OBJECT, EMPTY];
+		    case "Date":
+		      return [DATE, EMPTY];
+		    case "RegExp":
+		      return [REGEXP, EMPTY];
+		    case "Map":
+		      return [MAP, EMPTY];
+		    case "Set":
+		      return [SET, EMPTY];
+		    case "DataView":
+		      return [ARRAY, asString];
+		  }
+		  if (asString.includes("Array"))
+		    return [ARRAY, asString];
+		  if (value instanceof Error)
+		    return [ERROR, value.name || "Error"];
+		  return [OBJECT, asString];
+		};
+		var shouldSkip = ([TYPE, type]) => TYPE === PRIMITIVE && (type === "function" || type === "symbol");
+		var serializer = (strict, json, $, _) => {
+		  const as = (out, value) => {
+		    const index3 = _.push(out) - 1;
+		    $.set(value, index3);
+		    return index3;
+		  };
+		  const pair2 = (value) => {
+		    if ($.has(value))
+		      return $.get(value);
+		    let [TYPE, type] = typeOf(value);
+		    switch (TYPE) {
+		      case PRIMITIVE: {
+		        let entry = value;
+		        switch (type) {
+		          case "bigint":
+		            TYPE = BIGINT;
+		            entry = value.toString();
+		            break;
+		          case "number":
+		            if (!value && is(value, -0))
+		              return _.push(["-0"]) - 1;
+		            break;
+		          case "function":
+		          case "symbol":
+		            if (strict)
+		              throw new TypeError("unable to serialize " + type);
+		            entry = null;
+		            break;
+		          case "undefined":
+		            return as([VOID], value);
+		        }
+		        return as([TYPE, entry], value);
+		      }
+		      case ARRAY: {
+		        if (type) {
+		          let spread = value;
+		          if (type === "DataView") {
+		            spread = new Uint8Array(value.buffer);
+		          } else if (type === "ArrayBuffer") {
+		            spread = new Uint8Array(value);
+		          }
+		          return as([type, [...spread]], value);
+		        }
+		        const arr = [];
+		        const index3 = as([TYPE, arr], value);
+		        for (const entry of value)
+		          arr.push(pair2(entry));
+		        return index3;
+		      }
+		      case OBJECT: {
+		        if (type) {
+		          switch (type) {
+		            case "BigInt":
+		              return as([type, value.toString()], value);
+		            case "Boolean":
+		            case "Number":
+		            case "String":
+		              return as([type, value.valueOf()], value);
+		          }
+		        }
+		        if (json && "toJSON" in value)
+		          return pair2(value.toJSON());
+		        const entries = [];
+		        const index3 = as([TYPE, entries], value);
+		        for (const key of keys(value)) {
+		          if (strict || !shouldSkip(typeOf(value[key])))
+		            entries.push([pair2(key), pair2(value[key])]);
+		        }
+		        return index3;
+		      }
+		      case DATE:
+		        return as([TYPE, isNaN(value.getTime()) ? EMPTY : value.toISOString()], value);
+		      case REGEXP: {
+		        const { source, flags } = value;
+		        return as([TYPE, { source, flags }], value);
+		      }
+		      case MAP: {
+		        const entries = [];
+		        const index3 = as([TYPE, entries], value);
+		        for (const [key, entry] of value) {
+		          if (strict || !(shouldSkip(typeOf(key)) || shouldSkip(typeOf(entry))))
+		            entries.push([pair2(key), pair2(entry)]);
+		        }
+		        return index3;
+		      }
+		      case SET: {
+		        const entries = [];
+		        const index3 = as([TYPE, entries], value);
+		        for (const entry of value) {
+		          if (strict || !shouldSkip(typeOf(entry)))
+		            entries.push(pair2(entry));
+		        }
+		        return index3;
+		      }
+		    }
+		    const { message } = value;
+		    return as([TYPE, { name: type, message }], value);
+		  };
+		  return pair2;
+		};
+		var serialize = (value, { json, lossy } = {}) => {
+		  const _ = [];
+		  return serializer(!(json || lossy), !!json, /* @__PURE__ */ new Map(), _)(value), _;
+		};
+		
+		// node_modules/@ungap/structured-clone/esm/index.js
+		var esm_default = typeof structuredClone === "function" ? (
+		  /* c8 ignore start */
+		  (any, options) => options && ("json" in options || "lossy" in options) ? deserialize(serialize(any, options)) : structuredClone(any)
+		) : (any, options) => deserialize(serialize(any, options));
+		
+		// node_modules/mdast-util-to-hast/lib/footer.js
+		function defaultFootnoteBackContent(_, rereferenceIndex) {
+		  const result = [{ type: "text", value: "\u21A9" }];
+		  if (rereferenceIndex > 1) {
+		    result.push({
+		      type: "element",
+		      tagName: "sup",
+		      properties: {},
+		      children: [{ type: "text", value: String(rereferenceIndex) }]
+		    });
+		  }
+		  return result;
+		}
+		function defaultFootnoteBackLabel(referenceIndex, rereferenceIndex) {
+		  return "Back to reference " + (referenceIndex + 1) + (rereferenceIndex > 1 ? "-" + rereferenceIndex : "");
+		}
+		function footer(state) {
+		  const clobberPrefix = typeof state.options.clobberPrefix === "string" ? state.options.clobberPrefix : "user-content-";
+		  const footnoteBackContent = state.options.footnoteBackContent || defaultFootnoteBackContent;
+		  const footnoteBackLabel = state.options.footnoteBackLabel || defaultFootnoteBackLabel;
+		  const footnoteLabel = state.options.footnoteLabel || "Footnotes";
+		  const footnoteLabelTagName = state.options.footnoteLabelTagName || "h2";
+		  const footnoteLabelProperties = state.options.footnoteLabelProperties || {
+		    className: ["sr-only"]
+		  };
+		  const contents = [];
+		  const listItems = [];
+		  let referenceIndex = -1;
+		  while (++referenceIndex < state.footnoteOrder.length) {
+		    const definition3 = state.footnoteById.get(
+		      state.footnoteOrder[referenceIndex]
+		    );
+		    if (definition3) {
+		      contents[referenceIndex] = state.all(definition3);
+		    }
+		  }
+		  referenceIndex = -1;
+		  while (++referenceIndex < state.footnoteOrder.length) {
+		    const definition3 = state.footnoteById.get(
+		      state.footnoteOrder[referenceIndex]
+		    );
+		    if (!definition3) {
+		      continue;
+		    }
+		    const content3 = contents[referenceIndex];
+		    const id = String(definition3.identifier).toUpperCase();
+		    const safeId = normalizeUri(id.toLowerCase());
+		    let rereferenceIndex = 0;
+		    const backReferences = [];
+		    const counts = state.footnoteCounts.get(id);
+		    while (counts !== void 0 && ++rereferenceIndex <= counts) {
+		      if (backReferences.length > 0) {
+		        backReferences.push({ type: "text", value: " " });
+		      }
+		      let children = typeof footnoteBackContent === "string" ? footnoteBackContent : footnoteBackContent(referenceIndex, rereferenceIndex);
+		      if (typeof children === "string") {
+		        children = { type: "text", value: children };
+		      }
+		      backReferences.push({
+		        type: "element",
+		        tagName: "a",
+		        properties: {
+		          href: "#" + clobberPrefix + "fnref-" + safeId + (rereferenceIndex > 1 ? "-" + rereferenceIndex : ""),
+		          dataFootnoteBackref: "",
+		          ariaLabel: typeof footnoteBackLabel === "string" ? footnoteBackLabel : footnoteBackLabel(referenceIndex, rereferenceIndex),
+		          className: ["data-footnote-backref"]
+		        },
+		        children: Array.isArray(children) ? children : [children]
+		      });
+		    }
+		    const tail = content3[content3.length - 1];
+		    if (tail && tail.type === "element" && tail.tagName === "p") {
+		      const tailTail = tail.children[tail.children.length - 1];
+		      if (tailTail && tailTail.type === "text") {
+		        tailTail.value += " ";
+		      } else {
+		        tail.children.push({ type: "text", value: " " });
+		      }
+		      tail.children.push(...backReferences);
+		    } else {
+		      content3.push(...backReferences);
+		    }
+		    const listItem3 = {
+		      type: "element",
+		      tagName: "li",
+		      properties: { id: clobberPrefix + "fn-" + safeId },
+		      children: state.wrap(content3, true)
+		    };
+		    state.patch(definition3, listItem3);
+		    listItems.push(listItem3);
+		  }
+		  if (listItems.length === 0) {
+		    return;
+		  }
+		  return {
+		    type: "element",
+		    tagName: "section",
+		    properties: { dataFootnotes: true, className: ["footnotes"] },
+		    children: [
+		      {
+		        type: "element",
+		        tagName: footnoteLabelTagName,
+		        properties: {
+		          ...esm_default(footnoteLabelProperties),
+		          id: "footnote-label"
+		        },
+		        children: [{ type: "text", value: footnoteLabel }]
+		      },
+		      { type: "text", value: "\n" },
+		      {
+		        type: "element",
+		        tagName: "ol",
+		        properties: {},
+		        children: state.wrap(listItems, true)
+		      },
+		      { type: "text", value: "\n" }
+		    ]
+		  };
+		}
+		
+		// node_modules/unist-util-is/lib/index.js
+		var convert = (
+		  // Note: overloads in JSDoc can’t yet use different `@template`s.
+		  /**
+		   * @type {(
+		   *   (<Condition extends string>(test: Condition) => (node: unknown, index?: number | null | undefined, parent?: Parent | null | undefined, context?: unknown) => node is Node & {type: Condition}) &
+		   *   (<Condition extends Props>(test: Condition) => (node: unknown, index?: number | null | undefined, parent?: Parent | null | undefined, context?: unknown) => node is Node & Condition) &
+		   *   (<Condition extends TestFunction>(test: Condition) => (node: unknown, index?: number | null | undefined, parent?: Parent | null | undefined, context?: unknown) => node is Node & Predicate<Condition, Node>) &
+		   *   ((test?: null | undefined) => (node?: unknown, index?: number | null | undefined, parent?: Parent | null | undefined, context?: unknown) => node is Node) &
+		   *   ((test?: Test) => Check)
+		   * )}
+		   */
+		  /**
+		   * @param {Test} [test]
+		   * @returns {Check}
+		   */
+		  (function(test) {
+		    if (test === null || test === void 0) {
+		      return ok2;
+		    }
+		    if (typeof test === "function") {
+		      return castFactory(test);
+		    }
+		    if (typeof test === "object") {
+		      return Array.isArray(test) ? anyFactory(test) : (
+		        // Cast because `ReadonlyArray` goes into the above but `isArray`
+		        // narrows to `Array`.
+		        propertiesFactory(
+		          /** @type {Props} */
+		          test
+		        )
+		      );
+		    }
+		    if (typeof test === "string") {
+		      return typeFactory(test);
+		    }
+		    throw new Error("Expected function, string, or object as test");
+		  })
+		);
+		function anyFactory(tests) {
+		  const checks2 = [];
+		  let index3 = -1;
+		  while (++index3 < tests.length) {
+		    checks2[index3] = convert(tests[index3]);
+		  }
+		  return castFactory(any);
+		  function any(...parameters) {
+		    let index4 = -1;
+		    while (++index4 < checks2.length) {
+		      if (checks2[index4].apply(this, parameters)) return true;
+		    }
+		    return false;
+		  }
+		}
+		function propertiesFactory(check2) {
+		  const checkAsRecord = (
+		    /** @type {Record<string, unknown>} */
+		    check2
+		  );
+		  return castFactory(all2);
+		  function all2(node2) {
+		    const nodeAsRecord = (
+		      /** @type {Record<string, unknown>} */
+		      /** @type {unknown} */
+		      node2
+		    );
+		    let key;
+		    for (key in check2) {
+		      if (nodeAsRecord[key] !== checkAsRecord[key]) return false;
+		    }
+		    return true;
+		  }
+		}
+		function typeFactory(check2) {
+		  return castFactory(type);
+		  function type(node2) {
+		    return node2 && node2.type === check2;
+		  }
+		}
+		function castFactory(testFunction) {
+		  return check2;
+		  function check2(value, index3, parent) {
+		    return Boolean(
+		      looksLikeANode(value) && testFunction.call(
+		        this,
+		        value,
+		        typeof index3 === "number" ? index3 : void 0,
+		        parent || void 0
+		      )
+		    );
+		  }
+		}
+		function ok2() {
+		  return true;
+		}
+		function looksLikeANode(value) {
+		  return value !== null && typeof value === "object" && "type" in value;
+		}
+		
+		// node_modules/unist-util-visit-parents/lib/color.js
+		function color(d) {
+		  return d;
+		}
+		
+		// node_modules/unist-util-visit-parents/lib/index.js
+		var empty2 = [];
+		var CONTINUE = true;
+		var EXIT = false;
+		var SKIP = "skip";
+		function visitParents(tree, testOrEnterOrVisitors, enterOrVisitorsOrReverse, reverse) {
+		  if (!tree || typeof tree !== "object") {
+		    throw new Error("Unexpected value `" + tree + "` for `tree`, expected node");
+		  }
+		  let preorder = true;
+		  let check2;
+		  let visitors;
+		  let enter;
+		  let exit3;
+		  if (typeof enterOrVisitorsOrReverse === "function" || enterOrVisitorsOrReverse && typeof enterOrVisitorsOrReverse === "object") {
+		    check2 = /** @type {Test} */
+		    testOrEnterOrVisitors;
+		    visitors = enterOrVisitorsOrReverse;
+		    if (reverse) preorder = false;
+		  } else {
+		    visitors = /** @type {Visitors | Visitor} */
+		    testOrEnterOrVisitors;
+		    if (enterOrVisitorsOrReverse) preorder = false;
+		  }
+		  if (typeof visitors === "function") {
+		    enter = visitors;
+		  } else if (visitors && typeof visitors === "object") {
+		    if (visitors.enter === null || visitors.enter === void 0) {
+		    } else if (typeof visitors.enter === "function") {
+		      enter = visitors.enter;
+		    } else {
+		      throw new Error(
+		        "Unexpected value `" + visitors.enter + "` for `visitors.enter`, expected optional visitor"
+		      );
+		    }
+		    if (typeof visitors.exit === "function") {
+		      exit3 = visitors.exit;
+		    } else {
+		      throw new Error(
+		        "Unexpected value `" + visitors.exit + "` for `visitors.exit`, expected visitor (pass a visitor directly if you only want an enter visitor)"
+		      );
+		    }
+		  } else {
+		    throw new Error(
+		      "Unexpected value `" + visitors + "` for `enter` or `visitors`, expected visitor or object with visitors"
+		    );
+		  }
+		  const is3 = convert(check2);
+		  const step = preorder ? 1 : -1;
+		  factory(tree, void 0, [])();
+		  function factory(node2, index3, parents) {
+		    const value = (
+		      /** @type {Record<string, unknown>} */
+		      node2 && typeof node2 === "object" ? node2 : {}
+		    );
+		    if (typeof value.type === "string") {
+		      const name2 = (
+		        // `hast`
+		        typeof value.tagName === "string" ? value.tagName : (
+		          // `xast`
+		          typeof value.name === "string" ? value.name : void 0
+		        )
+		      );
+		      Object.defineProperty(visit2, "name", {
+		        value: "node (" + color(node2.type + (name2 ? "<" + name2 + ">" : "")) + ")"
+		      });
+		    }
+		    return visit2;
+		    function visit2() {
+		      const matches = !check2 || is3(node2, index3, parents[parents.length - 1] || void 0);
+		      let result = empty2;
+		      if (enter && matches) {
+		        result = toResult(enter(node2, parents, index3));
+		        if (result[0] === EXIT) {
+		          return result;
+		        }
+		      }
+		      if ("children" in node2 && node2.children) {
+		        const nodeAsParent = (
+		          /** @type {UnistParent} */
+		          node2
+		        );
+		        if (nodeAsParent.children && result[0] !== SKIP) {
+		          let offset = (preorder ? -1 : nodeAsParent.children.length) + step;
+		          const grandparents = [...parents, nodeAsParent];
+		          while (offset > -1 && offset < nodeAsParent.children.length) {
+		            const child = nodeAsParent.children[offset];
+		            const subresult = factory(child, offset, grandparents)();
+		            if (subresult[0] === EXIT) {
+		              return subresult;
+		            }
+		            offset = typeof subresult[1] === "number" ? subresult[1] : offset + step;
+		          }
+		        }
+		      }
+		      if (exit3 && matches) {
+		        const exitResult = toResult(exit3(node2, parents, index3));
+		        if (exitResult[0] === SKIP) {
+		          throw new Error(
+		            "Unexpected value `" + exitResult[0] + "` from `exit`, expected `CONTINUE`, `EXIT`, index, or nothing"
+		          );
+		        }
+		        if (exitResult[0] === EXIT || typeof exitResult[1] === "number") {
+		          return exitResult;
+		        }
+		      }
+		      return result;
+		    }
+		  }
+		}
+		function toResult(value) {
+		  if (Array.isArray(value)) {
+		    return value;
+		  }
+		  if (typeof value === "number") {
+		    return [CONTINUE, value];
+		  }
+		  return value === null || value === void 0 ? empty2 : [value];
+		}
+		
+		// node_modules/unist-util-visit/lib/index.js
+		function visit(tree, testOrEnterOrVisitors, enterOrVisitorsOrReverse, maybeReverse) {
+		  let check2;
+		  let visitors;
+		  let reverse;
+		  if (typeof enterOrVisitorsOrReverse === "function" || enterOrVisitorsOrReverse && typeof enterOrVisitorsOrReverse === "object") {
+		    check2 = /** @type {Test} */
+		    testOrEnterOrVisitors;
+		    visitors = enterOrVisitorsOrReverse;
+		    reverse = maybeReverse;
+		  } else {
+		    visitors = /** @type {Visitor | Visitors} */
+		    testOrEnterOrVisitors;
+		    reverse = enterOrVisitorsOrReverse;
+		  }
+		  if (typeof visitors === "function") {
+		    visitParents(tree, check2, wrap(visitors), reverse);
+		  } else {
+		    visitParents(tree, check2, wrapVisitors(visitors), reverse);
+		  }
+		}
+		function wrapVisitors(visitors) {
+		  if (!visitors || typeof visitors !== "object") return visitors;
+		  return {
+		    enter: typeof visitors.enter === "function" ? wrap(visitors.enter) : visitors.enter,
+		    exit: typeof visitors.exit === "function" ? wrap(visitors.exit) : visitors.exit
+		  };
+		}
+		function wrap(visitor) {
+		  return overload;
+		  function overload(node2, parents, index3) {
+		    return visitor(node2, index3, parents[parents.length - 1]);
+		  }
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/state.js
+		var own3 = {}.hasOwnProperty;
+		var emptyOptions3 = {};
+		function createState(tree, options) {
+		  const settings = options || emptyOptions3;
+		  const definitionById = /* @__PURE__ */ new Map();
+		  const footnoteById = /* @__PURE__ */ new Map();
+		  const footnoteCounts = /* @__PURE__ */ new Map();
+		  const handlers2 = { ...handlers, ...settings.handlers };
+		  const state = {
+		    all: all2,
+		    applyData,
+		    definitionById,
+		    footnoteById,
+		    footnoteCounts,
+		    footnoteOrder: [],
+		    handlers: handlers2,
+		    one: one3,
+		    options: settings,
+		    patch,
+		    wrap: wrap2
+		  };
+		  visit(tree, function(node2) {
+		    if (node2.type === "definition" || node2.type === "footnoteDefinition") {
+		      const id = String(node2.identifier).toUpperCase();
+		      if (node2.type === "definition") {
+		        if (!definitionById.has(id)) {
+		          definitionById.set(id, node2);
+		        }
+		      } else if (!footnoteById.has(id)) {
+		        footnoteById.set(id, node2);
+		      }
+		    }
+		  });
+		  return state;
+		  function one3(node2, parent) {
+		    const { type } = node2;
+		    const handle2 = state.handlers[type];
+		    if (own3.call(state.handlers, type) && handle2) {
+		      return handle2(state, node2, parent);
+		    }
+		    if (state.options.passThrough && state.options.passThrough.includes(type)) {
+		      if ("children" in node2) {
+		        const { children, ...shallow } = node2;
+		        return { ...esm_default(shallow), children: state.all(node2) };
+		      }
+		      return esm_default(node2);
+		    }
+		    const unknown = state.options.unknownHandler || defaultUnknownHandler;
+		    return unknown(state, node2, parent);
+		  }
+		  function all2(parent) {
+		    const values = [];
+		    if ("children" in parent) {
+		      const nodes = parent.children;
+		      let index3 = -1;
+		      while (++index3 < nodes.length) {
+		        const result = state.one(nodes[index3], parent);
+		        if (result) {
+		          if (index3 && nodes[index3 - 1].type === "break") {
+		            if (!Array.isArray(result) && result.type === "text") {
+		              result.value = trimMarkdownSpaceStart(result.value);
+		            }
+		            if (!Array.isArray(result) && result.type === "element") {
+		              const head = result.children[0];
+		              if (head && head.type === "text") {
+		                head.value = trimMarkdownSpaceStart(head.value);
+		              }
+		            }
+		          }
+		          if (Array.isArray(result)) {
+		            values.push(...result);
+		          } else {
+		            values.push(result);
+		          }
+		        }
+		      }
+		    }
+		    return values;
+		  }
+		}
+		function patch(from, to) {
+		  if (from.position) to.position = position(from);
+		}
+		function applyData(from, to) {
+		  let result = to;
+		  if (from && from.data) {
+		    const { hChildren, hName, hProperties } = from.data;
+		    if (typeof hName === "string") {
+		      if (result.type === "element") {
+		        result.tagName = hName;
+		      } else {
+		        const children = "children" in result ? result.children : [result];
+		        result = { type: "element", tagName: hName, properties: {}, children };
+		      }
+		    }
+		    if (result.type === "element" && hProperties) {
+		      Object.assign(result.properties, esm_default(hProperties));
+		    }
+		    if ("children" in result && result.children && hChildren !== null && hChildren !== void 0) {
+		      result.children = hChildren;
+		    }
+		  }
+		  return result;
+		}
+		function defaultUnknownHandler(state, node2) {
+		  const data = node2.data || {};
+		  const result = "value" in node2 && !(own3.call(data, "hProperties") || own3.call(data, "hChildren")) ? { type: "text", value: node2.value } : {
+		    type: "element",
+		    tagName: "div",
+		    properties: {},
+		    children: state.all(node2)
+		  };
+		  state.patch(node2, result);
+		  return state.applyData(node2, result);
+		}
+		function wrap2(nodes, loose) {
+		  const result = [];
+		  let index3 = -1;
+		  if (loose) {
+		    result.push({ type: "text", value: "\n" });
+		  }
+		  while (++index3 < nodes.length) {
+		    if (index3) result.push({ type: "text", value: "\n" });
+		    result.push(nodes[index3]);
+		  }
+		  if (loose && nodes.length > 0) {
+		    result.push({ type: "text", value: "\n" });
+		  }
+		  return result;
+		}
+		function trimMarkdownSpaceStart(value) {
+		  let index3 = 0;
+		  let code4 = value.charCodeAt(index3);
+		  while (code4 === 9 || code4 === 32) {
+		    index3++;
+		    code4 = value.charCodeAt(index3);
+		  }
+		  return value.slice(index3);
+		}
+		
+		// node_modules/mdast-util-to-hast/lib/index.js
+		function toHast(tree, options) {
+		  const state = createState(tree, options);
+		  const node2 = state.one(tree, void 0);
+		  const foot = footer(state);
+		  const result = Array.isArray(node2) ? { type: "root", children: node2 } : node2 || { type: "root", children: [] };
+		  if (foot) {
+		    ok("children" in result);
+		    result.children.push({ type: "text", value: "\n" }, foot);
+		  }
+		  return result;
+		}
+		
+		// node_modules/remark-rehype/lib/index.js
+		function remarkRehype(destination, options) {
+		  if (destination && "run" in destination) {
+		    return async function(tree, file) {
+		      const hastTree = (
+		        /** @type {HastRoot} */
+		        toHast(tree, { file, ...options })
+		      );
+		      await destination.run(hastTree, file);
+		    };
+		  }
+		  return function(tree, file) {
+		    return (
+		      /** @type {HastRoot} */
+		      toHast(tree, { file, ...destination || options })
+		    );
+		  };
+		}
+		
+		// node_modules/bail/index.js
+		function bail(error) {
+		  if (error) {
+		    throw error;
+		  }
+		}
+		
+		// node_modules/unified/lib/index.js
+		var import_extend = __toESM(require_extend(), 1);
+		
+		// node_modules/is-plain-obj/index.js
+		function isPlainObject(value) {
+		  if (typeof value !== "object" || value === null) {
+		    return false;
+		  }
+		  const prototype = Object.getPrototypeOf(value);
+		  return (prototype === null || prototype === Object.prototype || Object.getPrototypeOf(prototype) === null) && !(Symbol.toStringTag in value) && !(Symbol.iterator in value);
+		}
+		
+		// node_modules/trough/lib/index.js
+		function trough() {
+		  const fns = [];
+		  const pipeline = { run, use };
+		  return pipeline;
+		  function run(...values) {
+		    let middlewareIndex = -1;
+		    const callback = values.pop();
+		    if (typeof callback !== "function") {
+		      throw new TypeError("Expected function as last argument, not " + callback);
+		    }
+		    next(null, ...values);
+		    function next(error, ...output) {
+		      const fn = fns[++middlewareIndex];
+		      let index3 = -1;
+		      if (error) {
+		        callback(error);
+		        return;
+		      }
+		      while (++index3 < values.length) {
+		        if (output[index3] === null || output[index3] === void 0) {
+		          output[index3] = values[index3];
+		        }
+		      }
+		      values = output;
+		      if (fn) {
+		        wrap3(fn, next)(...output);
+		      } else {
+		        callback(null, ...output);
+		      }
+		    }
+		  }
+		  function use(middelware) {
+		    if (typeof middelware !== "function") {
+		      throw new TypeError(
+		        "Expected `middelware` to be a function, not " + middelware
+		      );
+		    }
+		    fns.push(middelware);
+		    return pipeline;
+		  }
+		}
+		function wrap3(middleware, callback) {
+		  let called;
+		  return wrapped;
+		  function wrapped(...parameters) {
+		    const fnExpectsCallback = middleware.length > parameters.length;
+		    let result;
+		    if (fnExpectsCallback) {
+		      parameters.push(done);
+		    }
+		    try {
+		      result = middleware.apply(this, parameters);
+		    } catch (error) {
+		      const exception = (
+		        /** @type {Error} */
+		        error
+		      );
+		      if (fnExpectsCallback && called) {
+		        throw exception;
+		      }
+		      return done(exception);
+		    }
+		    if (!fnExpectsCallback) {
+		      if (result && result.then && typeof result.then === "function") {
+		        result.then(then, done);
+		      } else if (result instanceof Error) {
+		        done(result);
+		      } else {
+		        then(result);
+		      }
+		    }
+		  }
+		  function done(error, ...output) {
+		    if (!called) {
+		      called = true;
+		      callback(error, ...output);
+		    }
+		  }
+		  function then(value) {
+		    done(null, value);
+		  }
+		}
+		
+		// node_modules/vfile/lib/minpath.browser.js
+		var minpath = { basename, dirname, extname, join, sep: "/" };
+		function basename(path2, extname2) {
+		  if (extname2 !== void 0 && typeof extname2 !== "string") {
+		    throw new TypeError('"ext" argument must be a string');
+		  }
+		  assertPath(path2);
+		  let start2 = 0;
+		  let end = -1;
+		  let index3 = path2.length;
+		  let seenNonSlash;
+		  if (extname2 === void 0 || extname2.length === 0 || extname2.length > path2.length) {
+		    while (index3--) {
+		      if (path2.codePointAt(index3) === 47) {
+		        if (seenNonSlash) {
+		          start2 = index3 + 1;
+		          break;
+		        }
+		      } else if (end < 0) {
+		        seenNonSlash = true;
+		        end = index3 + 1;
+		      }
+		    }
+		    return end < 0 ? "" : path2.slice(start2, end);
+		  }
+		  if (extname2 === path2) {
+		    return "";
+		  }
+		  let firstNonSlashEnd = -1;
+		  let extnameIndex = extname2.length - 1;
+		  while (index3--) {
+		    if (path2.codePointAt(index3) === 47) {
+		      if (seenNonSlash) {
+		        start2 = index3 + 1;
+		        break;
+		      }
+		    } else {
+		      if (firstNonSlashEnd < 0) {
+		        seenNonSlash = true;
+		        firstNonSlashEnd = index3 + 1;
+		      }
+		      if (extnameIndex > -1) {
+		        if (path2.codePointAt(index3) === extname2.codePointAt(extnameIndex--)) {
+		          if (extnameIndex < 0) {
+		            end = index3;
+		          }
+		        } else {
+		          extnameIndex = -1;
+		          end = firstNonSlashEnd;
+		        }
+		      }
+		    }
+		  }
+		  if (start2 === end) {
+		    end = firstNonSlashEnd;
+		  } else if (end < 0) {
+		    end = path2.length;
+		  }
+		  return path2.slice(start2, end);
+		}
+		function dirname(path2) {
+		  assertPath(path2);
+		  if (path2.length === 0) {
+		    return ".";
+		  }
+		  let end = -1;
+		  let index3 = path2.length;
+		  let unmatchedSlash;
+		  while (--index3) {
+		    if (path2.codePointAt(index3) === 47) {
+		      if (unmatchedSlash) {
+		        end = index3;
+		        break;
+		      }
+		    } else if (!unmatchedSlash) {
+		      unmatchedSlash = true;
+		    }
+		  }
+		  return end < 0 ? path2.codePointAt(0) === 47 ? "/" : "." : end === 1 && path2.codePointAt(0) === 47 ? "//" : path2.slice(0, end);
+		}
+		function extname(path2) {
+		  assertPath(path2);
+		  let index3 = path2.length;
+		  let end = -1;
+		  let startPart = 0;
+		  let startDot = -1;
+		  let preDotState = 0;
+		  let unmatchedSlash;
+		  while (index3--) {
+		    const code4 = path2.codePointAt(index3);
+		    if (code4 === 47) {
+		      if (unmatchedSlash) {
+		        startPart = index3 + 1;
+		        break;
+		      }
+		      continue;
+		    }
+		    if (end < 0) {
+		      unmatchedSlash = true;
+		      end = index3 + 1;
+		    }
+		    if (code4 === 46) {
+		      if (startDot < 0) {
+		        startDot = index3;
+		      } else if (preDotState !== 1) {
+		        preDotState = 1;
+		      }
+		    } else if (startDot > -1) {
+		      preDotState = -1;
+		    }
+		  }
+		  if (startDot < 0 || end < 0 || // We saw a non-dot character immediately before the dot.
+		  preDotState === 0 || // The (right-most) trimmed path component is exactly `..`.
+		  preDotState === 1 && startDot === end - 1 && startDot === startPart + 1) {
+		    return "";
+		  }
+		  return path2.slice(startDot, end);
+		}
+		function join(...segments) {
+		  let index3 = -1;
+		  let joined;
+		  while (++index3 < segments.length) {
+		    assertPath(segments[index3]);
+		    if (segments[index3]) {
+		      joined = joined === void 0 ? segments[index3] : joined + "/" + segments[index3];
+		    }
+		  }
+		  return joined === void 0 ? "." : normalize2(joined);
+		}
+		function normalize2(path2) {
+		  assertPath(path2);
+		  const absolute = path2.codePointAt(0) === 47;
+		  let value = normalizeString(path2, !absolute);
+		  if (value.length === 0 && !absolute) {
+		    value = ".";
+		  }
+		  if (value.length > 0 && path2.codePointAt(path2.length - 1) === 47) {
+		    value += "/";
+		  }
+		  return absolute ? "/" + value : value;
+		}
+		function normalizeString(path2, allowAboveRoot) {
+		  let result = "";
+		  let lastSegmentLength = 0;
+		  let lastSlash = -1;
+		  let dots = 0;
+		  let index3 = -1;
+		  let code4;
+		  let lastSlashIndex;
+		  while (++index3 <= path2.length) {
+		    if (index3 < path2.length) {
+		      code4 = path2.codePointAt(index3);
+		    } else if (code4 === 47) {
+		      break;
+		    } else {
+		      code4 = 47;
+		    }
+		    if (code4 === 47) {
+		      if (lastSlash === index3 - 1 || dots === 1) {
+		      } else if (lastSlash !== index3 - 1 && dots === 2) {
+		        if (result.length < 2 || lastSegmentLength !== 2 || result.codePointAt(result.length - 1) !== 46 || result.codePointAt(result.length - 2) !== 46) {
+		          if (result.length > 2) {
+		            lastSlashIndex = result.lastIndexOf("/");
+		            if (lastSlashIndex !== result.length - 1) {
+		              if (lastSlashIndex < 0) {
+		                result = "";
+		                lastSegmentLength = 0;
+		              } else {
+		                result = result.slice(0, lastSlashIndex);
+		                lastSegmentLength = result.length - 1 - result.lastIndexOf("/");
+		              }
+		              lastSlash = index3;
+		              dots = 0;
+		              continue;
+		            }
+		          } else if (result.length > 0) {
+		            result = "";
+		            lastSegmentLength = 0;
+		            lastSlash = index3;
+		            dots = 0;
+		            continue;
+		          }
+		        }
+		        if (allowAboveRoot) {
+		          result = result.length > 0 ? result + "/.." : "..";
+		          lastSegmentLength = 2;
+		        }
+		      } else {
+		        if (result.length > 0) {
+		          result += "/" + path2.slice(lastSlash + 1, index3);
+		        } else {
+		          result = path2.slice(lastSlash + 1, index3);
+		        }
+		        lastSegmentLength = index3 - lastSlash - 1;
+		      }
+		      lastSlash = index3;
+		      dots = 0;
+		    } else if (code4 === 46 && dots > -1) {
+		      dots++;
+		    } else {
+		      dots = -1;
+		    }
+		  }
+		  return result;
+		}
+		function assertPath(path2) {
+		  if (typeof path2 !== "string") {
+		    throw new TypeError(
+		      "Path must be a string. Received " + JSON.stringify(path2)
+		    );
+		  }
+		}
+		
+		// node_modules/vfile/lib/minproc.browser.js
+		var minproc = { cwd };
+		function cwd() {
+		  return "/";
+		}
+		
+		// node_modules/vfile/lib/minurl.shared.js
+		function isUrl(fileUrlOrPath) {
+		  return Boolean(
+		    fileUrlOrPath !== null && typeof fileUrlOrPath === "object" && "href" in fileUrlOrPath && fileUrlOrPath.href && "protocol" in fileUrlOrPath && fileUrlOrPath.protocol && // @ts-expect-error: indexing is fine.
+		    fileUrlOrPath.auth === void 0
+		  );
+		}
+		
+		// node_modules/vfile/lib/minurl.browser.js
+		function urlToPath(path2) {
+		  if (typeof path2 === "string") {
+		    path2 = new URL(path2);
+		  } else if (!isUrl(path2)) {
+		    const error = new TypeError(
+		      'The "path" argument must be of type string or an instance of URL. Received `' + path2 + "`"
+		    );
+		    error.code = "ERR_INVALID_ARG_TYPE";
+		    throw error;
+		  }
+		  if (path2.protocol !== "file:") {
+		    const error = new TypeError("The URL must be of scheme file");
+		    error.code = "ERR_INVALID_URL_SCHEME";
+		    throw error;
+		  }
+		  return getPathFromURLPosix(path2);
+		}
+		function getPathFromURLPosix(url) {
+		  if (url.hostname !== "") {
+		    const error = new TypeError(
+		      'File URL host must be "localhost" or empty on darwin'
+		    );
+		    error.code = "ERR_INVALID_FILE_URL_HOST";
+		    throw error;
+		  }
+		  const pathname = url.pathname;
+		  let index3 = -1;
+		  while (++index3 < pathname.length) {
+		    if (pathname.codePointAt(index3) === 37 && pathname.codePointAt(index3 + 1) === 50) {
+		      const third = pathname.codePointAt(index3 + 2);
+		      if (third === 70 || third === 102) {
+		        const error = new TypeError(
+		          "File URL path must not include encoded / characters"
+		        );
+		        error.code = "ERR_INVALID_FILE_URL_PATH";
+		        throw error;
+		      }
+		    }
+		  }
+		  return decodeURIComponent(pathname);
+		}
+		
+		// node_modules/vfile/lib/index.js
+		var order = (
+		  /** @type {const} */
+		  [
+		    "history",
+		    "path",
+		    "basename",
+		    "stem",
+		    "extname",
+		    "dirname"
+		  ]
+		);
+		var VFile = class {
+		  /**
+		   * Create a new virtual file.
+		   *
+		   * `options` is treated as:
+		   *
+		   * *   `string` or `Uint8Array` — `{value: options}`
+		   * *   `URL` — `{path: options}`
+		   * *   `VFile` — shallow copies its data over to the new file
+		   * *   `object` — all fields are shallow copied over to the new file
+		   *
+		   * Path related fields are set in the following order (least specific to
+		   * most specific): `history`, `path`, `basename`, `stem`, `extname`,
+		   * `dirname`.
+		   *
+		   * You cannot set `dirname` or `extname` without setting either `history`,
+		   * `path`, `basename`, or `stem` too.
+		   *
+		   * @param {Compatible | null | undefined} [value]
+		   *   File value.
+		   * @returns
+		   *   New instance.
+		   */
+		  constructor(value) {
+		    let options;
+		    if (!value) {
+		      options = {};
+		    } else if (isUrl(value)) {
+		      options = { path: value };
+		    } else if (typeof value === "string" || isUint8Array(value)) {
+		      options = { value };
+		    } else {
+		      options = value;
+		    }
+		    this.cwd = "cwd" in options ? "" : minproc.cwd();
+		    this.data = {};
+		    this.history = [];
+		    this.messages = [];
+		    this.value;
+		    this.map;
+		    this.result;
+		    this.stored;
+		    let index3 = -1;
+		    while (++index3 < order.length) {
+		      const field2 = order[index3];
+		      if (field2 in options && options[field2] !== void 0 && options[field2] !== null) {
+		        this[field2] = field2 === "history" ? [...options[field2]] : options[field2];
+		      }
+		    }
+		    let field;
+		    for (field in options) {
+		      if (!order.includes(field)) {
+		        this[field] = options[field];
+		      }
+		    }
+		  }
+		  /**
+		   * Get the basename (including extname) (example: `'index.min.js'`).
+		   *
+		   * @returns {string | undefined}
+		   *   Basename.
+		   */
+		  get basename() {
+		    return typeof this.path === "string" ? minpath.basename(this.path) : void 0;
+		  }
+		  /**
+		   * Set basename (including extname) (`'index.min.js'`).
+		   *
+		   * Cannot contain path separators (`'/'` on unix, macOS, and browsers, `'\'`
+		   * on windows).
+		   * Cannot be nullified (use `file.path = file.dirname` instead).
+		   *
+		   * @param {string} basename
+		   *   Basename.
+		   * @returns {undefined}
+		   *   Nothing.
+		   */
+		  set basename(basename2) {
+		    assertNonEmpty(basename2, "basename");
+		    assertPart(basename2, "basename");
+		    this.path = minpath.join(this.dirname || "", basename2);
+		  }
+		  /**
+		   * Get the parent path (example: `'~'`).
+		   *
+		   * @returns {string | undefined}
+		   *   Dirname.
+		   */
+		  get dirname() {
+		    return typeof this.path === "string" ? minpath.dirname(this.path) : void 0;
+		  }
+		  /**
+		   * Set the parent path (example: `'~'`).
+		   *
+		   * Cannot be set if there’s no `path` yet.
+		   *
+		   * @param {string | undefined} dirname
+		   *   Dirname.
+		   * @returns {undefined}
+		   *   Nothing.
+		   */
+		  set dirname(dirname2) {
+		    assertPath2(this.basename, "dirname");
+		    this.path = minpath.join(dirname2 || "", this.basename);
+		  }
+		  /**
+		   * Get the extname (including dot) (example: `'.js'`).
+		   *
+		   * @returns {string | undefined}
+		   *   Extname.
+		   */
+		  get extname() {
+		    return typeof this.path === "string" ? minpath.extname(this.path) : void 0;
+		  }
+		  /**
+		   * Set the extname (including dot) (example: `'.js'`).
+		   *
+		   * Cannot contain path separators (`'/'` on unix, macOS, and browsers, `'\'`
+		   * on windows).
+		   * Cannot be set if there’s no `path` yet.
+		   *
+		   * @param {string | undefined} extname
+		   *   Extname.
+		   * @returns {undefined}
+		   *   Nothing.
+		   */
+		  set extname(extname2) {
+		    assertPart(extname2, "extname");
+		    assertPath2(this.dirname, "extname");
+		    if (extname2) {
+		      if (extname2.codePointAt(0) !== 46) {
+		        throw new Error("`extname` must start with `.`");
+		      }
+		      if (extname2.includes(".", 1)) {
+		        throw new Error("`extname` cannot contain multiple dots");
+		      }
+		    }
+		    this.path = minpath.join(this.dirname, this.stem + (extname2 || ""));
+		  }
+		  /**
+		   * Get the full path (example: `'~/index.min.js'`).
+		   *
+		   * @returns {string}
+		   *   Path.
+		   */
+		  get path() {
+		    return this.history[this.history.length - 1];
+		  }
+		  /**
+		   * Set the full path (example: `'~/index.min.js'`).
+		   *
+		   * Cannot be nullified.
+		   * You can set a file URL (a `URL` object with a `file:` protocol) which will
+		   * be turned into a path with `url.fileURLToPath`.
+		   *
+		   * @param {URL | string} path
+		   *   Path.
+		   * @returns {undefined}
+		   *   Nothing.
+		   */
+		  set path(path2) {
+		    if (isUrl(path2)) {
+		      path2 = urlToPath(path2);
+		    }
+		    assertNonEmpty(path2, "path");
+		    if (this.path !== path2) {
+		      this.history.push(path2);
+		    }
+		  }
+		  /**
+		   * Get the stem (basename w/o extname) (example: `'index.min'`).
+		   *
+		   * @returns {string | undefined}
+		   *   Stem.
+		   */
+		  get stem() {
+		    return typeof this.path === "string" ? minpath.basename(this.path, this.extname) : void 0;
+		  }
+		  /**
+		   * Set the stem (basename w/o extname) (example: `'index.min'`).
+		   *
+		   * Cannot contain path separators (`'/'` on unix, macOS, and browsers, `'\'`
+		   * on windows).
+		   * Cannot be nullified (use `file.path = file.dirname` instead).
+		   *
+		   * @param {string} stem
+		   *   Stem.
+		   * @returns {undefined}
+		   *   Nothing.
+		   */
+		  set stem(stem) {
+		    assertNonEmpty(stem, "stem");
+		    assertPart(stem, "stem");
+		    this.path = minpath.join(this.dirname || "", stem + (this.extname || ""));
+		  }
+		  // Normal prototypal methods.
+		  /**
+		   * Create a fatal message for `reason` associated with the file.
+		   *
+		   * The `fatal` field of the message is set to `true` (error; file not usable)
+		   * and the `file` field is set to the current file path.
+		   * The message is added to the `messages` field on `file`.
+		   *
+		   * > 🪦 **Note**: also has obsolete signatures.
+		   *
+		   * @overload
+		   * @param {string} reason
+		   * @param {MessageOptions | null | undefined} [options]
+		   * @returns {never}
+		   *
+		   * @overload
+		   * @param {string} reason
+		   * @param {Node | NodeLike | null | undefined} parent
+		   * @param {string | null | undefined} [origin]
+		   * @returns {never}
+		   *
+		   * @overload
+		   * @param {string} reason
+		   * @param {Point | Position | null | undefined} place
+		   * @param {string | null | undefined} [origin]
+		   * @returns {never}
+		   *
+		   * @overload
+		   * @param {string} reason
+		   * @param {string | null | undefined} [origin]
+		   * @returns {never}
+		   *
+		   * @overload
+		   * @param {Error | VFileMessage} cause
+		   * @param {Node | NodeLike | null | undefined} parent
+		   * @param {string | null | undefined} [origin]
+		   * @returns {never}
+		   *
+		   * @overload
+		   * @param {Error | VFileMessage} cause
+		   * @param {Point | Position | null | undefined} place
+		   * @param {string | null | undefined} [origin]
+		   * @returns {never}
+		   *
+		   * @overload
+		   * @param {Error | VFileMessage} cause
+		   * @param {string | null | undefined} [origin]
+		   * @returns {never}
+		   *
+		   * @param {Error | VFileMessage | string} causeOrReason
+		   *   Reason for message, should use markdown.
+		   * @param {Node | NodeLike | MessageOptions | Point | Position | string | null | undefined} [optionsOrParentOrPlace]
+		   *   Configuration (optional).
+		   * @param {string | null | undefined} [origin]
+		   *   Place in code where the message originates (example:
+		   *   `'my-package:my-rule'` or `'my-rule'`).
+		   * @returns {never}
+		   *   Never.
+		   * @throws {VFileMessage}
+		   *   Message.
+		   */
+		  fail(causeOrReason, optionsOrParentOrPlace, origin) {
+		    const message = this.message(causeOrReason, optionsOrParentOrPlace, origin);
+		    message.fatal = true;
+		    throw message;
+		  }
+		  /**
+		   * Create an info message for `reason` associated with the file.
+		   *
+		   * The `fatal` field of the message is set to `undefined` (info; change
+		   * likely not needed) and the `file` field is set to the current file path.
+		   * The message is added to the `messages` field on `file`.
+		   *
+		   * > 🪦 **Note**: also has obsolete signatures.
+		   *
+		   * @overload
+		   * @param {string} reason
+		   * @param {MessageOptions | null | undefined} [options]
+		   * @returns {VFileMessage}
+		   *
+		   * @overload
+		   * @param {string} reason
+		   * @param {Node | NodeLike | null | undefined} parent
+		   * @param {string | null | undefined} [origin]
+		   * @returns {VFileMessage}
+		   *
+		   * @overload
+		   * @param {string} reason
+		   * @param {Point | Position | null | undefined} place
+		   * @param {string | null | undefined} [origin]
+		   * @returns {VFileMessage}
+		   *
+		   * @overload
+		   * @param {string} reason
+		   * @param {string | null | undefined} [origin]
+		   * @returns {VFileMessage}
+		   *
+		   * @overload
+		   * @param {Error | VFileMessage} cause
+		   * @param {Node | NodeLike | null | undefined} parent
+		   * @param {string | null | undefined} [origin]
+		   * @returns {VFileMessage}
+		   *
+		   * @overload
+		   * @param {Error | VFileMessage} cause
+		   * @param {Point | Position | null | undefined} place
+		   * @param {string | null | undefined} [origin]
+		   * @returns {VFileMessage}
+		   *
+		   * @overload
+		   * @param {Error | VFileMessage} cause
+		   * @param {string | null | undefined} [origin]
+		   * @returns {VFileMessage}
+		   *
+		   * @param {Error | VFileMessage | string} causeOrReason
+		   *   Reason for message, should use markdown.
+		   * @param {Node | NodeLike | MessageOptions | Point | Position | string | null | undefined} [optionsOrParentOrPlace]
+		   *   Configuration (optional).
+		   * @param {string | null | undefined} [origin]
+		   *   Place in code where the message originates (example:
+		   *   `'my-package:my-rule'` or `'my-rule'`).
+		   * @returns {VFileMessage}
+		   *   Message.
+		   */
+		  info(causeOrReason, optionsOrParentOrPlace, origin) {
+		    const message = this.message(causeOrReason, optionsOrParentOrPlace, origin);
+		    message.fatal = void 0;
+		    return message;
+		  }
+		  /**
+		   * Create a message for `reason` associated with the file.
+		   *
+		   * The `fatal` field of the message is set to `false` (warning; change may be
+		   * needed) and the `file` field is set to the current file path.
+		   * The message is added to the `messages` field on `file`.
+		   *
+		   * > 🪦 **Note**: also has obsolete signatures.
+		   *
+		   * @overload
+		   * @param {string} reason
+		   * @param {MessageOptions | null | undefined} [options]
+		   * @returns {VFileMessage}
+		   *
+		   * @overload
+		   * @param {string} reason
+		   * @param {Node | NodeLike | null | undefined} parent
+		   * @param {string | null | undefined} [origin]
+		   * @returns {VFileMessage}
+		   *
+		   * @overload
+		   * @param {string} reason
+		   * @param {Point | Position | null | undefined} place
+		   * @param {string | null | undefined} [origin]
+		   * @returns {VFileMessage}
+		   *
+		   * @overload
+		   * @param {string} reason
+		   * @param {string | null | undefined} [origin]
+		   * @returns {VFileMessage}
+		   *
+		   * @overload
+		   * @param {Error | VFileMessage} cause
+		   * @param {Node | NodeLike | null | undefined} parent
+		   * @param {string | null | undefined} [origin]
+		   * @returns {VFileMessage}
+		   *
+		   * @overload
+		   * @param {Error | VFileMessage} cause
+		   * @param {Point | Position | null | undefined} place
+		   * @param {string | null | undefined} [origin]
+		   * @returns {VFileMessage}
+		   *
+		   * @overload
+		   * @param {Error | VFileMessage} cause
+		   * @param {string | null | undefined} [origin]
+		   * @returns {VFileMessage}
+		   *
+		   * @param {Error | VFileMessage | string} causeOrReason
+		   *   Reason for message, should use markdown.
+		   * @param {Node | NodeLike | MessageOptions | Point | Position | string | null | undefined} [optionsOrParentOrPlace]
+		   *   Configuration (optional).
+		   * @param {string | null | undefined} [origin]
+		   *   Place in code where the message originates (example:
+		   *   `'my-package:my-rule'` or `'my-rule'`).
+		   * @returns {VFileMessage}
+		   *   Message.
+		   */
+		  message(causeOrReason, optionsOrParentOrPlace, origin) {
+		    const message = new VFileMessage(
+		      // @ts-expect-error: the overloads are fine.
+		      causeOrReason,
+		      optionsOrParentOrPlace,
+		      origin
+		    );
+		    if (this.path) {
+		      message.name = this.path + ":" + message.name;
+		      message.file = this.path;
+		    }
+		    message.fatal = false;
+		    this.messages.push(message);
+		    return message;
+		  }
+		  /**
+		   * Serialize the file.
+		   *
+		   * > **Note**: which encodings are supported depends on the engine.
+		   * > For info on Node.js, see:
+		   * > <https://nodejs.org/api/util.html#whatwg-supported-encodings>.
+		   *
+		   * @param {string | null | undefined} [encoding='utf8']
+		   *   Character encoding to understand `value` as when it’s a `Uint8Array`
+		   *   (default: `'utf-8'`).
+		   * @returns {string}
+		   *   Serialized file.
+		   */
+		  toString(encoding) {
+		    if (this.value === void 0) {
+		      return "";
+		    }
+		    if (typeof this.value === "string") {
+		      return this.value;
+		    }
+		    const decoder = new TextDecoder(encoding || void 0);
+		    return decoder.decode(this.value);
+		  }
+		};
+		function assertPart(part, name2) {
+		  if (part && part.includes(minpath.sep)) {
+		    throw new Error(
+		      "`" + name2 + "` cannot be a path: did not expect `" + minpath.sep + "`"
+		    );
+		  }
+		}
+		function assertNonEmpty(part, name2) {
+		  if (!part) {
+		    throw new Error("`" + name2 + "` cannot be empty");
+		  }
+		}
+		function assertPath2(path2, name2) {
+		  if (!path2) {
+		    throw new Error("Setting `" + name2 + "` requires `path` to be set too");
+		  }
+		}
+		function isUint8Array(value) {
+		  return Boolean(
+		    value && typeof value === "object" && "byteLength" in value && "byteOffset" in value
+		  );
+		}
+		
+		// node_modules/unified/lib/callable-instance.js
+		var CallableInstance = (
+		  /**
+		   * @type {new <Parameters extends Array<unknown>, Result>(property: string | symbol) => (...parameters: Parameters) => Result}
+		   */
+		  /** @type {unknown} */
+		  /**
+		   * @this {Function}
+		   * @param {string | symbol} property
+		   * @returns {(...parameters: Array<unknown>) => unknown}
+		   */
+		  (function(property) {
+		    const self2 = this;
+		    const constr = self2.constructor;
+		    const proto = (
+		      /** @type {Record<string | symbol, Function>} */
+		      // Prototypes do exist.
+		      // type-coverage:ignore-next-line
+		      constr.prototype
+		    );
+		    const value = proto[property];
+		    const apply2 = function() {
+		      return value.apply(apply2, arguments);
+		    };
+		    Object.setPrototypeOf(apply2, proto);
+		    return apply2;
+		  })
+		);
+		
+		// node_modules/unified/lib/index.js
+		var own4 = {}.hasOwnProperty;
+		var Processor = class _Processor extends CallableInstance {
+		  /**
+		   * Create a processor.
+		   */
+		  constructor() {
+		    super("copy");
+		    this.Compiler = void 0;
+		    this.Parser = void 0;
+		    this.attachers = [];
+		    this.compiler = void 0;
+		    this.freezeIndex = -1;
+		    this.frozen = void 0;
+		    this.namespace = {};
+		    this.parser = void 0;
+		    this.transformers = trough();
+		  }
+		  /**
+		   * Copy a processor.
+		   *
+		   * @deprecated
+		   *   This is a private internal method and should not be used.
+		   * @returns {Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>}
+		   *   New *unfrozen* processor ({@linkcode Processor}) that is
+		   *   configured to work the same as its ancestor.
+		   *   When the descendant processor is configured in the future it does not
+		   *   affect the ancestral processor.
+		   */
+		  copy() {
+		    const destination = (
+		      /** @type {Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>} */
+		      new _Processor()
+		    );
+		    let index3 = -1;
+		    while (++index3 < this.attachers.length) {
+		      const attacher = this.attachers[index3];
+		      destination.use(...attacher);
+		    }
+		    destination.data((0, import_extend.default)(true, {}, this.namespace));
+		    return destination;
+		  }
+		  /**
+		   * Configure the processor with info available to all plugins.
+		   * Information is stored in an object.
+		   *
+		   * Typically, options can be given to a specific plugin, but sometimes it
+		   * makes sense to have information shared with several plugins.
+		   * For example, a list of HTML elements that are self-closing, which is
+		   * needed during all phases.
+		   *
+		   * > **Note**: setting information cannot occur on *frozen* processors.
+		   * > Call the processor first to create a new unfrozen processor.
+		   *
+		   * > **Note**: to register custom data in TypeScript, augment the
+		   * > {@linkcode Data} interface.
+		   *
+		   * @example
+		   *   This example show how to get and set info:
+		   *
+		   *   ```js
+		   *   import {unified} from 'unified'
+		   *
+		   *   const processor = unified().data('alpha', 'bravo')
+		   *
+		   *   processor.data('alpha') // => 'bravo'
+		   *
+		   *   processor.data() // => {alpha: 'bravo'}
+		   *
+		   *   processor.data({charlie: 'delta'})
+		   *
+		   *   processor.data() // => {charlie: 'delta'}
+		   *   ```
+		   *
+		   * @template {keyof Data} Key
+		   *
+		   * @overload
+		   * @returns {Data}
+		   *
+		   * @overload
+		   * @param {Data} dataset
+		   * @returns {Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>}
+		   *
+		   * @overload
+		   * @param {Key} key
+		   * @returns {Data[Key]}
+		   *
+		   * @overload
+		   * @param {Key} key
+		   * @param {Data[Key]} value
+		   * @returns {Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>}
+		   *
+		   * @param {Data | Key} [key]
+		   *   Key to get or set, or entire dataset to set, or nothing to get the
+		   *   entire dataset (optional).
+		   * @param {Data[Key]} [value]
+		   *   Value to set (optional).
+		   * @returns {unknown}
+		   *   The current processor when setting, the value at `key` when getting, or
+		   *   the entire dataset when getting without key.
+		   */
+		  data(key, value) {
+		    if (typeof key === "string") {
+		      if (arguments.length === 2) {
+		        assertUnfrozen("data", this.frozen);
+		        this.namespace[key] = value;
+		        return this;
+		      }
+		      return own4.call(this.namespace, key) && this.namespace[key] || void 0;
+		    }
+		    if (key) {
+		      assertUnfrozen("data", this.frozen);
+		      this.namespace = key;
+		      return this;
+		    }
+		    return this.namespace;
+		  }
+		  /**
+		   * Freeze a processor.
+		   *
+		   * Frozen processors are meant to be extended and not to be configured
+		   * directly.
+		   *
+		   * When a processor is frozen it cannot be unfrozen.
+		   * New processors working the same way can be created by calling the
+		   * processor.
+		   *
+		   * It’s possible to freeze processors explicitly by calling `.freeze()`.
+		   * Processors freeze automatically when `.parse()`, `.run()`, `.runSync()`,
+		   * `.stringify()`, `.process()`, or `.processSync()` are called.
+		   *
+		   * @returns {Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>}
+		   *   The current processor.
+		   */
+		  freeze() {
+		    if (this.frozen) {
+		      return this;
+		    }
+		    const self2 = (
+		      /** @type {Processor} */
+		      /** @type {unknown} */
+		      this
+		    );
+		    while (++this.freezeIndex < this.attachers.length) {
+		      const [attacher, ...options] = this.attachers[this.freezeIndex];
+		      if (options[0] === false) {
+		        continue;
+		      }
+		      if (options[0] === true) {
+		        options[0] = void 0;
+		      }
+		      const transformer = attacher.call(self2, ...options);
+		      if (typeof transformer === "function") {
+		        this.transformers.use(transformer);
+		      }
+		    }
+		    this.frozen = true;
+		    this.freezeIndex = Number.POSITIVE_INFINITY;
+		    return this;
+		  }
+		  /**
+		   * Parse text to a syntax tree.
+		   *
+		   * > **Note**: `parse` freezes the processor if not already *frozen*.
+		   *
+		   * > **Note**: `parse` performs the parse phase, not the run phase or other
+		   * > phases.
+		   *
+		   * @param {Compatible | undefined} [file]
+		   *   file to parse (optional); typically `string` or `VFile`; any value
+		   *   accepted as `x` in `new VFile(x)`.
+		   * @returns {ParseTree extends undefined ? Node : ParseTree}
+		   *   Syntax tree representing `file`.
+		   */
+		  parse(file) {
+		    this.freeze();
+		    const realFile = vfile(file);
+		    const parser = this.parser || this.Parser;
+		    assertParser("parse", parser);
+		    return parser(String(realFile), realFile);
+		  }
+		  /**
+		   * Process the given file as configured on the processor.
+		   *
+		   * > **Note**: `process` freezes the processor if not already *frozen*.
+		   *
+		   * > **Note**: `process` performs the parse, run, and stringify phases.
+		   *
+		   * @overload
+		   * @param {Compatible | undefined} file
+		   * @param {ProcessCallback<VFileWithOutput<CompileResult>>} done
+		   * @returns {undefined}
+		   *
+		   * @overload
+		   * @param {Compatible | undefined} [file]
+		   * @returns {Promise<VFileWithOutput<CompileResult>>}
+		   *
+		   * @param {Compatible | undefined} [file]
+		   *   File (optional); typically `string` or `VFile`]; any value accepted as
+		   *   `x` in `new VFile(x)`.
+		   * @param {ProcessCallback<VFileWithOutput<CompileResult>> | undefined} [done]
+		   *   Callback (optional).
+		   * @returns {Promise<VFile> | undefined}
+		   *   Nothing if `done` is given.
+		   *   Otherwise a promise, rejected with a fatal error or resolved with the
+		   *   processed file.
+		   *
+		   *   The parsed, transformed, and compiled value is available at
+		   *   `file.value` (see note).
+		   *
+		   *   > **Note**: unified typically compiles by serializing: most
+		   *   > compilers return `string` (or `Uint8Array`).
+		   *   > Some compilers, such as the one configured with
+		   *   > [`rehype-react`][rehype-react], return other values (in this case, a
+		   *   > React tree).
+		   *   > If you’re using a compiler that doesn’t serialize, expect different
+		   *   > result values.
+		   *   >
+		   *   > To register custom results in TypeScript, add them to
+		   *   > {@linkcode CompileResultMap}.
+		   *
+		   *   [rehype-react]: https://github.com/rehypejs/rehype-react
+		   */
+		  process(file, done) {
+		    const self2 = this;
+		    this.freeze();
+		    assertParser("process", this.parser || this.Parser);
+		    assertCompiler("process", this.compiler || this.Compiler);
+		    return done ? executor(void 0, done) : new Promise(executor);
+		    function executor(resolve, reject) {
+		      const realFile = vfile(file);
+		      const parseTree = (
+		        /** @type {HeadTree extends undefined ? Node : HeadTree} */
+		        /** @type {unknown} */
+		        self2.parse(realFile)
+		      );
+		      self2.run(parseTree, realFile, function(error, tree, file2) {
+		        if (error || !tree || !file2) {
+		          return realDone(error);
+		        }
+		        const compileTree = (
+		          /** @type {CompileTree extends undefined ? Node : CompileTree} */
+		          /** @type {unknown} */
+		          tree
+		        );
+		        const compileResult = self2.stringify(compileTree, file2);
+		        if (looksLikeAValue(compileResult)) {
+		          file2.value = compileResult;
+		        } else {
+		          file2.result = compileResult;
+		        }
+		        realDone(
+		          error,
+		          /** @type {VFileWithOutput<CompileResult>} */
+		          file2
+		        );
+		      });
+		      function realDone(error, file2) {
+		        if (error || !file2) {
+		          reject(error);
+		        } else if (resolve) {
+		          resolve(file2);
+		        } else {
+		          ok(done, "`done` is defined if `resolve` is not");
+		          done(void 0, file2);
+		        }
+		      }
+		    }
+		  }
+		  /**
+		   * Process the given file as configured on the processor.
+		   *
+		   * An error is thrown if asynchronous transforms are configured.
+		   *
+		   * > **Note**: `processSync` freezes the processor if not already *frozen*.
+		   *
+		   * > **Note**: `processSync` performs the parse, run, and stringify phases.
+		   *
+		   * @param {Compatible | undefined} [file]
+		   *   File (optional); typically `string` or `VFile`; any value accepted as
+		   *   `x` in `new VFile(x)`.
+		   * @returns {VFileWithOutput<CompileResult>}
+		   *   The processed file.
+		   *
+		   *   The parsed, transformed, and compiled value is available at
+		   *   `file.value` (see note).
+		   *
+		   *   > **Note**: unified typically compiles by serializing: most
+		   *   > compilers return `string` (or `Uint8Array`).
+		   *   > Some compilers, such as the one configured with
+		   *   > [`rehype-react`][rehype-react], return other values (in this case, a
+		   *   > React tree).
+		   *   > If you’re using a compiler that doesn’t serialize, expect different
+		   *   > result values.
+		   *   >
+		   *   > To register custom results in TypeScript, add them to
+		   *   > {@linkcode CompileResultMap}.
+		   *
+		   *   [rehype-react]: https://github.com/rehypejs/rehype-react
+		   */
+		  processSync(file) {
+		    let complete = false;
+		    let result;
+		    this.freeze();
+		    assertParser("processSync", this.parser || this.Parser);
+		    assertCompiler("processSync", this.compiler || this.Compiler);
+		    this.process(file, realDone);
+		    assertDone("processSync", "process", complete);
+		    ok(result, "we either bailed on an error or have a tree");
+		    return result;
+		    function realDone(error, file2) {
+		      complete = true;
+		      bail(error);
+		      result = file2;
+		    }
+		  }
+		  /**
+		   * Run *transformers* on a syntax tree.
+		   *
+		   * > **Note**: `run` freezes the processor if not already *frozen*.
+		   *
+		   * > **Note**: `run` performs the run phase, not other phases.
+		   *
+		   * @overload
+		   * @param {HeadTree extends undefined ? Node : HeadTree} tree
+		   * @param {RunCallback<TailTree extends undefined ? Node : TailTree>} done
+		   * @returns {undefined}
+		   *
+		   * @overload
+		   * @param {HeadTree extends undefined ? Node : HeadTree} tree
+		   * @param {Compatible | undefined} file
+		   * @param {RunCallback<TailTree extends undefined ? Node : TailTree>} done
+		   * @returns {undefined}
+		   *
+		   * @overload
+		   * @param {HeadTree extends undefined ? Node : HeadTree} tree
+		   * @param {Compatible | undefined} [file]
+		   * @returns {Promise<TailTree extends undefined ? Node : TailTree>}
+		   *
+		   * @param {HeadTree extends undefined ? Node : HeadTree} tree
+		   *   Tree to transform and inspect.
+		   * @param {(
+		   *   RunCallback<TailTree extends undefined ? Node : TailTree> |
+		   *   Compatible
+		   * )} [file]
+		   *   File associated with `node` (optional); any value accepted as `x` in
+		   *   `new VFile(x)`.
+		   * @param {RunCallback<TailTree extends undefined ? Node : TailTree>} [done]
+		   *   Callback (optional).
+		   * @returns {Promise<TailTree extends undefined ? Node : TailTree> | undefined}
+		   *   Nothing if `done` is given.
+		   *   Otherwise, a promise rejected with a fatal error or resolved with the
+		   *   transformed tree.
+		   */
+		  run(tree, file, done) {
+		    assertNode(tree);
+		    this.freeze();
+		    const transformers = this.transformers;
+		    if (!done && typeof file === "function") {
+		      done = file;
+		      file = void 0;
+		    }
+		    return done ? executor(void 0, done) : new Promise(executor);
+		    function executor(resolve, reject) {
+		      ok(
+		        typeof file !== "function",
+		        "`file` can\u2019t be a `done` anymore, we checked"
+		      );
+		      const realFile = vfile(file);
+		      transformers.run(tree, realFile, realDone);
+		      function realDone(error, outputTree, file2) {
+		        const resultingTree = (
+		          /** @type {TailTree extends undefined ? Node : TailTree} */
+		          outputTree || tree
+		        );
+		        if (error) {
+		          reject(error);
+		        } else if (resolve) {
+		          resolve(resultingTree);
+		        } else {
+		          ok(done, "`done` is defined if `resolve` is not");
+		          done(void 0, resultingTree, file2);
+		        }
+		      }
+		    }
+		  }
+		  /**
+		   * Run *transformers* on a syntax tree.
+		   *
+		   * An error is thrown if asynchronous transforms are configured.
+		   *
+		   * > **Note**: `runSync` freezes the processor if not already *frozen*.
+		   *
+		   * > **Note**: `runSync` performs the run phase, not other phases.
+		   *
+		   * @param {HeadTree extends undefined ? Node : HeadTree} tree
+		   *   Tree to transform and inspect.
+		   * @param {Compatible | undefined} [file]
+		   *   File associated with `node` (optional); any value accepted as `x` in
+		   *   `new VFile(x)`.
+		   * @returns {TailTree extends undefined ? Node : TailTree}
+		   *   Transformed tree.
+		   */
+		  runSync(tree, file) {
+		    let complete = false;
+		    let result;
+		    this.run(tree, file, realDone);
+		    assertDone("runSync", "run", complete);
+		    ok(result, "we either bailed on an error or have a tree");
+		    return result;
+		    function realDone(error, tree2) {
+		      bail(error);
+		      result = tree2;
+		      complete = true;
+		    }
+		  }
+		  /**
+		   * Compile a syntax tree.
+		   *
+		   * > **Note**: `stringify` freezes the processor if not already *frozen*.
+		   *
+		   * > **Note**: `stringify` performs the stringify phase, not the run phase
+		   * > or other phases.
+		   *
+		   * @param {CompileTree extends undefined ? Node : CompileTree} tree
+		   *   Tree to compile.
+		   * @param {Compatible | undefined} [file]
+		   *   File associated with `node` (optional); any value accepted as `x` in
+		   *   `new VFile(x)`.
+		   * @returns {CompileResult extends undefined ? Value : CompileResult}
+		   *   Textual representation of the tree (see note).
+		   *
+		   *   > **Note**: unified typically compiles by serializing: most compilers
+		   *   > return `string` (or `Uint8Array`).
+		   *   > Some compilers, such as the one configured with
+		   *   > [`rehype-react`][rehype-react], return other values (in this case, a
+		   *   > React tree).
+		   *   > If you’re using a compiler that doesn’t serialize, expect different
+		   *   > result values.
+		   *   >
+		   *   > To register custom results in TypeScript, add them to
+		   *   > {@linkcode CompileResultMap}.
+		   *
+		   *   [rehype-react]: https://github.com/rehypejs/rehype-react
+		   */
+		  stringify(tree, file) {
+		    this.freeze();
+		    const realFile = vfile(file);
+		    const compiler2 = this.compiler || this.Compiler;
+		    assertCompiler("stringify", compiler2);
+		    assertNode(tree);
+		    return compiler2(tree, realFile);
+		  }
+		  /**
+		   * Configure the processor to use a plugin, a list of usable values, or a
+		   * preset.
+		   *
+		   * If the processor is already using a plugin, the previous plugin
+		   * configuration is changed based on the options that are passed in.
+		   * In other words, the plugin is not added a second time.
+		   *
+		   * > **Note**: `use` cannot be called on *frozen* processors.
+		   * > Call the processor first to create a new unfrozen processor.
+		   *
+		   * @example
+		   *   There are many ways to pass plugins to `.use()`.
+		   *   This example gives an overview:
+		   *
+		   *   ```js
+		   *   import {unified} from 'unified'
+		   *
+		   *   unified()
+		   *     // Plugin with options:
+		   *     .use(pluginA, {x: true, y: true})
+		   *     // Passing the same plugin again merges configuration (to `{x: true, y: false, z: true}`):
+		   *     .use(pluginA, {y: false, z: true})
+		   *     // Plugins:
+		   *     .use([pluginB, pluginC])
+		   *     // Two plugins, the second with options:
+		   *     .use([pluginD, [pluginE, {}]])
+		   *     // Preset with plugins and settings:
+		   *     .use({plugins: [pluginF, [pluginG, {}]], settings: {position: false}})
+		   *     // Settings only:
+		   *     .use({settings: {position: false}})
+		   *   ```
+		   *
+		   * @template {Array<unknown>} [Parameters=[]]
+		   * @template {Node | string | undefined} [Input=undefined]
+		   * @template [Output=Input]
+		   *
+		   * @overload
+		   * @param {Preset | null | undefined} [preset]
+		   * @returns {Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>}
+		   *
+		   * @overload
+		   * @param {PluggableList} list
+		   * @returns {Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>}
+		   *
+		   * @overload
+		   * @param {Plugin<Parameters, Input, Output>} plugin
+		   * @param {...(Parameters | [boolean])} parameters
+		   * @returns {UsePlugin<ParseTree, HeadTree, TailTree, CompileTree, CompileResult, Input, Output>}
+		   *
+		   * @param {PluggableList | Plugin | Preset | null | undefined} value
+		   *   Usable value.
+		   * @param {...unknown} parameters
+		   *   Parameters, when a plugin is given as a usable value.
+		   * @returns {Processor<ParseTree, HeadTree, TailTree, CompileTree, CompileResult>}
+		   *   Current processor.
+		   */
+		  use(value, ...parameters) {
+		    const attachers = this.attachers;
+		    const namespace = this.namespace;
+		    assertUnfrozen("use", this.frozen);
+		    if (value === null || value === void 0) {
+		    } else if (typeof value === "function") {
+		      addPlugin(value, parameters);
+		    } else if (typeof value === "object") {
+		      if (Array.isArray(value)) {
+		        addList(value);
+		      } else {
+		        addPreset(value);
+		      }
+		    } else {
+		      throw new TypeError("Expected usable value, not `" + value + "`");
+		    }
+		    return this;
+		    function add(value2) {
+		      if (typeof value2 === "function") {
+		        addPlugin(value2, []);
+		      } else if (typeof value2 === "object") {
+		        if (Array.isArray(value2)) {
+		          const [plugin, ...parameters2] = (
+		            /** @type {PluginTuple<Array<unknown>>} */
+		            value2
+		          );
+		          addPlugin(plugin, parameters2);
+		        } else {
+		          addPreset(value2);
+		        }
+		      } else {
+		        throw new TypeError("Expected usable value, not `" + value2 + "`");
+		      }
+		    }
+		    function addPreset(result) {
+		      if (!("plugins" in result) && !("settings" in result)) {
+		        throw new Error(
+		          "Expected usable value but received an empty preset, which is probably a mistake: presets typically come with `plugins` and sometimes with `settings`, but this has neither"
+		        );
+		      }
+		      addList(result.plugins);
+		      if (result.settings) {
+		        namespace.settings = (0, import_extend.default)(true, namespace.settings, result.settings);
+		      }
+		    }
+		    function addList(plugins) {
+		      let index3 = -1;
+		      if (plugins === null || plugins === void 0) {
+		      } else if (Array.isArray(plugins)) {
+		        while (++index3 < plugins.length) {
+		          const thing = plugins[index3];
+		          add(thing);
+		        }
+		      } else {
+		        throw new TypeError("Expected a list of plugins, not `" + plugins + "`");
+		      }
+		    }
+		    function addPlugin(plugin, parameters2) {
+		      let index3 = -1;
+		      let entryIndex = -1;
+		      while (++index3 < attachers.length) {
+		        if (attachers[index3][0] === plugin) {
+		          entryIndex = index3;
+		          break;
+		        }
+		      }
+		      if (entryIndex === -1) {
+		        attachers.push([plugin, ...parameters2]);
+		      } else if (parameters2.length > 0) {
+		        let [primary, ...rest] = parameters2;
+		        const currentPrimary = attachers[entryIndex][1];
+		        if (isPlainObject(currentPrimary) && isPlainObject(primary)) {
+		          primary = (0, import_extend.default)(true, currentPrimary, primary);
+		        }
+		        attachers[entryIndex] = [plugin, primary, ...rest];
+		      }
+		    }
+		  }
+		};
+		var unified = new Processor().freeze();
+		function assertParser(name2, value) {
+		  if (typeof value !== "function") {
+		    throw new TypeError("Cannot `" + name2 + "` without `parser`");
+		  }
+		}
+		function assertCompiler(name2, value) {
+		  if (typeof value !== "function") {
+		    throw new TypeError("Cannot `" + name2 + "` without `compiler`");
+		  }
+		}
+		function assertUnfrozen(name2, frozen) {
+		  if (frozen) {
+		    throw new Error(
+		      "Cannot call `" + name2 + "` on a frozen processor.\nCreate a new processor first, by calling it: use `processor()` instead of `processor`."
+		    );
+		  }
+		}
+		function assertNode(node2) {
+		  if (!isPlainObject(node2) || typeof node2.type !== "string") {
+		    throw new TypeError("Expected node, got `" + node2 + "`");
+		  }
+		}
+		function assertDone(name2, asyncName, complete) {
+		  if (!complete) {
+		    throw new Error(
+		      "`" + name2 + "` finished async. Use `" + asyncName + "` instead"
+		    );
+		  }
+		}
+		function vfile(value) {
+		  return looksLikeAVFile(value) ? value : new VFile(value);
+		}
+		function looksLikeAVFile(value) {
+		  return Boolean(
+		    value && typeof value === "object" && "message" in value && "messages" in value
+		  );
+		}
+		function looksLikeAValue(value) {
+		  return typeof value === "string" || isUint8Array2(value);
+		}
+		function isUint8Array2(value) {
+		  return Boolean(
+		    value && typeof value === "object" && "byteLength" in value && "byteOffset" in value
+		  );
+		}
+		
+		// node_modules/react-markdown/lib/index.js
+		var changelog = "https://github.com/remarkjs/react-markdown/blob/main/changelog.md";
+		var emptyPlugins = [];
+		var emptyRemarkRehypeOptions = { allowDangerousHtml: true };
+		var safeProtocol = /^(https?|ircs?|mailto|xmpp)$/i;
+		var deprecations = [
+		  { from: "astPlugins", id: "remove-buggy-html-in-markdown-parser" },
+		  { from: "allowDangerousHtml", id: "remove-buggy-html-in-markdown-parser" },
+		  {
+		    from: "allowNode",
+		    id: "replace-allownode-allowedtypes-and-disallowedtypes",
+		    to: "allowElement"
+		  },
+		  {
+		    from: "allowedTypes",
+		    id: "replace-allownode-allowedtypes-and-disallowedtypes",
+		    to: "allowedElements"
+		  },
+		  {
+		    from: "disallowedTypes",
+		    id: "replace-allownode-allowedtypes-and-disallowedtypes",
+		    to: "disallowedElements"
+		  },
+		  { from: "escapeHtml", id: "remove-buggy-html-in-markdown-parser" },
+		  { from: "includeElementIndex", id: "#remove-includeelementindex" },
+		  {
+		    from: "includeNodeIndex",
+		    id: "change-includenodeindex-to-includeelementindex"
+		  },
+		  { from: "linkTarget", id: "remove-linktarget" },
+		  { from: "plugins", id: "change-plugins-to-remarkplugins", to: "remarkPlugins" },
+		  { from: "rawSourcePos", id: "#remove-rawsourcepos" },
+		  { from: "renderers", id: "change-renderers-to-components", to: "components" },
+		  { from: "source", id: "change-source-to-children", to: "children" },
+		  { from: "sourcePos", id: "#remove-sourcepos" },
+		  { from: "transformImageUri", id: "#add-urltransform", to: "urlTransform" },
+		  { from: "transformLinkUri", id: "#add-urltransform", to: "urlTransform" }
+		];
+		function Markdown(options) {
+		  const allowedElements = options.allowedElements;
+		  const allowElement = options.allowElement;
+		  const children = options.children || "";
+		  const className = options.className;
+		  const components = options.components;
+		  const disallowedElements = options.disallowedElements;
+		  const rehypePlugins = options.rehypePlugins || emptyPlugins;
+		  const remarkPlugins = options.remarkPlugins || emptyPlugins;
+		  const remarkRehypeOptions = options.remarkRehypeOptions ? { ...options.remarkRehypeOptions, ...emptyRemarkRehypeOptions } : emptyRemarkRehypeOptions;
+		  const skipHtml = options.skipHtml;
+		  const unwrapDisallowed = options.unwrapDisallowed;
+		  const urlTransform = options.urlTransform || defaultUrlTransform;
+		  const processor = unified().use(remarkParse).use(remarkPlugins).use(remarkRehype, remarkRehypeOptions).use(rehypePlugins);
+		  const file = new VFile();
+		  if (typeof children === "string") {
+		    file.value = children;
+		  } else {
+		    unreachable(
+		      "Unexpected value `" + children + "` for `children` prop, expected `string`"
+		    );
+		  }
+		  if (allowedElements && disallowedElements) {
+		    unreachable(
+		      "Unexpected combined `allowedElements` and `disallowedElements`, expected one or the other"
+		    );
+		  }
+		  for (const deprecation of deprecations) {
+		    if (Object.hasOwn(options, deprecation.from)) {
+		      unreachable(
+		        "Unexpected `" + deprecation.from + "` prop, " + (deprecation.to ? "use `" + deprecation.to + "` instead" : "remove it") + " (see <" + changelog + "#" + deprecation.id + "> for more info)"
+		      );
+		    }
+		  }
+		  const mdastTree = processor.parse(file);
+		  let hastTree = processor.runSync(mdastTree, file);
+		  if (className) {
+		    hastTree = {
+		      type: "element",
+		      tagName: "div",
+		      properties: { className },
+		      // Assume no doctypes.
+		      children: (
+		        /** @type {Array<ElementContent>} */
+		        hastTree.type === "root" ? hastTree.children : [hastTree]
+		      )
+		    };
+		  }
+		  visit(hastTree, transform);
+		  return toJsxRuntime(hastTree, {
+		    Fragment: import_jsx_runtime.Fragment,
+		    components,
+		    ignoreInvalidStyle: true,
+		    jsx: import_jsx_runtime.jsx,
+		    jsxs: import_jsx_runtime.jsxs,
+		    passKeys: true,
+		    passNode: true
+		  });
+		  function transform(node2, index3, parent) {
+		    if (node2.type === "raw" && parent && typeof index3 === "number") {
+		      if (skipHtml) {
+		        parent.children.splice(index3, 1);
+		      } else {
+		        parent.children[index3] = { type: "text", value: node2.value };
+		      }
+		      return index3;
+		    }
+		    if (node2.type === "element") {
+		      let key;
+		      for (key in urlAttributes) {
+		        if (Object.hasOwn(urlAttributes, key) && Object.hasOwn(node2.properties, key)) {
+		          const value = node2.properties[key];
+		          const test = urlAttributes[key];
+		          if (test === null || test.includes(node2.tagName)) {
+		            node2.properties[key] = urlTransform(String(value || ""), key, node2);
+		          }
+		        }
+		      }
+		    }
+		    if (node2.type === "element") {
+		      let remove = allowedElements ? !allowedElements.includes(node2.tagName) : disallowedElements ? disallowedElements.includes(node2.tagName) : false;
+		      if (!remove && allowElement && typeof index3 === "number") {
+		        remove = !allowElement(node2, index3, parent);
+		      }
+		      if (remove && parent && typeof index3 === "number") {
+		        if (unwrapDisallowed && node2.children) {
+		          parent.children.splice(index3, 1, ...node2.children);
+		        } else {
+		          parent.children.splice(index3, 1);
+		        }
+		        return index3;
+		      }
+		    }
+		  }
+		}
+		function defaultUrlTransform(value) {
+		  const colon = value.indexOf(":");
+		  const questionMark = value.indexOf("?");
+		  const numberSign = value.indexOf("#");
+		  const slash = value.indexOf("/");
+		  if (
+		    // If there is no protocol, it’s relative.
+		    colon < 0 || // If the first colon is after a `?`, `#`, or `/`, it’s not a protocol.
+		    slash > -1 && colon > slash || questionMark > -1 && colon > questionMark || numberSign > -1 && colon > numberSign || // It is a protocol, it should be allowed.
+		    safeProtocol.test(value.slice(0, colon))
+		  ) {
+		    return value;
+		  }
+		  return "";
+		}
+		
+		// node_modules/ccount/index.js
+		function ccount(value, character) {
+		  const source = String(value);
+		  if (typeof character !== "string") {
+		    throw new TypeError("Expected character");
+		  }
+		  let count = 0;
+		  let index3 = source.indexOf(character);
+		  while (index3 !== -1) {
+		    count++;
+		    index3 = source.indexOf(character, index3 + character.length);
+		  }
+		  return count;
+		}
+		
+		// node_modules/mdast-util-find-and-replace/node_modules/escape-string-regexp/index.js
+		function escapeStringRegexp(string3) {
+		  if (typeof string3 !== "string") {
+		    throw new TypeError("Expected a string");
+		  }
+		  return string3.replace(/[|\\{}()[\]^$+*?.]/g, "\\$&").replace(/-/g, "\\x2d");
+		}
+		
+		// node_modules/mdast-util-find-and-replace/lib/index.js
+		function findAndReplace(tree, list4, options) {
+		  const settings = options || {};
+		  const ignored = convert(settings.ignore || []);
+		  const pairs = toPairs(list4);
+		  let pairIndex = -1;
+		  while (++pairIndex < pairs.length) {
+		    visitParents(tree, visitor);
+		  }
+		  function visitor(node2, parents, index3) {
+		    if (node2.type === "text" && typeof index3 === "number") {
+		      return handler(node2, parents, index3);
+		    }
+		    if (ignored(node2, index3, parents[parents.length - 1])) return SKIP;
+		  }
+		  function handler(node2, parents, index3) {
+		    const parent = parents[parents.length - 1];
+		    const find2 = pairs[pairIndex][0];
+		    const replace2 = pairs[pairIndex][1];
+		    let start2 = 0;
+		    let change = false;
+		    let nodes = [];
+		    find2.lastIndex = 0;
+		    let match = find2.exec(node2.value);
+		    while (match) {
+		      const position3 = match.index;
+		      const matchObject = {
+		        index: match.index,
+		        input: match.input,
+		        stack: [...parents, node2]
+		      };
+		      let value = replace2(...match, matchObject);
+		      if (typeof value === "string") {
+		        value = value.length > 0 ? { type: "text", value } : void 0;
+		      }
+		      if (value !== false) {
+		        if (start2 !== position3) {
+		          add({ type: "text", value: node2.value.slice(start2, position3) });
+		        }
+		        if (Array.isArray(value)) {
+		          for (const child of value) add(child);
+		        } else if (value) {
+		          add(value);
+		        }
+		        start2 = position3 + match[0].length;
+		        change = true;
+		      }
+		      if (value === false || match[0].length === 0) {
+		        const code4 = node2.value.codePointAt(position3) || 0;
+		        find2.lastIndex = position3 + (/[uv]/.test(find2.flags) && code4 > 65535 ? 2 : 1);
+		      }
+		      if (!find2.global) {
+		        break;
+		      }
+		      match = find2.exec(node2.value);
+		    }
+		    if (change) {
+		      if (start2 < node2.value.length) {
+		        add({ type: "text", value: node2.value.slice(start2) });
+		      }
+		      parent.children.splice(index3, 1, ...nodes);
+		    } else {
+		      nodes = [node2];
+		    }
+		    return index3 + nodes.length;
+		    function add(child) {
+		      const previous3 = nodes[nodes.length - 1];
+		      if (previous3 && previous3.type === "text" && child.type === "text") {
+		        previous3.value += child.value;
+		      } else {
+		        nodes.push(child);
+		      }
+		    }
+		  }
+		}
+		function toPairs(tupleOrList) {
+		  if (!Array.isArray(tupleOrList)) {
+		    throw new TypeError("Expected find and replace tuple or list of tuples");
+		  }
+		  const result = [];
+		  const list4 = !tupleOrList[0] || Array.isArray(tupleOrList[0]) ? (
+		    /** @type {FindAndReplaceList} */
+		    tupleOrList
+		  ) : [
+		    /** @type {FindAndReplaceTuple} */
+		    tupleOrList
+		  ];
+		  let index3 = -1;
+		  while (++index3 < list4.length) {
+		    const tuple = list4[index3];
+		    result.push([toExpression(tuple[0]), toFunction(tuple[1])]);
+		  }
+		  return result;
+		}
+		function toExpression(find2) {
+		  return typeof find2 === "string" ? new RegExp(escapeStringRegexp(find2), "g") : find2;
+		}
+		function toFunction(replace2) {
+		  return typeof replace2 === "function" ? replace2 : function() {
+		    return replace2;
+		  };
+		}
+		
+		// node_modules/mdast-util-gfm-autolink-literal/lib/index.js
+		var inConstruct = "phrasing";
+		var notInConstruct = ["autolink", "link", "image", "label"];
+		function gfmAutolinkLiteralFromMarkdown() {
+		  return {
+		    transforms: [transformGfmAutolinkLiterals],
+		    enter: {
+		      literalAutolink: enterLiteralAutolink,
+		      literalAutolinkEmail: enterLiteralAutolinkValue,
+		      literalAutolinkHttp: enterLiteralAutolinkValue,
+		      literalAutolinkWww: enterLiteralAutolinkValue
+		    },
+		    exit: {
+		      literalAutolink: exitLiteralAutolink,
+		      literalAutolinkEmail: exitLiteralAutolinkEmail,
+		      literalAutolinkHttp: exitLiteralAutolinkHttp,
+		      literalAutolinkWww: exitLiteralAutolinkWww
+		    }
+		  };
+		}
+		function gfmAutolinkLiteralToMarkdown() {
+		  return {
+		    unsafe: [
+		      {
+		        character: "@",
+		        before: "[+\\-.\\w]",
+		        after: "[\\-.\\w]",
+		        inConstruct,
+		        notInConstruct
+		      },
+		      {
+		        character: ".",
+		        before: "[Ww]{3}",
+		        inConstruct,
+		        notInConstruct
+		      },
+		      {
+		        character: ":",
+		        before: "[PSps]",
+		        after: "\\/",
+		        inConstruct,
+		        notInConstruct
+		      }
+		    ]
+		  };
+		}
+		function enterLiteralAutolink(token) {
+		  this.enter(
+		    { type: "link", title: null, url: "", children: [], position: void 0 },
+		    token
+		  );
+		}
+		function enterLiteralAutolinkValue(token) {
+		  this.config.enter.autolinkProtocol.call(this, token);
+		}
+		function exitLiteralAutolinkHttp(token) {
+		  this.config.exit.autolinkProtocol.call(this, token);
+		}
+		function exitLiteralAutolinkWww(token) {
+		  this.config.exit.data.call(this, token);
+		  const node2 = this.stack[this.stack.length - 1];
+		  ok(node2.type === "link");
+		  node2.url = "http://" + this.sliceSerialize(token);
+		}
+		function exitLiteralAutolinkEmail(token) {
+		  this.config.exit.autolinkEmail.call(this, token);
+		}
+		function exitLiteralAutolink(token) {
+		  this.exit(token);
+		}
+		function transformGfmAutolinkLiterals(tree) {
+		  findAndReplace(
+		    tree,
+		    [
+		      [
+		        /(?<![\da-z])(https?:\/\/|www(?=\.))([\w-]*\.[\w\-.]*)([^\t\n\r ]*)/gi,
+		        findUrl
+		      ],
+		      [
+		        /(?<![\w+\-.@])xmpp:([\w+\-.]+)@([\w-]+(?:\.[\w-]+)+)(\/(?:[\w\-/]|\.(?=[\dA-Za-z]))*)?/g,
+		        findXmpp
+		      ],
+		      [/(?<![\w+\-.@])mailto:([\w+\-.]+)@([\w-]+(?:\.[\w-]+)+)/g, findMailto],
+		      [
+		        /(?<![\w+\-.]|(?:^|[^\d@A-Za-z])(?:mailto|xmpp):)([\w+\-.]+)@([\w-]+(?:\.[\w-]+)+)/g,
+		        findEmail
+		      ]
+		    ],
+		    { ignore: ["link", "linkReference"] }
+		  );
+		}
+		function findUrl(_, protocol, domain2, path2, match) {
+		  if (!previous2(match)) {
+		    return false;
+		  }
+		  let prefix = "";
+		  if (/^w/i.test(protocol)) {
+		    domain2 = protocol + domain2;
+		    protocol = "";
+		    prefix = "http://";
+		  }
+		  if (unicodePunctuation(domain2.charCodeAt(0)) || !isCorrectDomain(domain2)) {
+		    return false;
+		  }
+		  const parts = splitUrl(domain2 + path2);
+		  const result = {
+		    type: "link",
+		    title: null,
+		    url: prefix + protocol + parts[0],
+		    children: [{ type: "text", value: protocol + parts[0], position: void 0 }],
+		    position: void 0
+		  };
+		  if (parts[1]) {
+		    return [result, { type: "text", value: parts[1], position: void 0 }];
+		  }
+		  return result;
+		}
+		function findEmail(_, atext, label) {
+		  if (/[\d\-_]$/.test(label)) {
+		    return false;
+		  }
+		  return {
+		    type: "link",
+		    title: null,
+		    url: "mailto:" + atext + "@" + label,
+		    children: [{ type: "text", value: atext + "@" + label, position: void 0 }],
+		    position: void 0
+		  };
+		}
+		function findMailto(_, atext, label) {
+		  if (/[\d\-_]$/.test(label)) {
+		    return false;
+		  }
+		  const value = "mailto:" + atext + "@" + label;
+		  return {
+		    type: "link",
+		    title: null,
+		    url: value,
+		    children: [{ type: "text", value, position: void 0 }],
+		    position: void 0
+		  };
+		}
+		function findXmpp(matchValue, atext, label, resource, match) {
+		  if (/[\d\-_]$/.test(label) || resource && (!/[A-Za-z]$/.test(resource) || match.input.charAt(match.index + matchValue.length) === "@")) {
+		    return false;
+		  }
+		  const value = "xmpp:" + atext + "@" + label + (resource || "");
+		  return {
+		    type: "link",
+		    title: null,
+		    url: value,
+		    children: [{ type: "text", value, position: void 0 }],
+		    position: void 0
+		  };
+		}
+		function isCorrectDomain(domain2) {
+		  const parts = domain2.split(".");
+		  if (parts.length < 2 || parts[parts.length - 1] && (/_/.test(parts[parts.length - 1]) || !/[\dA-Za-z]/.test(parts[parts.length - 1])) || parts[parts.length - 2] && (/_/.test(parts[parts.length - 2]) || !/[\dA-Za-z]/.test(parts[parts.length - 2]))) {
+		    return false;
+		  }
+		  return true;
+		}
+		function splitUrl(url) {
+		  let index3 = url.length;
+		  while (index3 > 0) {
+		    const code4 = url.charCodeAt(index3 - 1);
+		    if (code4 === 33 || code4 === 34 || code4 === 38 || code4 === 39 || code4 === 41 || code4 === 44 || code4 === 46 || code4 === 58 || code4 === 59 || code4 === 60 || code4 === 62 || code4 === 63 || code4 === 93 || code4 === 125) {
+		      index3--;
+		    } else {
+		      break;
+		    }
+		  }
+		  if (index3 === url.length) {
+		    return [url, void 0];
+		  }
+		  let trail2 = url.slice(index3);
+		  url = url.slice(0, index3);
+		  let closingParenIndex = trail2.indexOf(")");
+		  const openingParens = ccount(url, "(");
+		  let closingParens = ccount(url, ")");
+		  while (closingParenIndex !== -1 && openingParens > closingParens) {
+		    url += trail2.slice(0, closingParenIndex + 1);
+		    trail2 = trail2.slice(closingParenIndex + 1);
+		    closingParenIndex = trail2.indexOf(")");
+		    closingParens++;
+		  }
+		  return [url, trail2];
+		}
+		function previous2(match) {
+		  const code4 = match.input.charCodeAt(match.index - 1);
+		  return match.index === 0 || unicodeWhitespace(code4) || unicodePunctuation(code4);
+		}
+		
+		// node_modules/mdast-util-gfm-footnote/lib/index.js
+		footnoteReference2.peek = footnoteReferencePeek;
+		function enterFootnoteCallString() {
+		  this.buffer();
+		}
+		function enterFootnoteCall(token) {
+		  this.enter({ type: "footnoteReference", identifier: "", label: "" }, token);
+		}
+		function enterFootnoteDefinitionLabelString() {
+		  this.buffer();
+		}
+		function enterFootnoteDefinition(token) {
+		  this.enter(
+		    { type: "footnoteDefinition", identifier: "", label: "", children: [] },
+		    token
+		  );
+		}
+		function exitFootnoteCallString(token) {
+		  const label = this.resume();
+		  const node2 = this.stack[this.stack.length - 1];
+		  ok(node2.type === "footnoteReference");
+		  node2.identifier = normalizeIdentifier(
+		    this.sliceSerialize(token)
+		  ).toLowerCase();
+		  node2.label = label;
+		}
+		function exitFootnoteCall(token) {
+		  this.exit(token);
+		}
+		function exitFootnoteDefinitionLabelString(token) {
+		  const label = this.resume();
+		  const node2 = this.stack[this.stack.length - 1];
+		  ok(node2.type === "footnoteDefinition");
+		  node2.identifier = normalizeIdentifier(
+		    this.sliceSerialize(token)
+		  ).toLowerCase();
+		  node2.label = label;
+		}
+		function exitFootnoteDefinition(token) {
+		  this.exit(token);
+		}
+		function footnoteReferencePeek() {
+		  return "[";
+		}
+		function footnoteReference2(node2, _, state, info) {
+		  const tracker = state.createTracker(info);
+		  let value = tracker.move("[^");
+		  const exit3 = state.enter("footnoteReference");
+		  const subexit = state.enter("reference");
+		  value += tracker.move(
+		    state.safe(state.associationId(node2), { after: "]", before: value })
+		  );
+		  subexit();
+		  exit3();
+		  value += tracker.move("]");
+		  return value;
+		}
+		function gfmFootnoteFromMarkdown() {
+		  return {
+		    enter: {
+		      gfmFootnoteCallString: enterFootnoteCallString,
+		      gfmFootnoteCall: enterFootnoteCall,
+		      gfmFootnoteDefinitionLabelString: enterFootnoteDefinitionLabelString,
+		      gfmFootnoteDefinition: enterFootnoteDefinition
+		    },
+		    exit: {
+		      gfmFootnoteCallString: exitFootnoteCallString,
+		      gfmFootnoteCall: exitFootnoteCall,
+		      gfmFootnoteDefinitionLabelString: exitFootnoteDefinitionLabelString,
+		      gfmFootnoteDefinition: exitFootnoteDefinition
+		    }
+		  };
+		}
+		function gfmFootnoteToMarkdown(options) {
+		  let firstLineBlank = false;
+		  if (options && options.firstLineBlank) {
+		    firstLineBlank = true;
+		  }
+		  return {
+		    handlers: { footnoteDefinition, footnoteReference: footnoteReference2 },
+		    // This is on by default already.
+		    unsafe: [{ character: "[", inConstruct: ["label", "phrasing", "reference"] }]
+		  };
+		  function footnoteDefinition(node2, _, state, info) {
+		    const tracker = state.createTracker(info);
+		    let value = tracker.move("[^");
+		    const exit3 = state.enter("footnoteDefinition");
+		    const subexit = state.enter("label");
+		    value += tracker.move(
+		      state.safe(state.associationId(node2), { before: value, after: "]" })
+		    );
+		    subexit();
+		    value += tracker.move("]:");
+		    if (node2.children && node2.children.length > 0) {
+		      tracker.shift(4);
+		      value += tracker.move(
+		        (firstLineBlank ? "\n" : " ") + state.indentLines(
+		          state.containerFlow(node2, tracker.current()),
+		          firstLineBlank ? mapAll : mapExceptFirst
+		        )
+		      );
+		    }
+		    exit3();
+		    return value;
+		  }
+		}
+		function mapExceptFirst(line, index3, blank) {
+		  return index3 === 0 ? line : mapAll(line, index3, blank);
+		}
+		function mapAll(line, index3, blank) {
+		  return (blank ? "" : "    ") + line;
+		}
+		
+		// node_modules/mdast-util-gfm-strikethrough/lib/index.js
+		var constructsWithoutStrikethrough = [
+		  "autolink",
+		  "destinationLiteral",
+		  "destinationRaw",
+		  "reference",
+		  "titleQuote",
+		  "titleApostrophe"
+		];
+		handleDelete.attention = attentionDelete;
+		handleDelete.peek = peekDelete;
+		function gfmStrikethroughFromMarkdown() {
+		  return {
+		    canContainEols: ["delete"],
+		    enter: { strikethrough: enterStrikethrough },
+		    exit: { strikethrough: exitStrikethrough }
+		  };
+		}
+		function gfmStrikethroughToMarkdown() {
+		  return {
+		    handlers: { delete: handleDelete },
+		    unsafe: [
+		      {
+		        character: "~",
+		        inConstruct: "phrasing",
+		        notInConstruct: constructsWithoutStrikethrough
+		      }
+		    ]
+		  };
+		}
+		function enterStrikethrough(token) {
+		  this.enter({ type: "delete", children: [], position: void 0 }, token);
+		}
+		function exitStrikethrough(token) {
+		  this.exit(token);
+		}
+		function handleDelete(node2, _, state, info) {
+		  const tracker = state.createTracker(info);
+		  const sequence = state.stack.includes("strikethrough") ? "~" : "~~";
+		  const exit3 = state.enter("strikethrough");
+		  let value = tracker.move(sequence);
+		  value += state.containerPhrasing(node2, {
+		    ...tracker.current(),
+		    before: value,
+		    after: "~"
+		  });
+		  value += tracker.move(sequence);
+		  exit3();
+		  return value;
+		}
+		function attentionDelete() {
+		  return { construct: "strikethrough", markers: ["~"], sizes: [2, 1] };
+		}
+		function peekDelete() {
+		  return "~";
+		}
+		
+		// node_modules/markdown-table/index.js
+		function defaultStringLength(value) {
+		  return value.length;
+		}
+		function markdownTable(table2, options) {
+		  const settings = options || {};
+		  const align = (settings.align || []).concat();
+		  const stringLength = settings.stringLength || defaultStringLength;
+		  const alignments = [];
+		  const cellMatrix = [];
+		  const sizeMatrix = [];
+		  const longestCellByColumn = [];
+		  let mostCellsPerRow = 0;
+		  let rowIndex = -1;
+		  while (++rowIndex < table2.length) {
+		    const row2 = [];
+		    const sizes2 = [];
+		    let columnIndex2 = -1;
+		    if (table2[rowIndex].length > mostCellsPerRow) {
+		      mostCellsPerRow = table2[rowIndex].length;
+		    }
+		    while (++columnIndex2 < table2[rowIndex].length) {
+		      const cell = serialize2(table2[rowIndex][columnIndex2]);
+		      if (settings.alignDelimiters !== false) {
+		        const size = stringLength(cell);
+		        sizes2[columnIndex2] = size;
+		        if (longestCellByColumn[columnIndex2] === void 0 || size > longestCellByColumn[columnIndex2]) {
+		          longestCellByColumn[columnIndex2] = size;
+		        }
+		      }
+		      row2.push(cell);
+		    }
+		    cellMatrix[rowIndex] = row2;
+		    sizeMatrix[rowIndex] = sizes2;
+		  }
+		  let columnIndex = -1;
+		  if (typeof align === "object" && "length" in align) {
+		    while (++columnIndex < mostCellsPerRow) {
+		      alignments[columnIndex] = toAlignment(align[columnIndex]);
+		    }
+		  } else {
+		    const code4 = toAlignment(align);
+		    while (++columnIndex < mostCellsPerRow) {
+		      alignments[columnIndex] = code4;
+		    }
+		  }
+		  columnIndex = -1;
+		  const row = [];
+		  const sizes = [];
+		  while (++columnIndex < mostCellsPerRow) {
+		    const code4 = alignments[columnIndex];
+		    let before = "";
+		    let after = "";
+		    if (code4 === 99) {
+		      before = ":";
+		      after = ":";
+		    } else if (code4 === 108) {
+		      before = ":";
+		    } else if (code4 === 114) {
+		      after = ":";
+		    }
+		    let size = settings.alignDelimiters === false ? 1 : Math.max(
+		      1,
+		      longestCellByColumn[columnIndex] - before.length - after.length
+		    );
+		    const cell = before + "-".repeat(size) + after;
+		    if (settings.alignDelimiters !== false) {
+		      size = before.length + size + after.length;
+		      if (size > longestCellByColumn[columnIndex]) {
+		        longestCellByColumn[columnIndex] = size;
+		      }
+		      sizes[columnIndex] = size;
+		    }
+		    row[columnIndex] = cell;
+		  }
+		  cellMatrix.splice(1, 0, row);
+		  sizeMatrix.splice(1, 0, sizes);
+		  rowIndex = -1;
+		  const lines = [];
+		  while (++rowIndex < cellMatrix.length) {
+		    const row2 = cellMatrix[rowIndex];
+		    const sizes2 = sizeMatrix[rowIndex];
+		    const cellsInRow = settings.fillRows === false ? Math.max(1, cellMatrix[rowIndex === 1 ? 0 : rowIndex].length) : mostCellsPerRow;
+		    columnIndex = -1;
+		    const line = [];
+		    while (++columnIndex < cellsInRow) {
+		      const cell = row2[columnIndex] || "";
+		      let before = "";
+		      let after = "";
+		      if (settings.alignDelimiters !== false) {
+		        const size = longestCellByColumn[columnIndex] - (sizes2[columnIndex] || 0);
+		        const code4 = alignments[columnIndex];
+		        if (code4 === 114) {
+		          before = " ".repeat(size);
+		        } else if (code4 === 99) {
+		          const half = size / 2;
+		          if (size % 2) {
+		            before = " ".repeat(half + 0.5);
+		            after = " ".repeat(half - 0.5);
+		          } else {
+		            before = " ".repeat(half);
+		            after = before;
+		          }
+		        } else {
+		          after = " ".repeat(size);
+		        }
+		      }
+		      if (settings.delimiterStart !== false && !columnIndex) {
+		        line.push("|");
+		      }
+		      if (settings.padding !== false && // Don’t add the opening space if we’re not aligning and the cell is
+		      // empty: there will be a closing space.
+		      !(settings.alignDelimiters === false && cell === "") && (settings.delimiterStart !== false || columnIndex)) {
+		        line.push(" ");
+		      }
+		      if (settings.alignDelimiters !== false) {
+		        line.push(before);
+		      }
+		      line.push(cell);
+		      if (settings.alignDelimiters !== false) {
+		        line.push(after);
+		      }
+		      if (settings.padding !== false) {
+		        line.push(" ");
+		      }
+		      if (settings.delimiterEnd !== false || columnIndex !== cellsInRow - 1) {
+		        line.push("|");
+		      }
+		    }
+		    lines.push(
+		      settings.delimiterEnd === false ? line.join("").replace(/ +$/, "") : line.join("")
+		    );
+		  }
+		  return lines.join("\n");
+		}
+		function serialize2(value) {
+		  return value === null || value === void 0 ? "" : String(value);
+		}
+		function toAlignment(value) {
+		  const code4 = typeof value === "string" ? value.codePointAt(0) : 0;
+		  return code4 === 67 || code4 === 99 ? 99 : code4 === 76 || code4 === 108 ? 108 : code4 === 82 || code4 === 114 ? 114 : 0;
+		}
+		
+		// node_modules/mdast-util-phrasing/lib/index.js
+		var phrasing = (
+		  /** @type {(node?: unknown) => node is Exclude<PhrasingContent, Html>} */
+		  convert([
+		    "break",
+		    "delete",
+		    "emphasis",
+		    // To do: next major: removed since footnotes were added to GFM.
+		    "footnote",
+		    "footnoteReference",
+		    "image",
+		    "imageReference",
+		    "inlineCode",
+		    // Enabled by `mdast-util-math`:
+		    "inlineMath",
+		    "link",
+		    "linkReference",
+		    // Enabled by `mdast-util-mdx`:
+		    "mdxJsxTextElement",
+		    // Enabled by `mdast-util-mdx`:
+		    "mdxTextExpression",
+		    "strong",
+		    "text",
+		    // Enabled by `mdast-util-directive`:
+		    "textDirective"
+		  ])
+		);
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/blockquote.js
+		function blockquote2(node2, _, state, info) {
+		  const exit3 = state.enter("blockquote");
+		  const tracker = state.createTracker(info);
+		  tracker.move("> ");
+		  tracker.shift(2);
+		  const value = state.indentLines(
+		    state.containerFlow(node2, tracker.current()),
+		    map
+		  );
+		  exit3();
+		  return value;
+		}
+		function map(line, _, blank) {
+		  return ">" + (blank ? "" : " ") + line;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/pattern-in-scope.js
+		function patternInScope(stack, pattern) {
+		  return listInScope(stack, pattern.inConstruct, true) && !listInScope(stack, pattern.notInConstruct, false);
+		}
+		function listInScope(stack, list4, none) {
+		  if (typeof list4 === "string") {
+		    list4 = [list4];
+		  }
+		  if (!list4 || list4.length === 0) {
+		    return none;
+		  }
+		  let index3 = -1;
+		  while (++index3 < list4.length) {
+		    if (stack.includes(list4[index3])) {
+		      return true;
+		    }
+		  }
+		  return false;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/break.js
+		function hardBreak2(_, _1, state, info) {
+		  let index3 = -1;
+		  while (++index3 < state.unsafe.length) {
+		    const pattern = state.unsafe[index3];
+		    if (pattern.character === "\n" && !pattern.before && !pattern.after && patternInScope(state.stack, pattern)) {
+		      return /[\t ]/.test(info.before) ? "" : " ";
+		    }
+		  }
+		  return "\\\n";
+		}
+		
+		// node_modules/longest-streak/index.js
+		function longestStreak(value, substring) {
+		  const source = String(value);
+		  let index3 = source.indexOf(substring);
+		  let expected = index3;
+		  let count = 0;
+		  let max = 0;
+		  if (typeof substring !== "string") {
+		    throw new TypeError("Expected substring");
+		  }
+		  while (index3 !== -1) {
+		    if (index3 === expected) {
+		      if (++count > max) {
+		        max = count;
+		      }
+		    } else {
+		      count = 1;
+		    }
+		    expected = index3 + substring.length;
+		    index3 = source.indexOf(substring, expected);
+		  }
+		  return max;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/format-code-as-indented.js
+		function formatCodeAsIndented(node2, state) {
+		  return Boolean(
+		    state.options.fences === false && node2.value && // If there’s no info…
+		    !node2.lang && // And there’s a non-whitespace character…
+		    /[^\n\r ]/.test(node2.value) && // And the value doesn’t start or end in a blank…
+		    !/^[\t ]*(?:[\n\r]|$)|(?:^|[\n\r])[\t ]*$/.test(node2.value)
+		  );
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/check-fence.js
+		function checkFence(state) {
+		  const marker = state.options.fence || "`";
+		  if (marker !== "`" && marker !== "~") {
+		    throw new Error(
+		      "Cannot serialize code with `" + marker + "` for `options.fence`, expected `` ` `` or `~`"
+		    );
+		  }
+		  return marker;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/code.js
+		function code2(node2, _, state, info) {
+		  const marker = checkFence(state);
+		  const raw = node2.value || "";
+		  if (formatCodeAsIndented(node2, state)) {
+		    const exit4 = state.enter("codeIndented");
+		    const value2 = state.indentLines(raw, map2);
+		    exit4();
+		    return value2;
+		  }
+		  const tracker = state.createTracker(info);
+		  const sequence = marker.repeat(Math.max(longestStreak(raw, marker) + 1, 3));
+		  const exit3 = state.enter("codeFenced");
+		  const suffix = marker === "`" ? "GraveAccent" : "Tilde";
+		  let value = tracker.move(sequence);
+		  if (node2.lang) {
+		    const subexit = state.enter(`codeFencedLang${suffix}`);
+		    value += tracker.move(
+		      state.safe(node2.lang, {
+		        before: value,
+		        after: " ",
+		        encode: ["`"],
+		        ...tracker.current()
+		      })
+		    );
+		    subexit();
+		  }
+		  if (node2.lang && node2.meta) {
+		    const subexit = state.enter(`codeFencedMeta${suffix}`);
+		    value += tracker.move(" ");
+		    value += tracker.move(
+		      state.safe(node2.meta, {
+		        before: value,
+		        after: "\n",
+		        encode: ["`"],
+		        ...tracker.current()
+		      })
+		    );
+		    subexit();
+		  }
+		  value += tracker.move("\n");
+		  if (raw) {
+		    value += tracker.move(raw + "\n");
+		  }
+		  value += tracker.move(sequence);
+		  exit3();
+		  return value;
+		}
+		function map2(line, _, blank) {
+		  return (blank ? "" : "    ") + line;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/check-quote.js
+		function checkQuote(state) {
+		  const marker = state.options.quote || '"';
+		  if (marker !== '"' && marker !== "'") {
+		    throw new Error(
+		      "Cannot serialize title with `" + marker + "` for `options.quote`, expected `\"`, or `'`"
+		    );
+		  }
+		  return marker;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/definition.js
+		function definition2(node2, _, state, info) {
+		  const quote = checkQuote(state);
+		  const suffix = quote === '"' ? "Quote" : "Apostrophe";
+		  const exit3 = state.enter("definition");
+		  let subexit = state.enter("label");
+		  const tracker = state.createTracker(info);
+		  let value = tracker.move("[");
+		  value += tracker.move(
+		    state.safe(state.associationId(node2), {
+		      before: value,
+		      after: "]",
+		      ...tracker.current()
+		    })
+		  );
+		  value += tracker.move("]: ");
+		  subexit();
+		  if (
+		    // If there’s no url, or…
+		    !node2.url || // If there are control characters, whitespace, or a leading `<`.
+		    /^<|[\0- \u007F]/.test(node2.url)
+		  ) {
+		    subexit = state.enter("destinationLiteral");
+		    value += tracker.move("<");
+		    value += tracker.move(
+		      state.safe(node2.url, { before: value, after: ">", ...tracker.current() })
+		    );
+		    value += tracker.move(">");
+		  } else {
+		    subexit = state.enter("destinationRaw");
+		    value += tracker.move(
+		      state.safe(node2.url, {
+		        before: value,
+		        after: node2.title ? " " : "\n",
+		        ...tracker.current()
+		      })
+		    );
+		  }
+		  subexit();
+		  if (node2.title) {
+		    subexit = state.enter(`title${suffix}`);
+		    value += tracker.move(" " + quote);
+		    value += tracker.move(
+		      state.safe(node2.title, {
+		        before: value,
+		        after: quote,
+		        ...tracker.current()
+		      })
+		    );
+		    value += tracker.move(quote);
+		    subexit();
+		  }
+		  exit3();
+		  return value;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/check-emphasis.js
+		function checkEmphasis(state) {
+		  const marker = state.options.emphasis || "*";
+		  if (marker !== "*" && marker !== "_") {
+		    throw new Error(
+		      "Cannot serialize emphasis with `" + marker + "` for `options.emphasis`, expected `*`, or `_`"
+		    );
+		  }
+		  return marker;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/character.js
+		function firstCharacter(value) {
+		  const code4 = value.codePointAt(0);
+		  return code4 === void 0 ? "" : String.fromCodePoint(code4);
+		}
+		function lastCharacter(value) {
+		  const code4 = value.codePointAt(value.length - 2);
+		  return code4 !== void 0 && code4 > 65535 ? value.slice(-2) : value.slice(-1);
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/encode-character-reference.js
+		function encodeCharacterReference(code4) {
+		  return "&#x" + code4.toString(16).toUpperCase() + ";";
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/encode-info.js
+		function encodeInfo(outside, inside, marker) {
+		  const outsideKind = classifyCharacter(outside);
+		  const insideKind = classifyCharacter(inside);
+		  if (outsideKind === void 0) {
+		    return insideKind === void 0 ? (
+		      // Letter inside:
+		      // we have to encode *both* letters for `_` as it is looser.
+		      // it already forms for `*` (and GFMs `~`).
+		      marker === "_" ? { inside: true, outside: true } : { inside: false, outside: false }
+		    ) : insideKind === 1 ? (
+		      // Whitespace inside: encode both (letter, whitespace).
+		      { inside: true, outside: true }
+		    ) : (
+		      // Punctuation inside: encode outer (letter)
+		      { inside: false, outside: true }
+		    );
+		  }
+		  if (outsideKind === 1) {
+		    return insideKind === void 0 ? (
+		      // Letter inside: already forms.
+		      { inside: false, outside: false }
+		    ) : insideKind === 1 ? (
+		      // Whitespace inside: encode both (whitespace).
+		      { inside: true, outside: true }
+		    ) : (
+		      // Punctuation inside: already forms.
+		      { inside: false, outside: false }
+		    );
+		  }
+		  return insideKind === void 0 ? (
+		    // Letter inside: already forms.
+		    { inside: false, outside: false }
+		  ) : insideKind === 1 ? (
+		    // Whitespace inside: encode inner (whitespace).
+		    { inside: true, outside: false }
+		  ) : (
+		    // Punctuation inside: already forms.
+		    { inside: false, outside: false }
+		  );
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/html-kind.js
+		function htmlKind(value) {
+		  if (value.charCodeAt(0) !== 60) return;
+		  const next = value.charCodeAt(1);
+		  if (next === 33) {
+		    const code5 = value.charCodeAt(2);
+		    if (code5 === 45) return 2;
+		    if (code5 === 91) return 5;
+		    if (asciiAlpha(code5)) return 4;
+		    return;
+		  }
+		  if (next === 63) return 3;
+		  const closing = next === 47;
+		  const start2 = closing ? 2 : 1;
+		  let end = start2;
+		  let code4 = value.charCodeAt(end);
+		  if (!asciiAlpha(code4)) return;
+		  while (code4 === 45 || asciiAlphanumeric(code4)) {
+		    code4 = value.charCodeAt(++end);
+		  }
+		  const name2 = value.slice(start2, end).toLowerCase();
+		  if (!closing && code4 !== 47 && htmlRawNames.includes(name2)) {
+		    return 1;
+		  }
+		  return htmlBlockNames.includes(name2) ? 6 : 7;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/container-phrasing.js
+		var builtins = /* @__PURE__ */ new Map([
+		  ["*", false],
+		  ["_", true]
+		]);
+		function candidates(tokens, involved, runOf) {
+		  const related = /* @__PURE__ */ new Set();
+		  for (const token of tokens) {
+		    const siblings = runOf.get(token);
+		    if (siblings && token.attention && involved.some((d) => d.attention === token.attention)) {
+		      for (const sibling of siblings.tokens) {
+		        related.add(sibling.attention);
+		      }
+		    }
+		  }
+		  const ordered = [];
+		  for (const token of tokens) {
+		    if (token.attention && related.delete(token.attention)) {
+		      ordered.push(token.attention);
+		    }
+		  }
+		  ordered.reverse();
+		  return ordered;
+		}
+		function check(tokens, before, after) {
+		  const runs = [];
+		  const wrong = /* @__PURE__ */ new Map();
+		  const runOf = /* @__PURE__ */ new Map();
+		  let index3 = 0;
+		  while (index3 < tokens.length) {
+		    if (!tokens[index3].attention) {
+		      index3++;
+		      continue;
+		    }
+		    const marker = tokens[index3].value.charAt(0);
+		    const strict = builtins.get(marker);
+		    let end = index3 + 1;
+		    while (end < tokens.length && tokens[end].attention && tokens[end].value.charAt(0) === marker) {
+		      end++;
+		    }
+		    const head = index3 ? tokens[index3 - 1].value : before;
+		    const previous3 = classifyCharacter(head.charCodeAt(head.length - 1));
+		    const next = classifyCharacter(
+		      (end < tokens.length ? tokens[end].value : after).charCodeAt(0)
+		    );
+		    const open = !next || next === 2 && Boolean(previous3);
+		    const close = !previous3 || previous3 === 2 && Boolean(next);
+		    const run = {
+		      tokens: tokens.slice(index3, end),
+		      markers: [],
+		      start: 0,
+		      end: 0,
+		      // Underscores are strict, they cannot open or close inside words.
+		      open: strict ? open && (Boolean(previous3) || !close) : open,
+		      close: strict ? close && (Boolean(next) || !open) : close,
+		      // All builtins can split runs.
+		      split: strict !== void 0
+		    };
+		    for (const token of run.tokens) {
+		      wrong.set(token, [...run.tokens]);
+		      runOf.set(token, run);
+		      let size = token.value.length;
+		      while (size--) run.markers.push(token);
+		    }
+		    run.end = run.markers.length;
+		    runs.push(run);
+		    index3 = end;
+		  }
+		  pair(runs, wrong);
+		  index3 = -1;
+		  while (++index3 < tokens.length) {
+		    const involved = wrong.get(tokens[index3]);
+		    if (involved) return { attention: candidates(tokens, involved, runOf), index: index3 };
+		  }
+		}
+		function encode(tokens, start2) {
+		  const token = tokens[start2 ? 0 : tokens.length - 1];
+		  if (!token || token.attention) return;
+		  const character = start2 ? firstCharacter(token.value) : lastCharacter(token.value);
+		  const reference = encodeCharacterReference(
+		    /** @type {number} */
+		    character.codePointAt(0)
+		  );
+		  if (start2) {
+		    token.value = reference + token.value.slice(character.length);
+		  } else {
+		    let value = token.value.slice(0, token.value.length - character.length);
+		    let escapes = 0;
+		    while (value.charCodeAt(value.length - 1 - escapes) === 92) {
+		      escapes++;
+		    }
+		    if (escapes % 2) value += "\\";
+		    token.value = value + reference;
+		  }
+		}
+		function improve(items, chosen, mistake, before, after) {
+		  for (const attention4 of mistake.attention) {
+		    const current = chosen.get(attention4) || attention4.sequences[0];
+		    for (const sequence of attention4.sequences) {
+		      if (sequence === current) continue;
+		      const trial = new Map(chosen);
+		      trial.set(attention4, sequence);
+		      const tokens = render(items, trial, before, after);
+		      const next = check(tokens, before, after);
+		      if (!next || next.index > mistake.index) {
+		        return { chosen: trial, mistake: next, tokens };
+		      }
+		    }
+		  }
+		}
+		function pair(runs, wrong) {
+		  const openersByMarker = /* @__PURE__ */ new Map();
+		  for (const closer of runs) {
+		    const marker = closer.tokens[0].value.charAt(0);
+		    let openers = openersByMarker.get(marker);
+		    if (!openers) {
+		      openers = [];
+		      openersByMarker.set(marker, openers);
+		    }
+		    let open = closer.close ? openers.length : 0;
+		    while (open-- && closer.start < closer.end) {
+		      const opener = openers[open];
+		      const openerSize = opener.end - opener.start;
+		      const closerSize = closer.end - closer.start;
+		      if (closer.split ? (
+		        // The rule of 3, on the sizes that are left.
+		        (opener.close || closer.open) && closerSize % 3 && !((openerSize + closerSize) % 3)
+		      ) : (
+		        // Others pair whole runs of the same size.
+		        openerSize !== opener.markers.length || openerSize !== closerSize
+		      )) {
+		        continue;
+		      }
+		      const size = closer.split ? openerSize > 1 && closerSize > 1 ? 2 : 1 : closerSize;
+		      const opening = opener.markers.slice(opener.end - size, opener.end);
+		      const closing = closer.markers.slice(closer.start, closer.start + size);
+		      const openToken = opening[0];
+		      const closeToken = closing[0];
+		      if (
+		        // Whole sequences:
+		        // the markers of a sequence are next to each other,
+		        // so if the first and last marker are of one sequence of that size,
+		        // all markers are exactly that sequence.
+		        openToken === opening[size - 1] && openToken.value.length === size && closeToken === closing[size - 1] && closeToken.value.length === size && // Of the same attention, so its opening and closing sequence.
+		        openToken.attention === closeToken.attention
+		      ) {
+		        wrong.delete(openToken);
+		        wrong.delete(closeToken);
+		      } else {
+		        const involved = [.../* @__PURE__ */ new Set([...opening, ...closing])];
+		        for (const token of involved) {
+		          const list4 = wrong.get(token);
+		          if (list4) list4.push(...involved);
+		        }
+		      }
+		      opener.end -= size;
+		      closer.start += size;
+		      if (opener.start === opener.end) openers.splice(open, 1);
+		      open = openers.length;
+		    }
+		    if (closer.open && closer.start < closer.end) openers.push(closer);
+		  }
+		}
+		function attentionSequences(type, markers, sizes) {
+		  if (markers.length === 0) {
+		    throw new Error(
+		      "Cannot serialize `" + type + "` as attention without markers, expected one or more markers"
+		    );
+		  }
+		  if (sizes.length === 0) {
+		    throw new Error(
+		      "Cannot serialize `" + type + "` as attention without sizes, expected one or more sizes"
+		    );
+		  }
+		  for (const size of sizes) {
+		    if (!Number.isSafeInteger(size) || size < 1) {
+		      throw new Error(
+		        "Cannot serialize `" + type + "` as attention with `" + size + "` as size, expected positive integer"
+		      );
+		    }
+		  }
+		  const sequences = [];
+		  for (const marker of markers) {
+		    if (marker.length !== 1) {
+		      throw new Error(
+		        "Cannot serialize `" + type + "` as attention with `" + marker + "` as marker, expected a single ascii character"
+		      );
+		    }
+		    if (!asciiPunctuation(marker.charCodeAt(0))) {
+		      throw new Error(
+		        "Cannot serialize `" + type + "` as attention with `" + marker + "` as marker, expected ascii punctuation"
+		      );
+		    }
+		    for (const size of sizes) {
+		      sequences.push(marker.repeat(size));
+		    }
+		  }
+		  return sequences;
+		}
+		function phrasing2(parent, state, info) {
+		  const indexStack = state.indexStack;
+		  const children = parent.children || [];
+		  const results = [];
+		  let index3 = -1;
+		  let before = info.before;
+		  indexStack.push(-1);
+		  let tracker = state.createTracker(info);
+		  while (++index3 < children.length) {
+		    const child = children[index3];
+		    let after;
+		    indexStack[indexStack.length - 1] = index3;
+		    if (index3 + 1 < children.length) {
+		      let handle3 = state.handle.handlers[children[index3 + 1].type];
+		      if (handle3 && handle3.peek) handle3 = handle3.peek;
+		      after = handle3 ? firstCharacter(
+		        handle3(children[index3 + 1], parent, state, {
+		          before: "",
+		          after: "",
+		          ...tracker.current()
+		        })
+		      ) : "";
+		    } else {
+		      after = info.after;
+		    }
+		    const previous3 = results[results.length - 1];
+		    if (typeof previous3 === "string" && (before === "\r" || before === "\n") && child.type === "html" && htmlKind(child.value) !== 7) {
+		      results[results.length - 1] = previous3.replace(/(\r?\n|\r)$/, " ");
+		      before = " ";
+		      tracker = state.createTracker(info);
+		      tracker.move(serialize3(results, info.before, info.after));
+		    }
+		    const handle2 = state.handle.handlers[child.type];
+		    if (handle2 && handle2.attention) {
+		      const item = attentionItem(
+		        /** @type {PhrasingParents} */
+		        child,
+		        handle2.attention,
+		        state,
+		        tracker
+		      );
+		      if (!item) continue;
+		      results.push(item);
+		      before = lastCharacter(item.sequences[0]);
+		    } else {
+		      const value = state.handle(child, parent, state, {
+		        ...tracker.current(),
+		        after,
+		        before
+		      });
+		      if (!value) continue;
+		      tracker.move(value);
+		      results.push(value);
+		      before = lastCharacter(value);
+		    }
+		  }
+		  indexStack.pop();
+		  return results;
+		}
+		function attentionItem(node2, attention4, state, tracker) {
+		  const { construct, markers, sizes } = attention4(node2, state);
+		  const sequences = attentionSequences(node2.type, markers, sizes);
+		  const sequence = sequences[0];
+		  const exit3 = state.enter(construct);
+		  const inside = state.createTracker(tracker.current());
+		  inside.move(sequence);
+		  const children = phrasing2(node2, state, {
+		    ...inside.current(),
+		    before: sequence,
+		    after: sequence
+		  });
+		  exit3();
+		  if (children.length === 0) return;
+		  tracker.move(sequence);
+		  tracker.move(serialize3(children, sequence, sequence));
+		  tracker.move(sequence);
+		  return { children, sequences };
+		}
+		function fix(items, chosen, before, after) {
+		  let tokens = render(items, chosen, before, after);
+		  let mistake = check(tokens, before, after);
+		  while (mistake) {
+		    const next = improve(items, chosen, mistake, before, after);
+		    if (!next) return;
+		    chosen = next.chosen;
+		    tokens = next.tokens;
+		    mistake = next.mistake;
+		  }
+		  return tokens;
+		}
+		function guess(items, chosen, before, after) {
+		  let previous3 = before;
+		  let index3 = -1;
+		  while (++index3 < items.length) {
+		    const item = items[index3];
+		    if (typeof item === "string") {
+		      previous3 = "";
+		      continue;
+		    }
+		    const next = index3 === items.length - 1 ? after : "";
+		    const sequence = item.sequences.find(function(value) {
+		      const marker = value.charAt(0);
+		      return marker !== previous3.charAt(0) && marker !== next.charAt(0) || items.length === 1 && builtins.has(marker) && value.length > before.length;
+		    }) || item.sequences[0];
+		    if (sequence !== item.sequences[0]) chosen.set(item, sequence);
+		    guess(item.children, chosen, sequence, sequence);
+		    previous3 = sequence;
+		  }
+		}
+		function render(items, chosen, before, after) {
+		  const tokens = [];
+		  let encodeAfter;
+		  let previous3 = lastCharacter(before);
+		  let index3 = -1;
+		  while (++index3 < items.length) {
+		    const item = items[index3];
+		    if (typeof item === "string") {
+		      const token = { value: item, attention: void 0 };
+		      if (encodeAfter && encodeAfter === firstCharacter(item)) {
+		        encode([token], true);
+		      }
+		      encodeAfter = void 0;
+		      tokens.push(token);
+		      if (token.value) previous3 = lastCharacter(token.value);
+		      continue;
+		    }
+		    const sequence = chosen.get(item) || item.sequences[0];
+		    const marker = sequence.charAt(0);
+		    const next = items[index3 + 1];
+		    const outsideBefore = previous3;
+		    const outsideAfter = firstCharacter(
+		      next === void 0 ? after : typeof next === "string" ? next : chosen.get(next) || next.sequences[0]
+		    );
+		    const inside = render(item.children, chosen, sequence, sequence);
+		    const head = inside[0].value;
+		    const open = encodeInfo(
+		      outsideBefore.charCodeAt(outsideBefore.length - 1),
+		      head.charCodeAt(0),
+		      marker
+		    );
+		    if (open.inside) encode(inside, true);
+		    const tail = lastCharacter(inside[inside.length - 1].value);
+		    const close = encodeInfo(
+		      outsideAfter.charCodeAt(0),
+		      tail.charCodeAt(tail.length - 1),
+		      marker
+		    );
+		    if (close.inside) encode(inside, false);
+		    if (open.outside && outsideBefore !== "\n" && outsideBefore !== "\r") {
+		      encode(tokens, false);
+		    }
+		    if (close.outside) encodeAfter = outsideAfter;
+		    tokens.push({ value: sequence, attention: item }, ...inside, {
+		      value: sequence,
+		      attention: item
+		    });
+		    previous3 = sequence.charAt(sequence.length - 1);
+		  }
+		  return tokens;
+		}
+		function serialize3(items, before, after) {
+		  const guessed = /* @__PURE__ */ new Map();
+		  guess(items, guessed, before, after);
+		  const tokens = (
+		    // Start from guesses (based on the preferred sequences).
+		    (guessed.size > 0 ? fix(items, guessed, before, after) : void 0) || // If stuck, start from the preferred sequences instead.
+		    fix(items, /* @__PURE__ */ new Map(), before, after) || // If stuck again, use the preferred sequences as they are.
+		    render(items, /* @__PURE__ */ new Map(), before, after)
+		  );
+		  let result = "";
+		  for (const token of tokens) result += token.value;
+		  return result;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/emphasis.js
+		emphasis2.attention = attention2;
+		emphasis2.peek = peek;
+		function emphasis2(node2, _, state, info) {
+		  const exit3 = state.enter("phrasing");
+		  const item = attentionItem(node2, attention2, state, state.createTracker(info));
+		  const value = item ? serialize3([item], info.before, info.after) : "";
+		  exit3();
+		  return value;
+		}
+		function attention2(_, state) {
+		  const marker = checkEmphasis(state);
+		  return {
+		    construct: "emphasis",
+		    markers: marker === "*" ? ["*", "_"] : ["_", "*"],
+		    sizes: [1]
+		  };
+		}
+		function peek(_, _1, state) {
+		  return state.options.emphasis || "*";
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/format-heading-as-setext.js
+		function formatHeadingAsSetext(node2, state) {
+		  let literalWithBreak = false;
+		  visit(node2, function(node3) {
+		    if ("value" in node3 && /\r?\n|\r/.test(node3.value) || node3.type === "break") {
+		      literalWithBreak = true;
+		      return EXIT;
+		    }
+		  });
+		  return Boolean(
+		    (!node2.depth || node2.depth < 3) && toString(node2) && (state.options.setext || literalWithBreak)
+		  );
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/heading.js
+		function heading2(node2, _, state, info) {
+		  const rank = Math.max(Math.min(6, node2.depth || 1), 1);
+		  const tracker = state.createTracker(info);
+		  if (formatHeadingAsSetext(node2, state)) {
+		    const exit4 = state.enter("headingSetext");
+		    const subexit2 = state.enter("phrasing");
+		    const value2 = state.containerPhrasing(node2, {
+		      ...tracker.current(),
+		      before: "\n",
+		      after: "\n"
+		    });
+		    subexit2();
+		    exit4();
+		    return value2 + "\n" + (rank === 1 ? "=" : "-").repeat(
+		      // The whole size…
+		      value2.length - // Minus the position of the character after the last EOL (or
+		      // 0 if there is none)…
+		      (Math.max(value2.lastIndexOf("\r"), value2.lastIndexOf("\n")) + 1)
+		    );
+		  }
+		  const sequence = "#".repeat(rank);
+		  const exit3 = state.enter("headingAtx");
+		  const subexit = state.enter("phrasing");
+		  tracker.move(sequence + " ");
+		  let value = state.containerPhrasing(node2, {
+		    before: "# ",
+		    after: "\n",
+		    ...tracker.current()
+		  });
+		  const head = value.charCodeAt(0);
+		  if (head === 9 || head === 32) {
+		    value = encodeCharacterReference(head) + value.slice(1);
+		  }
+		  value = value ? sequence + " " + value : sequence;
+		  if (state.options.closeAtx) {
+		    value += " " + sequence;
+		  }
+		  subexit();
+		  exit3();
+		  return value;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/html.js
+		html4.peek = htmlPeek;
+		function html4(node2) {
+		  return node2.value || "";
+		}
+		function htmlPeek() {
+		  return "<";
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/image.js
+		image2.peek = imagePeek;
+		function image2(node2, _, state, info) {
+		  const quote = checkQuote(state);
+		  const suffix = quote === '"' ? "Quote" : "Apostrophe";
+		  const exit3 = state.enter("image");
+		  let subexit = state.enter("label");
+		  const tracker = state.createTracker(info);
+		  let value = tracker.move("![");
+		  value += tracker.move(
+		    state.safe(node2.alt, { before: value, after: "]", ...tracker.current() })
+		  );
+		  value += tracker.move("](");
+		  subexit();
+		  if (
+		    // If there’s no url but there is a title…
+		    !node2.url && node2.title || // If there are control characters, whitespace, or a leading `<`.
+		    /^<|[\0- \u007F]/.test(node2.url)
+		  ) {
+		    subexit = state.enter("destinationLiteral");
+		    value += tracker.move("<");
+		    value += tracker.move(
+		      state.safe(node2.url, { before: value, after: ">", ...tracker.current() })
+		    );
+		    value += tracker.move(">");
+		  } else {
+		    subexit = state.enter("destinationRaw");
+		    value += tracker.move(
+		      state.safe(node2.url, {
+		        before: value,
+		        after: node2.title ? " " : ")",
+		        ...tracker.current()
+		      })
+		    );
+		  }
+		  subexit();
+		  if (node2.title) {
+		    subexit = state.enter(`title${suffix}`);
+		    value += tracker.move(" " + quote);
+		    value += tracker.move(
+		      state.safe(node2.title, {
+		        before: value,
+		        after: quote,
+		        ...tracker.current()
+		      })
+		    );
+		    value += tracker.move(quote);
+		    subexit();
+		  }
+		  value += tracker.move(")");
+		  exit3();
+		  return value;
+		}
+		function imagePeek() {
+		  return "!";
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/image-reference.js
+		imageReference2.peek = imageReferencePeek;
+		function imageReference2(node2, _, state, info) {
+		  const type = node2.referenceType;
+		  const exit3 = state.enter("imageReference");
+		  let subexit = state.enter("label");
+		  const tracker = state.createTracker(info);
+		  let value = tracker.move("![");
+		  const alt = state.safe(node2.alt, {
+		    before: value,
+		    after: "]",
+		    ...tracker.current()
+		  });
+		  value += tracker.move(alt + "][");
+		  subexit();
+		  const stack = state.stack;
+		  state.stack = stack.filter(function(d) {
+		    return d !== "phrasing";
+		  });
+		  subexit = state.enter("reference");
+		  const reference = state.safe(state.associationId(node2), {
+		    before: value,
+		    after: "]",
+		    ...tracker.current()
+		  });
+		  subexit();
+		  state.stack = stack;
+		  exit3();
+		  if (type === "full" || !alt || alt !== reference) {
+		    value += tracker.move(reference + "]");
+		  } else if (type === "shortcut") {
+		    value = value.slice(0, -1);
+		  } else {
+		    value += tracker.move("]");
+		  }
+		  return value;
+		}
+		function imageReferencePeek() {
+		  return "!";
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/inline-code.js
+		inlineCode2.peek = inlineCodePeek;
+		function inlineCode2(node2, _, state) {
+		  let value = node2.value || "";
+		  let sequence = "`";
+		  let index3 = -1;
+		  while (new RegExp("(^|[^`])" + sequence + "([^`]|$)").test(value)) {
+		    sequence += "`";
+		  }
+		  if (/[^\n\r ]/.test(value) && (/^[\n\r ]/.test(value) && /[\n\r ]$/.test(value) || /^`|`$/.test(value))) {
+		    value = " " + value + " ";
+		  }
+		  while (++index3 < state.unsafe.length) {
+		    const pattern = state.unsafe[index3];
+		    const expression = state.compilePattern(pattern);
+		    if (!pattern.atBreak) continue;
+		    let match;
+		    while (match = expression.exec(value)) {
+		      let position3 = match.index;
+		      if (value.charCodeAt(position3) === 10 && value.charCodeAt(position3 - 1) === 13) {
+		        position3--;
+		      }
+		      value = value.slice(0, position3) + " " + value.slice(match.index + 1);
+		    }
+		  }
+		  return sequence + value + sequence;
+		}
+		function inlineCodePeek() {
+		  return "`";
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/format-link-as-autolink.js
+		function formatLinkAsAutolink(node2, state) {
+		  const raw = toString(node2);
+		  return Boolean(
+		    !state.options.resourceLink && // If there’s a url…
+		    node2.url && // And there’s no title…
+		    !node2.title && // And the content of `node` is a single text node…
+		    node2.children && node2.children.length === 1 && node2.children[0].type === "text" && // And if the url is the same as the content…
+		    (raw === node2.url || "mailto:" + raw === node2.url) && // And that starts w/ a protocol…
+		    /^[a-z][+\-.a-z]+:/i.test(node2.url) && // And that doesn’t contain ASCII control codes (character escapes and
+		    // references don’t work), space, or angle brackets…
+		    !/[\0- <>\u007F]/.test(node2.url)
+		  );
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/link.js
+		link2.peek = linkPeek;
+		function link2(node2, _, state, info) {
+		  const quote = checkQuote(state);
+		  const suffix = quote === '"' ? "Quote" : "Apostrophe";
+		  const tracker = state.createTracker(info);
+		  if (formatLinkAsAutolink(node2, state)) {
+		    const stack = state.stack;
+		    state.stack = stack.filter(function(d) {
+		      return d !== "phrasing";
+		    });
+		    const exit4 = state.enter("autolink");
+		    let value2 = tracker.move("<");
+		    value2 += tracker.move(
+		      state.containerPhrasing(node2, {
+		        before: value2,
+		        after: ">",
+		        ...tracker.current()
+		      })
+		    );
+		    value2 += tracker.move(">");
+		    exit4();
+		    state.stack = stack;
+		    return value2;
+		  }
+		  const exit3 = state.enter("link");
+		  let subexit = state.enter("label");
+		  let value = tracker.move("[");
+		  const text7 = state.containerPhrasing(node2, {
+		    before: value,
+		    after: "](",
+		    ...tracker.current()
+		  });
+		  value += tracker.move(text7);
+		  subexit();
+		  value += tracker.move("](");
+		  const enclose = /^<|[\0- \u007F]/.test(node2.url);
+		  const last = info.before.charAt(info.before.length - 1);
+		  let title = node2.title || void 0;
+		  if (!title && !enclose && (last === "\n" || last === "\r")) {
+		    let index3 = 0;
+		    while (index3 < text7.length && text7.charCodeAt(index3) !== 93) {
+		      index3 += text7.charCodeAt(index3) === 92 ? 2 : 1;
+		    }
+		    if (text7.charCodeAt(index3 + 1) === 58) title = "";
+		  }
+		  if (
+		    // If there’s no url but there is a title…
+		    !node2.url && typeof title === "string" || // If there are control characters or whitespace.
+		    enclose
+		  ) {
+		    subexit = state.enter("destinationLiteral");
+		    value += tracker.move("<");
+		    value += tracker.move(
+		      state.safe(node2.url, { before: value, after: ">", ...tracker.current() })
+		    );
+		    value += tracker.move(">");
+		  } else {
+		    subexit = state.enter("destinationRaw");
+		    value += tracker.move(
+		      state.safe(node2.url, {
+		        before: value,
+		        after: typeof title === "string" ? " " : ")",
+		        ...tracker.current()
+		      })
+		    );
+		  }
+		  subexit();
+		  if (typeof title === "string") {
+		    subexit = state.enter(`title${suffix}`);
+		    value += tracker.move(" " + quote);
+		    value += tracker.move(
+		      state.safe(title, {
+		        before: value,
+		        after: quote,
+		        ...tracker.current()
+		      })
+		    );
+		    value += tracker.move(quote);
+		    subexit();
+		  }
+		  value += tracker.move(")");
+		  exit3();
+		  return value;
+		}
+		function linkPeek(node2, _, state) {
+		  return formatLinkAsAutolink(node2, state) ? "<" : "[";
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/link-reference.js
+		linkReference2.peek = linkReferencePeek;
+		function linkReference2(node2, _, state, info) {
+		  const type = node2.referenceType;
+		  const exit3 = state.enter("linkReference");
+		  let subexit = state.enter("label");
+		  const tracker = state.createTracker(info);
+		  let value = tracker.move("[");
+		  const text7 = state.containerPhrasing(node2, {
+		    before: value,
+		    after: "]",
+		    ...tracker.current()
+		  });
+		  value += tracker.move(text7 + "][");
+		  subexit();
+		  const stack = state.stack;
+		  state.stack = stack.filter(function(d) {
+		    return d !== "phrasing";
+		  });
+		  subexit = state.enter("reference");
+		  const reference = state.safe(state.associationId(node2), {
+		    before: value,
+		    after: "]",
+		    ...tracker.current()
+		  });
+		  subexit();
+		  state.stack = stack;
+		  exit3();
+		  if (type === "full" || !text7 || text7 !== reference) {
+		    value += tracker.move(reference + "]");
+		  } else if (type === "shortcut") {
+		    value = value.slice(0, -1);
+		  } else {
+		    value += tracker.move("]");
+		  }
+		  return value;
+		}
+		function linkReferencePeek() {
+		  return "[";
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/check-bullet.js
+		function checkBullet(state) {
+		  const marker = state.options.bullet || "*";
+		  if (marker !== "*" && marker !== "+" && marker !== "-") {
+		    throw new Error(
+		      "Cannot serialize items with `" + marker + "` for `options.bullet`, expected `*`, `+`, or `-`"
+		    );
+		  }
+		  return marker;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/check-bullet-other.js
+		function checkBulletOther(state) {
+		  const bullet = checkBullet(state);
+		  const bulletOther = state.options.bulletOther;
+		  if (!bulletOther) {
+		    return bullet === "*" ? "-" : "*";
+		  }
+		  if (bulletOther !== "*" && bulletOther !== "+" && bulletOther !== "-") {
+		    throw new Error(
+		      "Cannot serialize items with `" + bulletOther + "` for `options.bulletOther`, expected `*`, `+`, or `-`"
+		    );
+		  }
+		  if (bulletOther === bullet) {
+		    throw new Error(
+		      "Expected `bullet` (`" + bullet + "`) and `bulletOther` (`" + bulletOther + "`) to be different"
+		    );
+		  }
+		  return bulletOther;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/check-bullet-ordered.js
+		function checkBulletOrdered(state) {
+		  const marker = state.options.bulletOrdered || ".";
+		  if (marker !== "." && marker !== ")") {
+		    throw new Error(
+		      "Cannot serialize items with `" + marker + "` for `options.bulletOrdered`, expected `.` or `)`"
+		    );
+		  }
+		  return marker;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/check-rule.js
+		function checkRule(state) {
+		  const marker = state.options.rule || "*";
+		  if (marker !== "*" && marker !== "-" && marker !== "_") {
+		    throw new Error(
+		      "Cannot serialize rules with `" + marker + "` for `options.rule`, expected `*`, `-`, or `_`"
+		    );
+		  }
+		  return marker;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/list.js
+		function list3(node2, parent, state, info) {
+		  const exit3 = state.enter("list");
+		  const bulletCurrent = state.bulletCurrent;
+		  let bullet = node2.ordered ? checkBulletOrdered(state) : checkBullet(state);
+		  const bulletOther = node2.ordered ? bullet === "." ? ")" : "." : checkBulletOther(state);
+		  let useDifferentMarker = parent && state.bulletLastUsed ? bullet === state.bulletLastUsed : false;
+		  if (!node2.ordered) {
+		    const firstListItem = node2.children ? node2.children[0] : void 0;
+		    if (
+		      // Bullet could be used as a thematic break marker:
+		      (bullet === "*" || bullet === "-") && // Empty first list item:
+		      firstListItem && (!firstListItem.children || !firstListItem.children[0]) && // Directly in two other list items:
+		      state.stack[state.stack.length - 1] === "list" && state.stack[state.stack.length - 2] === "listItem" && state.stack[state.stack.length - 3] === "list" && state.stack[state.stack.length - 4] === "listItem" && // That are each the first child.
+		      state.indexStack[state.indexStack.length - 1] === 0 && state.indexStack[state.indexStack.length - 2] === 0 && state.indexStack[state.indexStack.length - 3] === 0
+		    ) {
+		      useDifferentMarker = true;
+		    }
+		    if (checkRule(state) === bullet && firstListItem) {
+		      let index3 = -1;
+		      while (++index3 < node2.children.length) {
+		        const item = node2.children[index3];
+		        if (item && item.type === "listItem" && item.children && item.children[0] && item.children[0].type === "thematicBreak") {
+		          useDifferentMarker = true;
+		          break;
+		        }
+		      }
+		    }
+		  }
+		  if (useDifferentMarker) {
+		    bullet = bulletOther;
+		  }
+		  state.bulletCurrent = bullet;
+		  const value = state.containerFlow(node2, info);
+		  state.bulletLastUsed = bullet;
+		  state.bulletCurrent = bulletCurrent;
+		  exit3();
+		  return value;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/check-list-item-indent.js
+		function checkListItemIndent(state) {
+		  const style = state.options.listItemIndent || "one";
+		  if (style !== "tab" && style !== "one" && style !== "mixed") {
+		    throw new Error(
+		      "Cannot serialize items with `" + style + "` for `options.listItemIndent`, expected `tab`, `one`, or `mixed`"
+		    );
+		  }
+		  return style;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/list-item.js
+		function listItem2(node2, parent, state, info) {
+		  const listItemIndent = checkListItemIndent(state);
+		  let bullet = state.bulletCurrent || checkBullet(state);
+		  if (parent && parent.type === "list" && parent.ordered) {
+		    bullet = (typeof parent.start === "number" && parent.start > -1 ? parent.start : 1) + (state.options.incrementListMarker === false ? 0 : parent.children.indexOf(node2)) + bullet;
+		  }
+		  let size = bullet.length + 1;
+		  if (listItemIndent === "tab" || listItemIndent === "mixed" && (parent && parent.type === "list" && parent.spread || node2.spread)) {
+		    size = Math.ceil(size / 4) * 4;
+		  }
+		  const tracker = state.createTracker(info);
+		  tracker.move(bullet + " ".repeat(size - bullet.length));
+		  tracker.shift(size);
+		  const exit3 = state.enter("listItem");
+		  const value = state.indentLines(
+		    state.containerFlow(node2, tracker.current()),
+		    map3
+		  );
+		  exit3();
+		  return value;
+		  function map3(line, index3, blank) {
+		    if (index3) {
+		      return (blank ? "" : " ".repeat(size)) + line;
+		    }
+		    return (blank ? bullet : bullet + " ".repeat(size - bullet.length)) + line;
+		  }
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/paragraph.js
+		function paragraph2(node2, _, state, info) {
+		  const exit3 = state.enter("paragraph");
+		  const subexit = state.enter("phrasing");
+		  const value = state.containerPhrasing(node2, info);
+		  subexit();
+		  exit3();
+		  return value;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/root.js
+		function root3(node2, _, state, info) {
+		  const hasPhrasing = node2.children.some(function(d) {
+		    return phrasing(d);
+		  });
+		  if (!hasPhrasing) return state.containerFlow(node2, info);
+		  const exit3 = state.enter("phrasing");
+		  const value = state.containerPhrasing(node2, info);
+		  exit3();
+		  return value;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/check-strong.js
+		function checkStrong(state) {
+		  const marker = state.options.strong || "*";
+		  if (marker !== "*" && marker !== "_") {
+		    throw new Error(
+		      "Cannot serialize strong with `" + marker + "` for `options.strong`, expected `*`, or `_`"
+		    );
+		  }
+		  return marker;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/strong.js
+		strong2.attention = attention3;
+		strong2.peek = peek2;
+		function strong2(node2, _, state, info) {
+		  const exit3 = state.enter("phrasing");
+		  const item = attentionItem(node2, attention3, state, state.createTracker(info));
+		  const value = item ? serialize3([item], info.before, info.after) : "";
+		  exit3();
+		  return value;
+		}
+		function attention3(_, state) {
+		  const marker = checkStrong(state);
+		  return {
+		    construct: "strong",
+		    markers: marker === "*" ? ["*", "_"] : ["_", "*"],
+		    sizes: [2]
+		  };
+		}
+		function peek2(_, _1, state) {
+		  return state.options.strong || "*";
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/text.js
+		function text5(node2, parent, state, info) {
+		  const siblings = parent ? parent.children : [];
+		  const index3 = state.indexStack[state.indexStack.length - 1];
+		  return state.safe(node2.value, {
+		    ...info,
+		    afterNode: siblings[index3 + 1],
+		    beforeNode: siblings[index3 - 1]
+		  });
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/util/check-rule-repetition.js
+		function checkRuleRepetition(state) {
+		  const repetition = state.options.ruleRepetition || 3;
+		  if (repetition < 3) {
+		    throw new Error(
+		      "Cannot serialize rules with repetition `" + repetition + "` for `options.ruleRepetition`, expected `3` or more"
+		    );
+		  }
+		  return repetition;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/thematic-break.js
+		function thematicBreak3(_, _1, state) {
+		  const value = (checkRule(state) + (state.options.ruleSpaces ? " " : "")).repeat(checkRuleRepetition(state));
+		  return state.options.ruleSpaces ? value.slice(0, -1) : value;
+		}
+		
+		// node_modules/mdast-util-to-markdown/lib/handle/index.js
+		var handle = {
+		  blockquote: blockquote2,
+		  break: hardBreak2,
+		  code: code2,
+		  definition: definition2,
+		  emphasis: emphasis2,
+		  hardBreak: hardBreak2,
+		  heading: heading2,
+		  html: html4,
+		  image: image2,
+		  imageReference: imageReference2,
+		  inlineCode: inlineCode2,
+		  link: link2,
+		  linkReference: linkReference2,
+		  list: list3,
+		  listItem: listItem2,
+		  paragraph: paragraph2,
+		  root: root3,
+		  strong: strong2,
+		  text: text5,
+		  thematicBreak: thematicBreak3
+		};
+		
+		// node_modules/mdast-util-gfm-table/lib/index.js
+		function gfmTableFromMarkdown() {
+		  return {
+		    enter: {
+		      table: enterTable,
+		      tableData: enterCell,
+		      tableHeader: enterCell,
+		      tableRow: enterRow
+		    },
+		    exit: {
+		      codeText: exitCodeText,
+		      table: exitTable,
+		      tableData: exit2,
+		      tableHeader: exit2,
+		      tableRow: exit2
+		    }
+		  };
+		}
+		function enterTable(token) {
+		  const align = token._align;
+		  ok(align, "expected `_align` on table");
+		  this.enter(
+		    {
+		      type: "table",
+		      align: align.map(function(d) {
+		        return d === "none" ? null : d;
+		      }),
+		      children: [],
+		      position: void 0
+		    },
+		    token
+		  );
+		  this.data.inTable = true;
+		}
+		function exitTable(token) {
+		  this.exit(token);
+		  this.data.inTable = void 0;
+		}
+		function enterRow(token) {
+		  this.enter({ type: "tableRow", children: [], position: void 0 }, token);
+		}
+		function exit2(token) {
+		  this.exit(token);
+		}
+		function enterCell(token) {
+		  this.enter({ type: "tableCell", children: [], position: void 0 }, token);
+		}
+		function exitCodeText(token) {
+		  let value = this.resume();
+		  if (this.data.inTable) {
+		    value = value.replace(/\\([\\|])/g, replace);
+		  }
+		  const node2 = this.stack[this.stack.length - 1];
+		  ok(node2.type === "inlineCode");
+		  node2.value = value;
+		  this.exit(token);
+		}
+		function replace($0, $1) {
+		  return $1 === "|" ? $1 : $0;
+		}
+		function gfmTableToMarkdown(options) {
+		  const settings = options || {};
+		  const {
+		    tableCellPadding: padding,
+		    tablePipeAlign: alignDelimiters,
+		    stringLength
+		  } = settings;
+		  const around = padding ? " " : "|";
+		  return {
+		    handlers: {
+		      inlineCode: inlineCodeWithTable,
+		      table: handleTable,
+		      tableCell: handleTableCell,
+		      tableRow: handleTableRow
+		    },
+		    join: [joinTable],
+		    unsafe: [
+		      { character: "\r", inConstruct: "tableCell" },
+		      { character: "\n", inConstruct: "tableCell" },
+		      // A pipe, when followed by a tab or space (padding), or a dash or colon
+		      // (unpadded delimiter row), could result in a table.
+		      { atBreak: true, character: "|", after: "[	 :-]" },
+		      // A pipe in a cell must be encoded.
+		      { character: "|", inConstruct: "tableCell" },
+		      // A colon must be followed by a dash, in which case it could start a
+		      // delimiter row.
+		      { atBreak: true, character: ":", after: "-" },
+		      // A delimiter row can also start with a dash, when followed by more
+		      // dashes, a colon, or a pipe.
+		      // This is a stricter version than the built in check for lists, thematic
+		      // breaks, and setex heading underlines though:
+		      // <https://github.com/syntax-tree/mdast-util-to-markdown/blob/51a2038/lib/unsafe.js#L57>
+		      { atBreak: true, character: "-", after: "[:|-]" }
+		    ]
+		  };
+		  function handleTable(node2, _, state, info) {
+		    const matrix = handleTableAsData(node2, state, info);
+		    const head = matrix[0];
+		    if (head) {
+		      let columns = node2.align ? node2.align.length : 0;
+		      let index3 = -1;
+		      if (!columns) {
+		        while (++index3 < matrix.length) {
+		          if (matrix[index3].length > columns) columns = matrix[index3].length;
+		        }
+		      }
+		      while (head.length < columns) head.push("");
+		    }
+		    return serializeData(matrix, node2.align);
+		  }
+		  function handleTableRow(node2, _, state, info) {
+		    const row = handleTableRowAsData(node2, state, info);
+		    const value = serializeData([row]);
+		    return value.slice(0, value.indexOf("\n"));
+		  }
+		  function handleTableCell(node2, _, state, info) {
+		    const exit3 = state.enter("tableCell");
+		    const subexit = state.enter("phrasing");
+		    const value = state.containerPhrasing(node2, {
+		      ...info,
+		      before: around,
+		      after: around
+		    });
+		    subexit();
+		    exit3();
+		    return value;
+		  }
+		  function serializeData(matrix, align) {
+		    return markdownTable(matrix, {
+		      align,
+		      alignDelimiters,
+		      fillRows: false,
+		      padding,
+		      stringLength
+		    });
+		  }
+		  function handleTableAsData(node2, state, info) {
+		    const { children } = node2;
+		    let index3 = -1;
+		    const result = [];
+		    const subexit = state.enter("table");
+		    while (++index3 < children.length) {
+		      result[index3] = handleTableRowAsData(children[index3], state, info);
+		    }
+		    subexit();
+		    return result;
+		  }
+		  function handleTableRowAsData(node2, state, info) {
+		    const { children } = node2;
+		    let index3 = -1;
+		    const result = [];
+		    const subexit = state.enter("tableRow");
+		    while (++index3 < children.length) {
+		      result[index3] = handleTableCell(children[index3], node2, state, info);
+		    }
+		    subexit();
+		    return result;
+		  }
+		  function inlineCodeWithTable(node2, parent, state) {
+		    const value = handle.inlineCode(node2, parent, state);
+		    if (!state.stack.includes("tableCell")) return value;
+		    const result = [];
+		    let start2 = 0;
+		    let index3 = value.indexOf("|");
+		    while (index3 !== -1) {
+		      let before = index3;
+		      while (before > start2 && value.charCodeAt(before - 1) === 92) {
+		        before--;
+		      }
+		      result.push(value.slice(start2, index3));
+		      if ((index3 - before) % 2 === 0) result.push("\\");
+		      start2 = index3;
+		      index3 = value.indexOf("|", index3 + 1);
+		    }
+		    result.push(value.slice(start2));
+		    return result.join("");
+		  }
+		}
+		function joinTable(left, right, parent, state) {
+		  if (left.type === "table" && parent.type === "listItem" && parent.spread === false && (right.type === "definition" || right.type === "heading" && formatHeadingAsSetext2(right, state) || right.type === "paragraph" || right.type === "table")) {
+		    return 1;
+		  }
+		}
+		function formatHeadingAsSetext2(node2, state) {
+		  let literalWithBreak = false;
+		  visit(node2, function(node3) {
+		    if (node3.type === "break" || "value" in node3 && /\r?\n|\r/.test(node3.value)) {
+		      literalWithBreak = true;
+		      return EXIT;
+		    }
+		  });
+		  return Boolean(
+		    (!node2.depth || node2.depth < 3) && toString(node2) && (state.options.setext || literalWithBreak)
+		  );
+		}
+		
+		// node_modules/mdast-util-gfm-task-list-item/lib/index.js
+		function gfmTaskListItemFromMarkdown() {
+		  return {
+		    exit: {
+		      taskListCheckValueChecked: exitCheck,
+		      taskListCheckValueUnchecked: exitCheck,
+		      paragraph: exitParagraphWithTaskListItem
+		    }
+		  };
+		}
+		function gfmTaskListItemToMarkdown() {
+		  return {
+		    handlers: { paragraph: paragraphWithTaskListItem },
+		    join: [joinDefinitionsBeforeTaskListItemParagraph]
+		  };
+		}
+		function exitCheck(token) {
+		  const node2 = this.stack[this.stack.length - 2];
+		  ok(node2.type === "listItem");
+		  node2.checked = token.type === "taskListCheckValueChecked";
+		}
+		function exitParagraphWithTaskListItem(token) {
+		  const parent = this.stack[this.stack.length - 2];
+		  if (parent && parent.type === "listItem" && typeof parent.checked === "boolean") {
+		    const node2 = this.stack[this.stack.length - 1];
+		    ok(node2.type === "paragraph");
+		    const head = node2.children[0];
+		    if (head && head.type === "text") {
+		      const siblings = parent.children;
+		      let index3 = -1;
+		      let firstParagraph;
+		      while (++index3 < siblings.length) {
+		        const sibling = siblings[index3];
+		        if (sibling.type === "paragraph") {
+		          firstParagraph = sibling;
+		          break;
+		        }
+		      }
+		      if (firstParagraph === node2) {
+		        head.value = head.value.slice(1);
+		        if (head.value.length === 0) {
+		          node2.children.shift();
+		        } else if (node2.position && head.position && typeof head.position.start.offset === "number") {
+		          head.position.start.column++;
+		          head.position.start.offset++;
+		          node2.position.start = { ...head.position.start };
+		        }
+		      }
+		    }
+		  }
+		  this.exit(token);
+		}
+		function paragraphWithTaskListItem(node2, parent, state, info) {
+		  if (!parent || parent.type !== "listItem" || taskListItemParagraph(parent) !== node2) {
+		    return handle.paragraph(node2, parent, state, info);
+		  }
+		  const checkbox = "[" + (parent.checked ? "x" : " ") + "] ";
+		  const tracker = state.createTracker(info);
+		  tracker.move(checkbox);
+		  const value = handle.paragraph(
+		    node2.children.length > 0 ? node2 : { type: "paragraph", children: [{ type: "text", value: " " }] },
+		    parent,
+		    state,
+		    { ...info, ...tracker.current() }
+		  );
+		  return checkbox + value;
+		}
+		function joinDefinitionsBeforeTaskListItemParagraph(left, _, parent) {
+		  if (!(left.type === "definition" && parent.type === "listItem")) {
+		    return;
+		  }
+		  const paragraph3 = taskListItemParagraph(parent);
+		  if (paragraph3 && parent.children.indexOf(left) < parent.children.indexOf(paragraph3)) {
+		    return 0;
+		  }
+		}
+		function taskListItemParagraph(node2) {
+		  if (typeof node2.checked !== "boolean") {
+		    return;
+		  }
+		  for (const child of node2.children) {
+		    if (child.type === "paragraph") {
+		      return child;
+		    }
+		    if (child.type !== "definition") {
+		      return;
+		    }
+		  }
+		}
+		
+		// node_modules/mdast-util-gfm/lib/index.js
+		function gfmFromMarkdown() {
+		  return [
+		    gfmAutolinkLiteralFromMarkdown(),
+		    gfmFootnoteFromMarkdown(),
+		    gfmStrikethroughFromMarkdown(),
+		    gfmTableFromMarkdown(),
+		    gfmTaskListItemFromMarkdown()
+		  ];
+		}
+		function gfmToMarkdown(options) {
+		  return {
+		    extensions: [
+		      gfmAutolinkLiteralToMarkdown(),
+		      gfmFootnoteToMarkdown(options),
+		      gfmStrikethroughToMarkdown(),
+		      gfmTableToMarkdown(options),
+		      gfmTaskListItemToMarkdown()
+		    ]
+		  };
+		}
+		
+		// node_modules/micromark-extension-gfm-autolink-literal/lib/syntax.js
+		var wwwPrefix = {
+		  tokenize: tokenizeWwwPrefix,
+		  partial: true
+		};
+		var domain = {
+		  tokenize: tokenizeDomain,
+		  partial: true
+		};
+		var path = {
+		  tokenize: tokenizePath,
+		  partial: true
+		};
+		var trail = {
+		  tokenize: tokenizeTrail,
+		  partial: true
+		};
+		var emailDomainDotTrail = {
+		  tokenize: tokenizeEmailDomainDotTrail,
+		  partial: true
+		};
+		var wwwAutolink = {
+		  name: "wwwAutolink",
+		  tokenize: tokenizeWwwAutolink,
+		  previous: previousWww
+		};
+		var protocolAutolink = {
+		  name: "protocolAutolink",
+		  tokenize: tokenizeProtocolAutolink,
+		  previous: previousProtocol
+		};
+		var emailAutolink = {
+		  name: "emailAutolink",
+		  tokenize: tokenizeEmailAutolink,
+		  previous: previousEmail
+		};
+		var text6 = {};
+		function gfmAutolinkLiteral() {
+		  return {
+		    text: text6
+		  };
+		}
+		var code3 = 48;
+		while (code3 < 123) {
+		  text6[code3] = emailAutolink;
+		  code3++;
+		  if (code3 === 58) code3 = 65;
+		  else if (code3 === 91) code3 = 97;
+		}
+		text6[43] = emailAutolink;
+		text6[45] = emailAutolink;
+		text6[46] = emailAutolink;
+		text6[95] = emailAutolink;
+		text6[72] = [emailAutolink, protocolAutolink];
+		text6[104] = [emailAutolink, protocolAutolink];
+		text6[87] = [emailAutolink, wwwAutolink];
+		text6[119] = [emailAutolink, wwwAutolink];
+		function tokenizeEmailAutolink(effects, ok3, nok) {
+		  const self2 = this;
+		  let dot;
+		  let data;
+		  return start2;
+		  function start2(code4) {
+		    if (!gfmAtext(code4) || !previousEmail.call(self2, self2.previous) || previousUnbalanced(self2.events)) {
+		      return nok(code4);
+		    }
+		    effects.enter("literalAutolink");
+		    effects.enter("literalAutolinkEmail");
+		    return atext(code4);
+		  }
+		  function atext(code4) {
+		    if (gfmAtext(code4)) {
+		      effects.consume(code4);
+		      return atext;
+		    }
+		    if (code4 === 64) {
+		      effects.consume(code4);
+		      return emailDomain;
+		    }
+		    return nok(code4);
+		  }
+		  function emailDomain(code4) {
+		    if (code4 === 46) {
+		      return effects.check(emailDomainDotTrail, emailDomainAfter, emailDomainDot)(code4);
+		    }
+		    if (code4 === 45 || code4 === 95 || asciiAlphanumeric(code4)) {
+		      data = true;
+		      effects.consume(code4);
+		      return emailDomain;
+		    }
+		    return emailDomainAfter(code4);
+		  }
+		  function emailDomainDot(code4) {
+		    effects.consume(code4);
+		    dot = true;
+		    return emailDomain;
+		  }
+		  function emailDomainAfter(code4) {
+		    if (data && dot && asciiAlpha(self2.previous)) {
+		      effects.exit("literalAutolinkEmail");
+		      effects.exit("literalAutolink");
+		      return ok3(code4);
+		    }
+		    return nok(code4);
+		  }
+		}
+		function tokenizeWwwAutolink(effects, ok3, nok) {
+		  const self2 = this;
+		  return wwwStart;
+		  function wwwStart(code4) {
+		    if (code4 !== 87 && code4 !== 119 || !previousWww.call(self2, self2.previous) || previousUnbalanced(self2.events)) {
+		      return nok(code4);
+		    }
+		    effects.enter("literalAutolink");
+		    effects.enter("literalAutolinkWww");
+		    return effects.check(wwwPrefix, effects.attempt(domain, effects.attempt(path, wwwAfter), nok), nok)(code4);
+		  }
+		  function wwwAfter(code4) {
+		    effects.exit("literalAutolinkWww");
+		    effects.exit("literalAutolink");
+		    return ok3(code4);
+		  }
+		}
+		function tokenizeProtocolAutolink(effects, ok3, nok) {
+		  const self2 = this;
+		  let buffer = "";
+		  let seen = false;
+		  return protocolStart;
+		  function protocolStart(code4) {
+		    if ((code4 === 72 || code4 === 104) && previousProtocol.call(self2, self2.previous) && !previousUnbalanced(self2.events)) {
+		      effects.enter("literalAutolink");
+		      effects.enter("literalAutolinkHttp");
+		      buffer += String.fromCodePoint(code4);
+		      effects.consume(code4);
+		      return protocolPrefixInside;
+		    }
+		    return nok(code4);
+		  }
+		  function protocolPrefixInside(code4) {
+		    if (asciiAlpha(code4) && buffer.length < 5) {
+		      buffer += String.fromCodePoint(code4);
+		      effects.consume(code4);
+		      return protocolPrefixInside;
+		    }
+		    if (code4 === 58) {
+		      const protocol = buffer.toLowerCase();
+		      if (protocol === "http" || protocol === "https") {
+		        effects.consume(code4);
+		        return protocolSlashesInside;
+		      }
+		    }
+		    return nok(code4);
+		  }
+		  function protocolSlashesInside(code4) {
+		    if (code4 === 47) {
+		      effects.consume(code4);
+		      if (seen) {
+		        return afterProtocol;
+		      }
+		      seen = true;
+		      return protocolSlashesInside;
+		    }
+		    return nok(code4);
+		  }
+		  function afterProtocol(code4) {
+		    return code4 === null || asciiControl(code4) || markdownLineEndingOrSpace(code4) || unicodeWhitespace(code4) || unicodePunctuation(code4) ? nok(code4) : effects.attempt(domain, effects.attempt(path, protocolAfter), nok)(code4);
+		  }
+		  function protocolAfter(code4) {
+		    effects.exit("literalAutolinkHttp");
+		    effects.exit("literalAutolink");
+		    return ok3(code4);
+		  }
+		}
+		function tokenizeWwwPrefix(effects, ok3, nok) {
+		  let size = 0;
+		  return wwwPrefixInside;
+		  function wwwPrefixInside(code4) {
+		    if ((code4 === 87 || code4 === 119) && size < 3) {
+		      size++;
+		      effects.consume(code4);
+		      return wwwPrefixInside;
+		    }
+		    if (code4 === 46 && size === 3) {
+		      effects.consume(code4);
+		      return wwwPrefixAfter;
+		    }
+		    return nok(code4);
+		  }
+		  function wwwPrefixAfter(code4) {
+		    return code4 === null ? nok(code4) : ok3(code4);
+		  }
+		}
+		function tokenizeDomain(effects, ok3, nok) {
+		  let underscoreInLastSegment;
+		  let underscoreInLastLastSegment;
+		  let seen;
+		  return domainInside;
+		  function domainInside(code4) {
+		    if (code4 === 46 || code4 === 95) {
+		      return effects.check(trail, domainAfter, domainAtPunctuation)(code4);
+		    }
+		    if (code4 === null || markdownLineEndingOrSpace(code4) || unicodeWhitespace(code4) || code4 !== 45 && unicodePunctuation(code4)) {
+		      return domainAfter(code4);
+		    }
+		    seen = true;
+		    effects.consume(code4);
+		    return domainInside;
+		  }
+		  function domainAtPunctuation(code4) {
+		    if (code4 === 95) {
+		      underscoreInLastSegment = true;
+		    } else {
+		      underscoreInLastLastSegment = underscoreInLastSegment;
+		      underscoreInLastSegment = void 0;
+		    }
+		    effects.consume(code4);
+		    return domainInside;
+		  }
+		  function domainAfter(code4) {
+		    if (underscoreInLastLastSegment || underscoreInLastSegment || !seen) {
+		      return nok(code4);
+		    }
+		    return ok3(code4);
+		  }
+		}
+		function tokenizePath(effects, ok3) {
+		  let sizeOpen = 0;
+		  let sizeClose = 0;
+		  return pathInside;
+		  function pathInside(code4) {
+		    if (code4 === 40) {
+		      sizeOpen++;
+		      effects.consume(code4);
+		      return pathInside;
+		    }
+		    if (code4 === 41 && sizeClose < sizeOpen) {
+		      return pathAtPunctuation(code4);
+		    }
+		    if (code4 === 33 || code4 === 34 || code4 === 38 || code4 === 39 || code4 === 41 || code4 === 42 || code4 === 44 || code4 === 46 || code4 === 58 || code4 === 59 || code4 === 60 || code4 === 63 || code4 === 93 || code4 === 95 || code4 === 126) {
+		      return effects.check(trail, ok3, pathAtPunctuation)(code4);
+		    }
+		    if (code4 === null || markdownLineEndingOrSpace(code4) || unicodeWhitespace(code4)) {
+		      return ok3(code4);
+		    }
+		    effects.consume(code4);
+		    return pathInside;
+		  }
+		  function pathAtPunctuation(code4) {
+		    if (code4 === 41) {
+		      sizeClose++;
+		    }
+		    effects.consume(code4);
+		    return pathInside;
+		  }
+		}
+		function tokenizeTrail(effects, ok3, nok) {
+		  return trail2;
+		  function trail2(code4) {
+		    if (code4 === 33 || code4 === 34 || code4 === 39 || code4 === 41 || code4 === 42 || code4 === 44 || code4 === 46 || code4 === 58 || code4 === 59 || code4 === 63 || code4 === 95 || code4 === 126) {
+		      effects.consume(code4);
+		      return trail2;
+		    }
+		    if (code4 === 38) {
+		      effects.consume(code4);
+		      return trailCharacterReferenceStart;
+		    }
+		    if (code4 === 93) {
+		      effects.consume(code4);
+		      return trailBracketAfter;
+		    }
+		    if (
+		      // `<` is an end.
+		      code4 === 60 || // So is whitespace.
+		      code4 === null || markdownLineEndingOrSpace(code4) || unicodeWhitespace(code4)
+		    ) {
+		      return ok3(code4);
+		    }
+		    return nok(code4);
+		  }
+		  function trailBracketAfter(code4) {
+		    if (code4 === null || code4 === 40 || code4 === 91 || markdownLineEndingOrSpace(code4) || unicodeWhitespace(code4)) {
+		      return ok3(code4);
+		    }
+		    return trail2(code4);
+		  }
+		  function trailCharacterReferenceStart(code4) {
+		    return asciiAlpha(code4) ? trailCharacterReferenceInside(code4) : nok(code4);
+		  }
+		  function trailCharacterReferenceInside(code4) {
+		    if (code4 === 59) {
+		      effects.consume(code4);
+		      return trail2;
+		    }
+		    if (asciiAlpha(code4)) {
+		      effects.consume(code4);
+		      return trailCharacterReferenceInside;
+		    }
+		    return nok(code4);
+		  }
+		}
+		function tokenizeEmailDomainDotTrail(effects, ok3, nok) {
+		  return start2;
+		  function start2(code4) {
+		    effects.consume(code4);
+		    return after;
+		  }
+		  function after(code4) {
+		    return asciiAlphanumeric(code4) ? nok(code4) : ok3(code4);
+		  }
+		}
+		function previousWww(code4) {
+		  return code4 === null || code4 === 40 || code4 === 42 || code4 === 95 || code4 === 91 || code4 === 93 || code4 === 126 || markdownLineEndingOrSpace(code4);
+		}
+		function previousProtocol(code4) {
+		  return !asciiAlpha(code4);
+		}
+		function previousEmail(code4) {
+		  return !(code4 === 47 || gfmAtext(code4));
+		}
+		function gfmAtext(code4) {
+		  return code4 === 43 || code4 === 45 || code4 === 46 || code4 === 95 || asciiAlphanumeric(code4);
+		}
+		function previousUnbalanced(events) {
+		  let index3 = events.length;
+		  let result = false;
+		  while (index3--) {
+		    const token = events[index3][1];
+		    if ((token.type === "labelLink" || token.type === "labelImage") && !token._balanced) {
+		      result = true;
+		      break;
+		    }
+		    if (token._gfmAutolinkLiteralWalkedInto) {
+		      result = false;
+		      break;
+		    }
+		  }
+		  if (events.length > 0 && !result) {
+		    events[events.length - 1][1]._gfmAutolinkLiteralWalkedInto = true;
+		  }
+		  return result;
+		}
+		
+		// node_modules/micromark-extension-gfm-footnote/lib/syntax.js
+		var indent = {
+		  tokenize: tokenizeIndent2,
+		  partial: true
+		};
+		function gfmFootnote() {
+		  return {
+		    document: {
+		      [91]: {
+		        name: "gfmFootnoteDefinition",
+		        tokenize: tokenizeDefinitionStart,
+		        continuation: {
+		          tokenize: tokenizeDefinitionContinuation
+		        },
+		        exit: gfmFootnoteDefinitionEnd
+		      }
+		    },
+		    text: {
+		      [91]: {
+		        name: "gfmFootnoteCall",
+		        tokenize: tokenizeGfmFootnoteCall
+		      },
+		      [93]: {
+		        name: "gfmPotentialFootnoteCall",
+		        add: "after",
+		        tokenize: tokenizePotentialGfmFootnoteCall,
+		        resolveTo: resolveToPotentialGfmFootnoteCall
+		      }
+		    }
+		  };
+		}
+		function tokenizePotentialGfmFootnoteCall(effects, ok3, nok) {
+		  const self2 = this;
+		  let index3 = self2.events.length;
+		  const defined = self2.parser.gfmFootnotes || (self2.parser.gfmFootnotes = []);
+		  let labelStart;
+		  while (index3--) {
+		    const token = self2.events[index3][1];
+		    if (token.type === "labelImage") {
+		      labelStart = token;
+		      break;
+		    }
+		    if (token.type === "gfmFootnoteCall" || token.type === "labelLink" || token.type === "label" || token.type === "image" || token.type === "link") {
+		      break;
+		    }
+		  }
+		  return start2;
+		  function start2(code4) {
+		    if (!labelStart || !labelStart._balanced) {
+		      return nok(code4);
+		    }
+		    const id = normalizeIdentifier(self2.sliceSerialize({
+		      start: labelStart.end,
+		      end: self2.now()
+		    }));
+		    if (id.codePointAt(0) !== 94 || !defined.includes(id.slice(1))) {
+		      return nok(code4);
+		    }
+		    effects.enter("gfmFootnoteCallLabelMarker");
+		    effects.consume(code4);
+		    effects.exit("gfmFootnoteCallLabelMarker");
+		    return ok3(code4);
+		  }
+		}
+		function resolveToPotentialGfmFootnoteCall(events, context) {
+		  let index3 = events.length;
+		  let labelStart;
+		  while (index3--) {
+		    if (events[index3][1].type === "labelImage" && events[index3][0] === "enter") {
+		      labelStart = events[index3][1];
+		      break;
+		    }
+		  }
+		  events[index3 + 1][1].type = "data";
+		  events[index3 + 3][1].type = "gfmFootnoteCallLabelMarker";
+		  const call = {
+		    type: "gfmFootnoteCall",
+		    start: Object.assign({}, events[index3 + 3][1].start),
+		    end: Object.assign({}, events[events.length - 1][1].end)
+		  };
+		  const marker = {
+		    type: "gfmFootnoteCallMarker",
+		    start: Object.assign({}, events[index3 + 3][1].end),
+		    end: Object.assign({}, events[index3 + 3][1].end)
+		  };
+		  marker.end.column++;
+		  marker.end.offset++;
+		  marker.end._bufferIndex++;
+		  const string3 = {
+		    type: "gfmFootnoteCallString",
+		    start: Object.assign({}, marker.end),
+		    end: Object.assign({}, events[events.length - 1][1].start)
+		  };
+		  const chunk = {
+		    type: "chunkString",
+		    contentType: "string",
+		    start: Object.assign({}, string3.start),
+		    end: Object.assign({}, string3.end)
+		  };
+		  const replacement = [
+		    // Take the `labelImageMarker` (now `data`, the `!`)
+		    events[index3 + 1],
+		    events[index3 + 2],
+		    ["enter", call, context],
+		    // The `[`
+		    events[index3 + 3],
+		    events[index3 + 4],
+		    // The `^`.
+		    ["enter", marker, context],
+		    ["exit", marker, context],
+		    // Everything in between.
+		    ["enter", string3, context],
+		    ["enter", chunk, context],
+		    ["exit", chunk, context],
+		    ["exit", string3, context],
+		    // The ending (`]`, properly parsed and labelled).
+		    events[events.length - 2],
+		    events[events.length - 1],
+		    ["exit", call, context]
+		  ];
+		  events.splice(index3, events.length - index3 + 1, ...replacement);
+		  return events;
+		}
+		function tokenizeGfmFootnoteCall(effects, ok3, nok) {
+		  const self2 = this;
+		  const defined = self2.parser.gfmFootnotes || (self2.parser.gfmFootnotes = []);
+		  let size = 0;
+		  let data;
+		  return start2;
+		  function start2(code4) {
+		    effects.enter("gfmFootnoteCall");
+		    effects.enter("gfmFootnoteCallLabelMarker");
+		    effects.consume(code4);
+		    effects.exit("gfmFootnoteCallLabelMarker");
+		    return callStart;
+		  }
+		  function callStart(code4) {
+		    if (code4 !== 94) return nok(code4);
+		    effects.enter("gfmFootnoteCallMarker");
+		    effects.consume(code4);
+		    effects.exit("gfmFootnoteCallMarker");
+		    effects.enter("gfmFootnoteCallString");
+		    effects.enter("chunkString").contentType = "string";
+		    return callData;
+		  }
+		  function callData(code4) {
+		    if (
+		      // Too long.
+		      size > 999 || // Closing brace with nothing.
+		      code4 === 93 && !data || // Space or tab is not supported by GFM for some reason.
+		      // `\n` and `[` not being supported makes sense.
+		      code4 === null || code4 === 91 || markdownLineEndingOrSpace(code4)
+		    ) {
+		      return nok(code4);
+		    }
+		    if (code4 === 93) {
+		      effects.exit("chunkString");
+		      const token = effects.exit("gfmFootnoteCallString");
+		      if (!defined.includes(normalizeIdentifier(self2.sliceSerialize(token)))) {
+		        return nok(code4);
+		      }
+		      effects.enter("gfmFootnoteCallLabelMarker");
+		      effects.consume(code4);
+		      effects.exit("gfmFootnoteCallLabelMarker");
+		      effects.exit("gfmFootnoteCall");
+		      return ok3;
+		    }
+		    if (!markdownLineEndingOrSpace(code4)) {
+		      data = true;
+		    }
+		    size++;
+		    effects.consume(code4);
+		    return code4 === 92 ? callEscape : callData;
+		  }
+		  function callEscape(code4) {
+		    if (code4 === 91 || code4 === 92 || code4 === 93) {
+		      effects.consume(code4);
+		      size++;
+		      return callData;
+		    }
+		    return callData(code4);
+		  }
+		}
+		function tokenizeDefinitionStart(effects, ok3, nok) {
+		  const self2 = this;
+		  const defined = self2.parser.gfmFootnotes || (self2.parser.gfmFootnotes = []);
+		  let identifier;
+		  let size = 0;
+		  let data;
+		  return start2;
+		  function start2(code4) {
+		    effects.enter("gfmFootnoteDefinition")._container = true;
+		    effects.enter("gfmFootnoteDefinitionLabel");
+		    effects.enter("gfmFootnoteDefinitionLabelMarker");
+		    effects.consume(code4);
+		    effects.exit("gfmFootnoteDefinitionLabelMarker");
+		    return labelAtMarker;
+		  }
+		  function labelAtMarker(code4) {
+		    if (code4 === 94) {
+		      effects.enter("gfmFootnoteDefinitionMarker");
+		      effects.consume(code4);
+		      effects.exit("gfmFootnoteDefinitionMarker");
+		      effects.enter("gfmFootnoteDefinitionLabelString");
+		      effects.enter("chunkString").contentType = "string";
+		      return labelInside;
+		    }
+		    return nok(code4);
+		  }
+		  function labelInside(code4) {
+		    if (
+		      // Too long.
+		      size > 999 || // Closing brace with nothing.
+		      code4 === 93 && !data || // Space or tab is not supported by GFM for some reason.
+		      // `\n` and `[` not being supported makes sense.
+		      code4 === null || code4 === 91 || markdownLineEndingOrSpace(code4)
+		    ) {
+		      return nok(code4);
+		    }
+		    if (code4 === 93) {
+		      effects.exit("chunkString");
+		      const token = effects.exit("gfmFootnoteDefinitionLabelString");
+		      identifier = normalizeIdentifier(self2.sliceSerialize(token));
+		      effects.enter("gfmFootnoteDefinitionLabelMarker");
+		      effects.consume(code4);
+		      effects.exit("gfmFootnoteDefinitionLabelMarker");
+		      effects.exit("gfmFootnoteDefinitionLabel");
+		      return labelAfter;
+		    }
+		    if (!markdownLineEndingOrSpace(code4)) {
+		      data = true;
+		    }
+		    size++;
+		    effects.consume(code4);
+		    return code4 === 92 ? labelEscape : labelInside;
+		  }
+		  function labelEscape(code4) {
+		    if (code4 === 91 || code4 === 92 || code4 === 93) {
+		      effects.consume(code4);
+		      size++;
+		      return labelInside;
+		    }
+		    return labelInside(code4);
+		  }
+		  function labelAfter(code4) {
+		    if (code4 === 58) {
+		      effects.enter("definitionMarker");
+		      effects.consume(code4);
+		      effects.exit("definitionMarker");
+		      if (!defined.includes(identifier)) {
+		        defined.push(identifier);
+		      }
+		      return factorySpace(effects, whitespaceAfter, "gfmFootnoteDefinitionWhitespace");
+		    }
+		    return nok(code4);
+		  }
+		  function whitespaceAfter(code4) {
+		    return ok3(code4);
+		  }
+		}
+		function tokenizeDefinitionContinuation(effects, ok3, nok) {
+		  return effects.check(blankLine, ok3, effects.attempt(indent, ok3, nok));
+		}
+		function gfmFootnoteDefinitionEnd(effects) {
+		  effects.exit("gfmFootnoteDefinition");
+		}
+		function tokenizeIndent2(effects, ok3, nok) {
+		  const self2 = this;
+		  return factorySpace(effects, afterPrefix, "gfmFootnoteDefinitionIndent", 4 + 1);
+		  function afterPrefix(code4) {
+		    const tail = self2.events[self2.events.length - 1];
+		    return tail && tail[1].type === "gfmFootnoteDefinitionIndent" && tail[2].sliceSerialize(tail[1], true).length === 4 ? ok3(code4) : nok(code4);
+		  }
+		}
+		
+		// node_modules/micromark-extension-gfm-strikethrough/lib/syntax.js
+		function gfmStrikethrough(options) {
+		  const options_ = options || {};
+		  let single = options_.singleTilde;
+		  const tokenizer = {
+		    name: "strikethrough",
+		    tokenize: tokenizeStrikethrough,
+		    resolveAll: resolveAllStrikethrough
+		  };
+		  if (single === null || single === void 0) {
+		    single = true;
+		  }
+		  return {
+		    text: {
+		      [126]: tokenizer
+		    },
+		    insideSpan: {
+		      null: [tokenizer]
+		    },
+		    attentionMarkers: {
+		      null: [126]
+		    }
+		  };
+		  function resolveAllStrikethrough(events, context) {
+		    let index3 = -1;
+		    while (++index3 < events.length) {
+		      if (events[index3][0] === "enter" && events[index3][1].type === "strikethroughSequenceTemporary" && events[index3][1]._close) {
+		        let open = index3;
+		        while (open--) {
+		          if (events[open][0] === "exit" && events[open][1].type === "strikethroughSequenceTemporary" && events[open][1]._open && // If the sizes are the same:
+		          events[index3][1].end.offset - events[index3][1].start.offset === events[open][1].end.offset - events[open][1].start.offset) {
+		            events[index3][1].type = "strikethroughSequence";
+		            events[open][1].type = "strikethroughSequence";
+		            const strikethrough2 = {
+		              type: "strikethrough",
+		              start: Object.assign({}, events[open][1].start),
+		              end: Object.assign({}, events[index3][1].end)
+		            };
+		            const text7 = {
+		              type: "strikethroughText",
+		              start: Object.assign({}, events[open][1].end),
+		              end: Object.assign({}, events[index3][1].start)
+		            };
+		            const nextEvents = [["enter", strikethrough2, context], ["enter", events[open][1], context], ["exit", events[open][1], context], ["enter", text7, context]];
+		            const insideSpan2 = context.parser.constructs.insideSpan.null;
+		            if (insideSpan2) {
+		              splice(nextEvents, nextEvents.length, 0, resolveAll(insideSpan2, events.slice(open + 1, index3), context));
+		            }
+		            splice(nextEvents, nextEvents.length, 0, [["exit", text7, context], ["enter", events[index3][1], context], ["exit", events[index3][1], context], ["exit", strikethrough2, context]]);
+		            splice(events, open - 1, index3 - open + 3, nextEvents);
+		            index3 = open + nextEvents.length - 2;
+		            break;
+		          }
+		        }
+		      }
+		    }
+		    index3 = -1;
+		    while (++index3 < events.length) {
+		      if (events[index3][1].type === "strikethroughSequenceTemporary") {
+		        events[index3][1].type = "data";
+		      }
+		    }
+		    return events;
+		  }
+		  function tokenizeStrikethrough(effects, ok3, nok) {
+		    const previous3 = this.previous;
+		    const events = this.events;
+		    let size = 0;
+		    return start2;
+		    function start2(code4) {
+		      if (previous3 === 126 && events[events.length - 1][1].type !== "characterEscape") {
+		        return nok(code4);
+		      }
+		      effects.enter("strikethroughSequenceTemporary");
+		      return more(code4);
+		    }
+		    function more(code4) {
+		      const before = classifyCharacter(previous3);
+		      if (code4 === 126) {
+		        if (size > 1) return nok(code4);
+		        effects.consume(code4);
+		        size++;
+		        return more;
+		      }
+		      if (size < 2 && !single) return nok(code4);
+		      const token = effects.exit("strikethroughSequenceTemporary");
+		      const after = classifyCharacter(code4);
+		      token._open = !after || after === 2 && Boolean(before);
+		      token._close = !before || before === 2 && Boolean(after);
+		      return ok3(code4);
+		    }
+		  }
+		}
+		
+		// node_modules/micromark-extension-gfm-table/lib/edit-map.js
+		var EditMap2 = class {
+		  /**
+		   * Create a new edit map.
+		   */
+		  constructor() {
+		    this.map = [];
+		    this.index = /* @__PURE__ */ new Map();
+		  }
+		  /**
+		   * Create an edit: a remove and/or add at a certain place.
+		   *
+		   * @param {number} index
+		   *   Index at which to apply the edit.
+		   * @param {number} remove
+		   *   Count of items to remove at the index.
+		   * @param {Array<Event>} add
+		   *   Items to add at the index.
+		   * @returns {undefined}
+		   *   Nothing.
+		   */
+		  add(index3, remove, add) {
+		    addImplementation2(this, index3, remove, add);
+		  }
+		  // To do: add this when moving to `micromark`.
+		  // /**
+		  //  * Create an edit: but insert `add` before existing additions.
+		  //  *
+		  //  * @param {number} index
+		  //  * @param {number} remove
+		  //  * @param {Array<Event>} add
+		  //  * @returns {undefined}
+		  //  */
+		  // addBefore(index, remove, add) {
+		  //   addImplementation(this, index, remove, add, true)
+		  // }
+		  /**
+		   * Done, change the events.
+		   *
+		   * @param {Array<Event>} events
+		   *   List of events to apply the edits to.
+		   * @returns {undefined}
+		   *   Nothing.
+		   */
+		  consume(events) {
+		    this.map.sort(function(a, b) {
+		      return a[0] - b[0];
+		    });
+		    if (this.map.length === 0) {
+		      return;
+		    }
+		    let index3 = this.map.length;
+		    const vecs = [];
+		    while (index3 > 0) {
+		      index3 -= 1;
+		      vecs.push(events.slice(this.map[index3][0] + this.map[index3][1]), this.map[index3][2]);
+		      events.length = this.map[index3][0];
+		    }
+		    vecs.push(events.slice());
+		    events.length = 0;
+		    let slice = vecs.pop();
+		    while (slice) {
+		      for (const element3 of slice) {
+		        events.push(element3);
+		      }
+		      slice = vecs.pop();
+		    }
+		    this.map.length = 0;
+		    this.index.clear();
+		  }
+		};
+		function addImplementation2(editMap, at, remove, add) {
+		  if (remove === 0 && add.length === 0) {
+		    return;
+		  }
+		  const existing = editMap.index.get(at);
+		  if (existing) {
+		    existing[1] += remove;
+		    existing[2].push(...add);
+		    return;
+		  }
+		  const change = [at, remove, add];
+		  editMap.map.push(change);
+		  editMap.index.set(at, change);
+		}
+		
+		// node_modules/micromark-extension-gfm-table/lib/infer.js
+		function gfmTableAlign(events, index3) {
+		  let inDelimiterRow = false;
+		  const align = [];
+		  while (index3 < events.length) {
+		    const event = events[index3];
+		    if (inDelimiterRow) {
+		      if (event[0] === "enter") {
+		        if (event[1].type === "tableContent") {
+		          align.push(events[index3 + 1][1].type === "tableDelimiterMarker" ? "left" : "none");
+		        }
+		      } else if (event[1].type === "tableContent") {
+		        if (events[index3 - 1][1].type === "tableDelimiterMarker") {
+		          const alignIndex = align.length - 1;
+		          align[alignIndex] = align[alignIndex] === "left" ? "center" : "right";
+		        }
+		      } else if (event[1].type === "tableDelimiterRow") {
+		        break;
+		      }
+		    } else if (event[0] === "enter" && event[1].type === "tableDelimiterRow") {
+		      inDelimiterRow = true;
+		    }
+		    index3 += 1;
+		  }
+		  return align;
+		}
+		
+		// node_modules/micromark-extension-gfm-table/lib/syntax.js
+		function gfmTable() {
+		  return {
+		    flow: {
+		      null: {
+		        name: "table",
+		        tokenize: tokenizeTable,
+		        resolveAll: resolveTable
+		      }
+		    }
+		  };
+		}
+		function tokenizeTable(effects, ok3, nok) {
+		  const self2 = this;
+		  let size = 0;
+		  let sizeB = 0;
+		  let seen;
+		  return start2;
+		  function start2(code4) {
+		    let index3 = self2.events.length - 1;
+		    while (index3 > -1) {
+		      const {
+		        type
+		      } = self2.events[index3][1];
+		      if (type === "lineEnding" || // Note: markdown-rs uses `whitespace` instead of `linePrefix`
+		      type === "linePrefix") {
+		        index3--;
+		      } else {
+		        break;
+		      }
+		    }
+		    const tail = index3 > -1 ? self2.events[index3][1].type : null;
+		    const next = tail === "tableHead" || tail === "tableRow" ? bodyRowStart : headRowBefore;
+		    if (next === bodyRowStart && self2.parser.lazy[self2.now().line]) {
+		      return nok(code4);
+		    }
+		    return next(code4);
+		  }
+		  function headRowBefore(code4) {
+		    effects.enter("tableHead");
+		    effects.enter("tableRow");
+		    return headRowStart(code4);
+		  }
+		  function headRowStart(code4) {
+		    if (code4 === 124) {
+		      return headRowBreak(code4);
+		    }
+		    seen = true;
+		    sizeB += 1;
+		    return headRowBreak(code4);
+		  }
+		  function headRowBreak(code4) {
+		    if (code4 === null) {
+		      return nok(code4);
+		    }
+		    if (markdownLineEnding(code4)) {
+		      if (sizeB > 1) {
+		        sizeB = 0;
+		        self2.interrupt = true;
+		        effects.exit("tableRow");
+		        effects.enter("lineEnding");
+		        effects.consume(code4);
+		        effects.exit("lineEnding");
+		        return headDelimiterStart;
+		      }
+		      return nok(code4);
+		    }
+		    if (markdownSpace(code4)) {
+		      return factorySpace(effects, headRowBreak, "whitespace")(code4);
+		    }
+		    sizeB += 1;
+		    if (seen) {
+		      seen = false;
+		      size += 1;
+		    }
+		    if (code4 === 124) {
+		      effects.enter("tableCellDivider");
+		      effects.consume(code4);
+		      effects.exit("tableCellDivider");
+		      seen = true;
+		      return headRowBreak;
+		    }
+		    effects.enter("data");
+		    return headRowData(code4);
+		  }
+		  function headRowData(code4) {
+		    if (code4 === null || code4 === 124 || markdownLineEndingOrSpace(code4)) {
+		      effects.exit("data");
+		      return headRowBreak(code4);
+		    }
+		    effects.consume(code4);
+		    return code4 === 92 ? headRowEscape : headRowData;
+		  }
+		  function headRowEscape(code4) {
+		    if (code4 === 92 || code4 === 124) {
+		      effects.consume(code4);
+		      return headRowData;
+		    }
+		    return headRowData(code4);
+		  }
+		  function headDelimiterStart(code4) {
+		    self2.interrupt = false;
+		    if (self2.parser.lazy[self2.now().line]) {
+		      return nok(code4);
+		    }
+		    effects.enter("tableDelimiterRow");
+		    seen = false;
+		    if (markdownSpace(code4)) {
+		      return factorySpace(effects, headDelimiterBefore, "linePrefix", self2.parser.constructs.disable.null.includes("codeIndented") ? void 0 : 4)(code4);
+		    }
+		    return headDelimiterBefore(code4);
+		  }
+		  function headDelimiterBefore(code4) {
+		    if (code4 === 45 || code4 === 58) {
+		      return headDelimiterValueBefore(code4);
+		    }
+		    if (code4 === 124) {
+		      seen = true;
+		      effects.enter("tableCellDivider");
+		      effects.consume(code4);
+		      effects.exit("tableCellDivider");
+		      return headDelimiterCellBefore;
+		    }
+		    return headDelimiterNok(code4);
+		  }
+		  function headDelimiterCellBefore(code4) {
+		    if (markdownSpace(code4)) {
+		      return factorySpace(effects, headDelimiterValueBefore, "whitespace")(code4);
+		    }
+		    return headDelimiterValueBefore(code4);
+		  }
+		  function headDelimiterValueBefore(code4) {
+		    if (code4 === 58) {
+		      sizeB += 1;
+		      seen = true;
+		      effects.enter("tableDelimiterMarker");
+		      effects.consume(code4);
+		      effects.exit("tableDelimiterMarker");
+		      return headDelimiterLeftAlignmentAfter;
+		    }
+		    if (code4 === 45) {
+		      sizeB += 1;
+		      return headDelimiterLeftAlignmentAfter(code4);
+		    }
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      return headDelimiterCellAfter(code4);
+		    }
+		    return headDelimiterNok(code4);
+		  }
+		  function headDelimiterLeftAlignmentAfter(code4) {
+		    if (code4 === 45) {
+		      effects.enter("tableDelimiterFiller");
+		      return headDelimiterFiller(code4);
+		    }
+		    return headDelimiterNok(code4);
+		  }
+		  function headDelimiterFiller(code4) {
+		    if (code4 === 45) {
+		      effects.consume(code4);
+		      return headDelimiterFiller;
+		    }
+		    if (code4 === 58) {
+		      seen = true;
+		      effects.exit("tableDelimiterFiller");
+		      effects.enter("tableDelimiterMarker");
+		      effects.consume(code4);
+		      effects.exit("tableDelimiterMarker");
+		      return headDelimiterRightAlignmentAfter;
+		    }
+		    effects.exit("tableDelimiterFiller");
+		    return headDelimiterRightAlignmentAfter(code4);
+		  }
+		  function headDelimiterRightAlignmentAfter(code4) {
+		    if (markdownSpace(code4)) {
+		      return factorySpace(effects, headDelimiterCellAfter, "whitespace")(code4);
+		    }
+		    return headDelimiterCellAfter(code4);
+		  }
+		  function headDelimiterCellAfter(code4) {
+		    if (code4 === 124) {
+		      return headDelimiterBefore(code4);
+		    }
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      if (!seen || size !== sizeB) {
+		        return headDelimiterNok(code4);
+		      }
+		      effects.exit("tableDelimiterRow");
+		      effects.exit("tableHead");
+		      return ok3(code4);
+		    }
+		    return headDelimiterNok(code4);
+		  }
+		  function headDelimiterNok(code4) {
+		    return nok(code4);
+		  }
+		  function bodyRowStart(code4) {
+		    effects.enter("tableRow");
+		    return bodyRowBreak(code4);
+		  }
+		  function bodyRowBreak(code4) {
+		    if (code4 === 124) {
+		      effects.enter("tableCellDivider");
+		      effects.consume(code4);
+		      effects.exit("tableCellDivider");
+		      return bodyRowBreak;
+		    }
+		    if (code4 === null || markdownLineEnding(code4)) {
+		      effects.exit("tableRow");
+		      return ok3(code4);
+		    }
+		    if (markdownSpace(code4)) {
+		      return factorySpace(effects, bodyRowBreak, "whitespace")(code4);
+		    }
+		    effects.enter("data");
+		    return bodyRowData(code4);
+		  }
+		  function bodyRowData(code4) {
+		    if (code4 === null || code4 === 124 || markdownLineEndingOrSpace(code4)) {
+		      effects.exit("data");
+		      return bodyRowBreak(code4);
+		    }
+		    effects.consume(code4);
+		    return code4 === 92 ? bodyRowEscape : bodyRowData;
+		  }
+		  function bodyRowEscape(code4) {
+		    if (code4 === 92 || code4 === 124) {
+		      effects.consume(code4);
+		      return bodyRowData;
+		    }
+		    return bodyRowData(code4);
+		  }
+		}
+		function resolveTable(events, context) {
+		  let index3 = -1;
+		  let inFirstCellAwaitingPipe = true;
+		  let rowKind = 0;
+		  let lastCell = [0, 0, 0, 0];
+		  let cell = [0, 0, 0, 0];
+		  let afterHeadAwaitingFirstBodyRow = false;
+		  let lastTableEnd = 0;
+		  let currentTable;
+		  let currentBody;
+		  let currentCell;
+		  const map3 = new EditMap2();
+		  while (++index3 < events.length) {
+		    const event = events[index3];
+		    const token = event[1];
+		    if (event[0] === "enter") {
+		      if (token.type === "tableHead") {
+		        afterHeadAwaitingFirstBodyRow = false;
+		        if (lastTableEnd !== 0) {
+		          flushTableEnd(map3, context, lastTableEnd, currentTable, currentBody);
+		          currentBody = void 0;
+		          lastTableEnd = 0;
+		        }
+		        currentTable = {
+		          type: "table",
+		          start: Object.assign({}, token.start),
+		          // Note: correct end is set later.
+		          end: Object.assign({}, token.end)
+		        };
+		        map3.add(index3, 0, [["enter", currentTable, context]]);
+		      } else if (token.type === "tableRow" || token.type === "tableDelimiterRow") {
+		        inFirstCellAwaitingPipe = true;
+		        currentCell = void 0;
+		        lastCell = [0, 0, 0, 0];
+		        cell = [0, index3 + 1, 0, 0];
+		        if (afterHeadAwaitingFirstBodyRow) {
+		          afterHeadAwaitingFirstBodyRow = false;
+		          currentBody = {
+		            type: "tableBody",
+		            start: Object.assign({}, token.start),
+		            // Note: correct end is set later.
+		            end: Object.assign({}, token.end)
+		          };
+		          map3.add(index3, 0, [["enter", currentBody, context]]);
+		        }
+		        rowKind = token.type === "tableDelimiterRow" ? 2 : currentBody ? 3 : 1;
+		      } else if (rowKind && (token.type === "data" || token.type === "tableDelimiterMarker" || token.type === "tableDelimiterFiller")) {
+		        inFirstCellAwaitingPipe = false;
+		        if (cell[2] === 0) {
+		          if (lastCell[1] !== 0) {
+		            cell[0] = cell[1];
+		            currentCell = flushCell(map3, context, lastCell, rowKind, void 0, currentCell);
+		            lastCell = [0, 0, 0, 0];
+		          }
+		          cell[2] = index3;
+		        }
+		      } else if (token.type === "tableCellDivider") {
+		        if (inFirstCellAwaitingPipe) {
+		          inFirstCellAwaitingPipe = false;
+		        } else {
+		          if (lastCell[1] !== 0) {
+		            cell[0] = cell[1];
+		            currentCell = flushCell(map3, context, lastCell, rowKind, void 0, currentCell);
+		          }
+		          lastCell = cell;
+		          cell = [lastCell[1], index3, 0, 0];
+		        }
+		      }
+		    } else if (token.type === "tableHead") {
+		      afterHeadAwaitingFirstBodyRow = true;
+		      lastTableEnd = index3;
+		    } else if (token.type === "tableRow" || token.type === "tableDelimiterRow") {
+		      lastTableEnd = index3;
+		      if (lastCell[1] !== 0) {
+		        cell[0] = cell[1];
+		        currentCell = flushCell(map3, context, lastCell, rowKind, index3, currentCell);
+		      } else if (cell[1] !== 0) {
+		        currentCell = flushCell(map3, context, cell, rowKind, index3, currentCell);
+		      }
+		      rowKind = 0;
+		    } else if (rowKind && (token.type === "data" || token.type === "tableDelimiterMarker" || token.type === "tableDelimiterFiller")) {
+		      cell[3] = index3;
+		    }
+		  }
+		  if (lastTableEnd !== 0) {
+		    flushTableEnd(map3, context, lastTableEnd, currentTable, currentBody);
+		  }
+		  map3.consume(context.events);
+		  index3 = -1;
+		  while (++index3 < context.events.length) {
+		    const event = context.events[index3];
+		    if (event[0] === "enter" && event[1].type === "table") {
+		      event[1]._align = gfmTableAlign(context.events, index3);
+		    }
+		  }
+		  return events;
+		}
+		function flushCell(map3, context, range, rowKind, rowEnd, previousCell) {
+		  const groupName = rowKind === 1 ? "tableHeader" : rowKind === 2 ? "tableDelimiter" : "tableData";
+		  const valueName = "tableContent";
+		  if (range[0] !== 0) {
+		    previousCell.end = Object.assign({}, getPoint(context.events, range[0]));
+		    map3.add(range[0], 0, [["exit", previousCell, context]]);
+		  }
+		  const now = getPoint(context.events, range[1]);
+		  previousCell = {
+		    type: groupName,
+		    start: Object.assign({}, now),
+		    // Note: correct end is set later.
+		    end: Object.assign({}, now)
+		  };
+		  map3.add(range[1], 0, [["enter", previousCell, context]]);
+		  if (range[2] !== 0) {
+		    const relatedStart = getPoint(context.events, range[2]);
+		    const relatedEnd = getPoint(context.events, range[3]);
+		    const valueToken = {
+		      type: valueName,
+		      start: Object.assign({}, relatedStart),
+		      end: Object.assign({}, relatedEnd)
+		    };
+		    map3.add(range[2], 0, [["enter", valueToken, context]]);
+		    if (rowKind !== 2) {
+		      const start2 = context.events[range[2]];
+		      const end = context.events[range[3]];
+		      start2[1].end = Object.assign({}, end[1].end);
+		      start2[1].type = "chunkText";
+		      start2[1].contentType = "text";
+		      if (range[3] > range[2] + 1) {
+		        const a = range[2] + 1;
+		        const b = range[3] - range[2] - 1;
+		        map3.add(a, b, []);
+		      }
+		    }
+		    map3.add(range[3] + 1, 0, [["exit", valueToken, context]]);
+		  }
+		  if (rowEnd !== void 0) {
+		    previousCell.end = Object.assign({}, getPoint(context.events, rowEnd));
+		    map3.add(rowEnd, 0, [["exit", previousCell, context]]);
+		    previousCell = void 0;
+		  }
+		  return previousCell;
+		}
+		function flushTableEnd(map3, context, index3, table2, tableBody) {
+		  const exits = [];
+		  const related = getPoint(context.events, index3);
+		  if (tableBody) {
+		    tableBody.end = Object.assign({}, related);
+		    exits.push(["exit", tableBody, context]);
+		  }
+		  table2.end = Object.assign({}, related);
+		  exits.push(["exit", table2, context]);
+		  map3.add(index3 + 1, 0, exits);
+		}
+		function getPoint(events, index3) {
+		  const event = events[index3];
+		  const side = event[0] === "enter" ? "start" : "end";
+		  return event[1][side];
+		}
+		
+		// node_modules/micromark-extension-gfm-task-list-item/lib/syntax.js
+		var tasklistCheck = {
+		  name: "tasklistCheck",
+		  tokenize: tokenizeTasklistCheck
+		};
+		function gfmTaskListItem() {
+		  return {
+		    text: {
+		      [91]: tasklistCheck
+		    }
+		  };
+		}
+		function tokenizeTasklistCheck(effects, ok3, nok) {
+		  const self2 = this;
+		  return open;
+		  function open(code4) {
+		    if (
+		      // Exit if there’s stuff before.
+		      self2.previous !== null || // Exit if not in the first content that is the first child of a list
+		      // item.
+		      !self2._gfmTasklistFirstContentOfListItem
+		    ) {
+		      return nok(code4);
+		    }
+		    effects.enter("taskListCheck");
+		    effects.enter("taskListCheckMarker");
+		    effects.consume(code4);
+		    effects.exit("taskListCheckMarker");
+		    return inside;
+		  }
+		  function inside(code4) {
+		    if (markdownLineEndingOrSpace(code4)) {
+		      effects.enter("taskListCheckValueUnchecked");
+		      effects.consume(code4);
+		      effects.exit("taskListCheckValueUnchecked");
+		      return close;
+		    }
+		    if (code4 === 88 || code4 === 120) {
+		      effects.enter("taskListCheckValueChecked");
+		      effects.consume(code4);
+		      effects.exit("taskListCheckValueChecked");
+		      return close;
+		    }
+		    return nok(code4);
+		  }
+		  function close(code4) {
+		    if (code4 === 93) {
+		      effects.enter("taskListCheckMarker");
+		      effects.consume(code4);
+		      effects.exit("taskListCheckMarker");
+		      effects.exit("taskListCheck");
+		      return after;
+		    }
+		    return nok(code4);
+		  }
+		  function after(code4) {
+		    if (markdownLineEnding(code4)) {
+		      return ok3(code4);
+		    }
+		    if (markdownSpace(code4)) {
+		      return effects.check({
+		        tokenize: spaceThenNonSpace
+		      }, ok3, nok)(code4);
+		    }
+		    return nok(code4);
+		  }
+		}
+		function spaceThenNonSpace(effects, ok3, nok) {
+		  return factorySpace(effects, after, "whitespace");
+		  function after(code4) {
+		    return code4 === null ? nok(code4) : ok3(code4);
+		  }
+		}
+		
+		// node_modules/micromark-extension-gfm/index.js
+		function gfm(options) {
+		  return combineExtensions([
+		    gfmAutolinkLiteral(),
+		    gfmFootnote(),
+		    gfmStrikethrough(options),
+		    gfmTable(),
+		    gfmTaskListItem()
+		  ]);
+		}
+		
+		// node_modules/remark-gfm/lib/index.js
+		var emptyOptions4 = {};
+		function remarkGfm(options) {
+		  const self2 = (
+		    /** @type {Processor} */
+		    this
+		  );
+		  const settings = options || emptyOptions4;
+		  const data = self2.data();
+		  const micromarkExtensions = data.micromarkExtensions || (data.micromarkExtensions = []);
+		  const fromMarkdownExtensions = data.fromMarkdownExtensions || (data.fromMarkdownExtensions = []);
+		  const toMarkdownExtensions = data.toMarkdownExtensions || (data.toMarkdownExtensions = []);
+		  micromarkExtensions.push(gfm(settings));
+		  fromMarkdownExtensions.push(gfmFromMarkdown());
+		  toMarkdownExtensions.push(gfmToMarkdown(settings));
+		}
 		
 		// src/stage/characterLoader.ts
 		var DEFAULT_CHARACTER_ID = "deepseek-v4-pro";
@@ -72,28 +13802,28 @@ window.__ModuleLoader__.load({
 		}
 		function lookupReaction(pack, event) {
 		  const reactions = pack.reactions ?? {};
-		  const candidates = [];
+		  const candidates2 = [];
 		  if (event.type === "tool_start") {
-		    candidates.push(`tool_start:${event.tool}`);
-		    candidates.push("tool_start");
+		    candidates2.push(`tool_start:${event.tool}`);
+		    candidates2.push("tool_start");
 		  } else if (event.type === "tool_end") {
 		    if (!event.ok) {
-		      candidates.push("tool_end:fail");
+		      candidates2.push("tool_end:fail");
 		    }
 		    const toolKind = event.tool;
 		    if (toolKind) {
-		      candidates.push(`tool_end:${toolKind}`);
+		      candidates2.push(`tool_end:${toolKind}`);
 		    }
-		    candidates.push("tool_end");
+		    candidates2.push("tool_end");
 		  } else if (event.type === "turn_done") {
 		    if (!event.ok) {
-		      candidates.push("turn_done:fail");
+		      candidates2.push("turn_done:fail");
 		    }
-		    candidates.push("turn_done");
+		    candidates2.push("turn_done");
 		  } else {
-		    candidates.push(event.type);
+		    candidates2.push(event.type);
 		  }
-		  for (const key of candidates) {
+		  for (const key of candidates2) {
 		    const found = reactions[key];
 		    if (found && found.lines && found.lines.length > 0) {
 		      return found;
@@ -233,13 +13963,13 @@ window.__ModuleLoader__.load({
 		}
 		async function preloadCharacterPacks(ids = KNOWN_CHARACTER_IDS) {
 		  const results = await Promise.all(ids.map((id) => fetchCharacterPack(id)));
-		  const map = {};
+		  const map3 = {};
 		  for (const pack of results) {
 		    if (pack) {
-		      map[pack.id] = pack;
+		      map3[pack.id] = pack;
 		    }
 		  }
-		  return map;
+		  return map3;
 		}
 		var BOOTSTRAP_META = {
 		  "deepseek-v4-pro": {
@@ -856,6 +14586,12 @@ window.__ModuleLoader__.load({
 		  };
 		  for (const ev of history) {
 		    nextState = applySingleStageEvent(nextState, ev);
+		  }
+		  if (nextState.currentLine?.source === "model") {
+		    nextState = {
+		      ...nextState,
+		      currentLine: { ...nextState.currentLine, instant: true }
+		    };
 		  }
 		  if (turnActiveOverride !== void 0) {
 		    nextState = {
@@ -1926,13 +15662,13 @@ window.__ModuleLoader__.load({
 		      this.ws = null;
 		    }
 		  }
-		  send(text) {
+		  send(text7) {
 		    const id = `msg_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-		    this.sendRawCommand({ type: "send", id, text });
+		    this.sendRawCommand({ type: "send", id, text: text7 });
 		  }
-		  steer(text) {
+		  steer(text7) {
 		    const id = `steer_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-		    this.sendRawCommand({ type: "steer", id, text });
+		    this.sendRawCommand({ type: "steer", id, text: text7 });
 		  }
 		  stop() {
 		    this.sendRawCommand({ type: "stop" });
@@ -1964,11 +15700,11 @@ window.__ModuleLoader__.load({
 		    void fetchCharacterPack(characterId);
 		    this.sendRawCommand({ type: "switch_character", characterId });
 		  }
-		  updateSettings(patch) {
-		    if (typeof patch.activeCharacterId === "string") {
-		      void fetchCharacterPack(patch.activeCharacterId);
+		  updateSettings(patch2) {
+		    if (typeof patch2.activeCharacterId === "string") {
+		      void fetchCharacterPack(patch2.activeCharacterId);
 		    }
-		    this.sendRawCommand({ type: "update_settings", patch });
+		    this.sendRawCommand({ type: "update_settings", patch: patch2 });
 		  }
 		  listModels(target) {
 		    this.sendRawCommand({ type: "list_models", target });
@@ -1998,8 +15734,8 @@ window.__ModuleLoader__.load({
 		  requestGitStatus() {
 		    this.sendRawCommand({ type: "git_status" });
 		  }
-		  revertGitFile(path) {
-		    this.sendRawCommand({ type: "git_revert_file", path });
+		  revertGitFile(path2) {
+		    this.sendRawCommand({ type: "git_revert_file", path: path2 });
 		  }
 		  commitGit(message) {
 		    this.sendRawCommand({ type: "git_commit", message });
@@ -2163,10 +15899,10 @@ window.__ModuleLoader__.load({
 		    this.queue = [];
 		    const now = Date.now();
 		    const bootEvents = buildInitialBootEvents(this.characterId);
-		    bootEvents.forEach((payload, index) => {
+		    bootEvents.forEach((payload, index3) => {
 		      const event = {
 		        ...payload,
-		        at: now + index
+		        at: now + index3
 		      };
 		      this.listener(event);
 		    });
@@ -2201,18 +15937,18 @@ window.__ModuleLoader__.load({
 		    this.queue = buildPrePermissionSteps(this.characterId);
 		    this.scheduleNext();
 		  }
-		  sendSteer(text) {
+		  sendSteer(text7) {
 		    const steerId = `steer_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
 		    this.emit({
 		      type: "steer_queued",
 		      id: steerId,
-		      text
+		      text: text7
 		    });
 		    const pack = getCachedCharacterPack(this.characterId);
 		    const queuedReaction = pickReactionForEvent(pack, {
 		      type: "steer_queued",
 		      id: steerId,
-		      text,
+		      text: text7,
 		      at: Date.now()
 		    });
 		    if (queuedReaction) {
@@ -2741,14 +16477,14 @@ window.__ModuleLoader__.load({
 		    this.player.dispose();
 		    this.sessionList.dispose();
 		  }
-		  send(text) {
-		    const prompt = text.trim() || DEFAULT_FIRST_USER_PROMPT;
+		  send(text7) {
+		    const prompt = text7.trim() || DEFAULT_FIRST_USER_PROMPT;
 		    this.sessions = this.sessions.map((session) => session.sessionId === this.session.sessionId ? { ...session, title: session.turnCount ? session.title : prompt.slice(0, 48), turnCount: (session.turnCount ?? 0) + 1, updatedAt: Date.now() } : session);
 		    this.player.startTurn(prompt);
 		    this.listSessions();
 		  }
-		  steer(text) {
-		    const steerText = text.trim() || '\u987A\u4FBF\u786E\u8BA4\u6309\u94AE\u5E26\u4E0A data-variant="theme-primary" \u5C5E\u6027\uFF01';
+		  steer(text7) {
+		    const steerText = text7.trim() || '\u987A\u4FBF\u786E\u8BA4\u6309\u94AE\u5E26\u4E0A data-variant="theme-primary" \u5C5E\u6027\uFF01';
 		    this.player.sendSteer(steerText);
 		  }
 		  stop() {
@@ -2932,12 +16668,12 @@ window.__ModuleLoader__.load({
 		      }
 		    }
 		  }
-		  updateSettings(patch) {
+		  updateSettings(patch2) {
 		    const nextBrains = {
 		      ...this.settings.characterBrains
 		    };
-		    if (patch.characterBrains) {
-		      for (const [charId, brainPatch] of Object.entries(patch.characterBrains)) {
+		    if (patch2.characterBrains) {
+		      for (const [charId, brainPatch] of Object.entries(patch2.characterBrains)) {
 		        const prevBrain = nextBrains[charId] ?? {};
 		        nextBrains[charId] = {
 		          ...prevBrain,
@@ -2954,39 +16690,39 @@ window.__ModuleLoader__.load({
 		    }
 		    const next = {
 		      ...this.settings,
-		      ...patch.activeCharacterId !== void 0 ? { activeCharacterId: patch.activeCharacterId } : {},
-		      ...patch.projectDir !== void 0 ? { projectDir: patch.projectDir } : {},
-		      ...patch.recentProjects !== void 0 ? { recentProjects: patch.recentProjects } : {},
+		      ...patch2.activeCharacterId !== void 0 ? { activeCharacterId: patch2.activeCharacterId } : {},
+		      ...patch2.projectDir !== void 0 ? { projectDir: patch2.projectDir } : {},
+		      ...patch2.recentProjects !== void 0 ? { recentProjects: patch2.recentProjects } : {},
 		      worker: {
 		        ...this.settings.worker,
-		        ...patch.worker ?? {},
+		        ...patch2.worker ?? {},
 		        endpoint: {
 		          ...this.settings.worker.endpoint,
-		          ...patch.worker?.endpoint?.baseUrl !== void 0 ? { baseUrl: patch.worker.endpoint.baseUrl } : {},
-		          ...patch.worker?.endpoint?.apiKey !== void 0 ? { apiKeySet: patch.worker.endpoint.apiKey.length > 0 } : {}
+		          ...patch2.worker?.endpoint?.baseUrl !== void 0 ? { baseUrl: patch2.worker.endpoint.baseUrl } : {},
+		          ...patch2.worker?.endpoint?.apiKey !== void 0 ? { apiKeySet: patch2.worker.endpoint.apiKey.length > 0 } : {}
 		        }
 		      },
 		      characterBrains: nextBrains,
 		      voice: {
 		        ...this.settings.voice,
-		        ...patch.voice ? {
-		          ...patch.voice.enabled !== void 0 ? { enabled: patch.voice.enabled } : {},
-		          ...patch.voice.maxLinesPerMinute !== void 0 ? { maxLinesPerMinute: patch.voice.maxLinesPerMinute } : {},
+		        ...patch2.voice ? {
+		          ...patch2.voice.enabled !== void 0 ? { enabled: patch2.voice.enabled } : {},
+		          ...patch2.voice.maxLinesPerMinute !== void 0 ? { maxLinesPerMinute: patch2.voice.maxLinesPerMinute } : {},
 		          endpoint: {
 		            ...this.settings.voice.endpoint,
-		            ...patch.voice.endpoint?.baseUrl !== void 0 ? { baseUrl: patch.voice.endpoint.baseUrl } : {},
-		            ...patch.voice.endpoint?.model !== void 0 ? { model: patch.voice.endpoint.model } : {},
-		            ...patch.voice.endpoint?.apiKey !== void 0 ? { apiKeySet: patch.voice.endpoint.apiKey.length > 0 } : {}
+		            ...patch2.voice.endpoint?.baseUrl !== void 0 ? { baseUrl: patch2.voice.endpoint.baseUrl } : {},
+		            ...patch2.voice.endpoint?.model !== void 0 ? { model: patch2.voice.endpoint.model } : {},
+		            ...patch2.voice.endpoint?.apiKey !== void 0 ? { apiKeySet: patch2.voice.endpoint.apiKey.length > 0 } : {}
 		          }
 		        } : {}
 		      },
 		      performance: {
 		        ...this.settings.performance,
-		        ...patch.performance ?? {}
+		        ...patch2.performance ?? {}
 		      }
 		    };
-		    if (patch.projectDir && !next.recentProjects.includes(patch.projectDir)) {
-		      next.recentProjects = [patch.projectDir, ...next.recentProjects].slice(
+		    if (patch2.projectDir && !next.recentProjects.includes(patch2.projectDir)) {
+		      next.recentProjects = [patch2.projectDir, ...next.recentProjects].slice(
 		        0,
 		        8
 		      );
@@ -3124,18 +16860,18 @@ window.__ModuleLoader__.load({
 		      this.emitDemoGitStatus();
 		    }, 60);
 		  }
-		  revertGitFile(path) {
+		  revertGitFile(path2) {
 		    this.scheduleDemoTimer(() => {
 		      const beforeLen = this.demoGitEntries.length;
 		      this.demoGitEntries = this.demoGitEntries.filter(
-		        (e) => e.file.path !== path
+		        (e) => e.file.path !== path2
 		      );
 		      const reverted = this.demoGitEntries.length < beforeLen;
 		      this.callbacks.onServerMessage({
 		        type: "git_op_result",
 		        op: "revert",
 		        ok: reverted,
-		        message: reverted ? `\u5DF2\u64A4\u56DE\u6587\u4EF6\u6539\u52A8\uFF1A${path}` : `\u672A\u627E\u5230\u5F85\u64A4\u56DE\u6587\u4EF6\uFF1A${path}`
+		        message: reverted ? `\u5DF2\u64A4\u56DE\u6587\u4EF6\u6539\u52A8\uFF1A${path2}` : `\u672A\u627E\u5230\u5F85\u64A4\u56DE\u6587\u4EF6\uFF1A${path2}`
 		      });
 		      this.emitDemoGitStatus();
 		    }, 100);
@@ -3240,13 +16976,13 @@ window.__ModuleLoader__.load({
 		      this.unsubscribeMessage = void 0;
 		    }
 		  }
-		  send(text) {
+		  send(text7) {
 		    const id = `msg_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-		    this.sendRawCommand({ type: "send", id, text });
+		    this.sendRawCommand({ type: "send", id, text: text7 });
 		  }
-		  steer(text) {
+		  steer(text7) {
 		    const id = `steer_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-		    this.sendRawCommand({ type: "steer", id, text });
+		    this.sendRawCommand({ type: "steer", id, text: text7 });
 		  }
 		  stop() {
 		    this.sendRawCommand({ type: "stop" });
@@ -3273,11 +17009,11 @@ window.__ModuleLoader__.load({
 		    void fetchCharacterPack(characterId);
 		    this.sendRawCommand({ type: "switch_character", characterId });
 		  }
-		  updateSettings(patch) {
-		    if (typeof patch.activeCharacterId === "string") {
-		      void fetchCharacterPack(patch.activeCharacterId);
+		  updateSettings(patch2) {
+		    if (typeof patch2.activeCharacterId === "string") {
+		      void fetchCharacterPack(patch2.activeCharacterId);
 		    }
-		    this.sendRawCommand({ type: "update_settings", patch });
+		    this.sendRawCommand({ type: "update_settings", patch: patch2 });
 		  }
 		  listModels(target) {
 		    this.sendRawCommand({ type: "list_models", target });
@@ -3307,8 +17043,8 @@ window.__ModuleLoader__.load({
 		  requestGitStatus() {
 		    this.sendRawCommand({ type: "git_status" });
 		  }
-		  revertGitFile(path) {
-		    this.sendRawCommand({ type: "git_revert_file", path });
+		  revertGitFile(path2) {
+		    this.sendRawCommand({ type: "git_revert_file", path: path2 });
 		  }
 		  commitGit(message) {
 		    this.sendRawCommand({ type: "git_commit", message });
@@ -3416,8 +17152,8 @@ window.__ModuleLoader__.load({
 		function preloadAllBuffers(ctx) {
 		  if (preloadedAll) return;
 		  preloadedAll = true;
-		  for (const name of SFX_NAMES) {
-		    void tryLoadMp3Buffer(name, ctx);
+		  for (const name2 of SFX_NAMES) {
+		    void tryLoadMp3Buffer(name2, ctx);
 		  }
 		}
 		function notifyUserGesture() {
@@ -3521,10 +17257,10 @@ window.__ModuleLoader__.load({
 		      const json = await res.json();
 		      const files = json && typeof json === "object" ? json.files : null;
 		      if (!files || typeof files !== "object") return result;
-		      for (const name of SFX_NAMES) {
-		        const f = files[name];
+		      for (const name2 of SFX_NAMES) {
+		        const f = files[name2];
 		        if (typeof f === "string" && /^[\w.-]+\.(mp3|ogg|wav|m4a)$/i.test(f)) {
-		          result[name] = f;
+		          result[name2] = f;
 		        }
 		      }
 		    } catch {
@@ -3533,52 +17269,52 @@ window.__ModuleLoader__.load({
 		  })();
 		  return manifestPromise;
 		}
-		async function tryLoadMp3Buffer(name, ctx) {
-		  if (decodedBufferCache.has(name)) {
-		    return decodedBufferCache.get(name);
+		async function tryLoadMp3Buffer(name2, ctx) {
+		  if (decodedBufferCache.has(name2)) {
+		    return decodedBufferCache.get(name2);
 		  }
-		  if (missingFileSet.has(name)) {
+		  if (missingFileSet.has(name2)) {
 		    return null;
 		  }
-		  const existingPromise = inflightFetchMap.get(name);
+		  const existingPromise = inflightFetchMap.get(name2);
 		  if (existingPromise) {
 		    return existingPromise;
 		  }
 		  const loadPromise = (async () => {
 		    try {
 		      const manifest = await loadManifest();
-		      const file = manifest[name];
+		      const file = manifest[name2];
 		      if (!file) {
-		        missingFileSet.add(name);
+		        missingFileSet.add(name2);
 		        return null;
 		      }
 		      const res = await fetch(SFX_BASE + file + SFX_CACHE_BUSTER);
 		      if (!res.ok) {
-		        missingFileSet.add(name);
+		        missingFileSet.add(name2);
 		        return null;
 		      }
 		      const raw = await res.arrayBuffer();
 		      const decoded = await ctx.decodeAudioData(raw.slice(0));
-		      decodedBufferCache.set(name, decoded);
+		      decodedBufferCache.set(name2, decoded);
 		      return decoded;
 		    } catch {
-		      missingFileSet.add(name);
+		      missingFileSet.add(name2);
 		      return null;
 		    } finally {
-		      inflightFetchMap.delete(name);
+		      inflightFetchMap.delete(name2);
 		    }
 		  })();
-		  inflightFetchMap.set(name, loadPromise);
+		  inflightFetchMap.set(name2, loadPromise);
 		  return loadPromise;
 		}
-		function playDecodedBuffer(ctx, buffer, name) {
+		function playDecodedBuffer(ctx, buffer, name2) {
 		  try {
 		    const source = ctx.createBufferSource();
 		    const gain = ctx.createGain();
-		    gain.gain.value = GAIN_BY_SFX[name] ?? 0.5;
-		    if (name === "type") {
+		    gain.gain.value = GAIN_BY_SFX[name2] ?? 0.5;
+		    if (name2 === "type") {
 		      source.playbackRate.value = 0.94 + Math.random() * 0.14;
-		    } else if (name === "hover") {
+		    } else if (name2 === "hover") {
 		      source.playbackRate.value = 0.98 + Math.random() * 0.05;
 		    }
 		    source.buffer = buffer;
@@ -3588,23 +17324,23 @@ window.__ModuleLoader__.load({
 		  } catch {
 		  }
 		}
-		function playSynthesizedSfx(ctx, name) {
+		function playSynthesizedSfx(ctx, name2) {
 		  try {
 		    const now = ctx.currentTime;
-		    switch (name) {
+		    switch (name2) {
 		      case "hover":
 		      case "type": {
 		        const osc = ctx.createOscillator();
 		        const gain = ctx.createGain();
 		        osc.type = "triangle";
-		        osc.frequency.setValueAtTime(name === "type" ? 660 : 880, now);
+		        osc.frequency.setValueAtTime(name2 === "type" ? 660 : 880, now);
 		        osc.frequency.exponentialRampToValueAtTime(
-		          name === "type" ? 920 : 1320,
+		          name2 === "type" ? 920 : 1320,
 		          now + 0.028
 		        );
 		        gain.gain.setValueAtTime(1e-3, now);
 		        gain.gain.linearRampToValueAtTime(
-		          name === "type" ? 0.04 : 0.055,
+		          name2 === "type" ? 0.04 : 0.055,
 		          now + 5e-3
 		        );
 		        gain.gain.exponentialRampToValueAtTime(8e-4, now + 0.032);
@@ -3695,34 +17431,34 @@ window.__ModuleLoader__.load({
 		  } catch {
 		  }
 		}
-		function playSfx(name) {
+		function playSfx(name2) {
 		  if (mutedState) return;
 		  if (!userGestureUnlocked) return;
 		  const nowMs = typeof performance !== "undefined" ? performance.now() : Date.now();
-		  const prevMs = lastPlayedAtMap.get(name) ?? -Infinity;
-		  const dedupeMs = name === "type" ? 55 : DEDUPE_WINDOW_MS;
+		  const prevMs = lastPlayedAtMap.get(name2) ?? -Infinity;
+		  const dedupeMs = name2 === "type" ? 55 : DEDUPE_WINDOW_MS;
 		  if (nowMs - prevMs < dedupeMs) {
 		    return;
 		  }
-		  lastPlayedAtMap.set(name, nowMs);
-		  playCounts[name] = (playCounts[name] ?? 0) + 1;
+		  lastPlayedAtMap.set(name2, nowMs);
+		  playCounts[name2] = (playCounts[name2] ?? 0) + 1;
 		  const ctx = getOrCreateAudioContext();
 		  if (!ctx) return;
-		  const cached = decodedBufferCache.get(name);
+		  const cached = decodedBufferCache.get(name2);
 		  if (cached) {
-		    playDecodedBuffer(ctx, cached, name);
+		    playDecodedBuffer(ctx, cached, name2);
 		    return;
 		  }
-		  if (missingFileSet.has(name)) {
-		    playSynthesizedSfx(ctx, name);
+		  if (missingFileSet.has(name2)) {
+		    playSynthesizedSfx(ctx, name2);
 		    return;
 		  }
-		  playSynthesizedSfx(ctx, name);
-		  void tryLoadMp3Buffer(name, ctx);
+		  playSynthesizedSfx(ctx, name2);
+		  void tryLoadMp3Buffer(name2, ctx);
 		}
 		
 		// src/stage/components/CharacterRenderer.tsx
-		var import_jsx_runtime = require("react/jsx-runtime");
+		var import_jsx_runtime2 = require("react/jsx-runtime");
 		var LIVE2D_EMOTION_PRESETS = {
 		  idle: {
 		    turn: 0,
@@ -3831,12 +17567,12 @@ window.__ModuleLoader__.load({
 		    return Promise.resolve();
 		  }
 		  if (!live2dVendorPromise) {
-		    const candidates = Array.from(
+		    const candidates2 = Array.from(
 		      /* @__PURE__ */ new Set([vendorBaseUrl, "/vendor/live2d"])
 		    );
 		    live2dVendorPromise = (async () => {
 		      let lastErr = null;
-		      for (const base of candidates) {
+		      for (const base of candidates2) {
 		        try {
 		          if (!win.Live2DCubismCore) {
 		            await loadScriptOnce(`${base}/live2dcubismcore.min.js`);
@@ -4012,9 +17748,9 @@ window.__ModuleLoader__.load({
 		  };
 		  (0, import_react.useEffect)(() => {
 		    if (art.renderer !== "live2d") return;
-		    const wrap = stageWrapRef.current;
+		    const wrap4 = stageWrapRef.current;
 		    const canvas = canvasRef.current;
-		    if (!wrap || !canvas) return;
+		    if (!wrap4 || !canvas) return;
 		    const rawModel3Url = resolveCharacterAssetUrl(characterId, art.model3) ?? art.model3;
 		    const model3Url = `${rawModel3Url}${rawModel3Url.includes("?") ? "&" : "?"}t=${Date.now()}`;
 		    const vendorBaseUrl = `/characters/${characterId}/art/live2d/vendor`;
@@ -4025,7 +17761,7 @@ window.__ModuleLoader__.load({
 		    setLive2dError(null);
 		    const mouseTarget = { x: 0, y: 0 };
 		    const handlePointerMove = (e) => {
-		      const rect = wrap.getBoundingClientRect();
+		      const rect = wrap4.getBoundingClientRect();
 		      if (rect.width <= 0 || rect.height <= 0) return;
 		      const nx = (e.clientX - rect.left) / rect.width * 2 - 1;
 		      const ny = (e.clientY - rect.top) / rect.height * 2 - 1;
@@ -4036,8 +17772,8 @@ window.__ModuleLoader__.load({
 		      mouseTarget.x = 0;
 		      mouseTarget.y = 0;
 		    };
-		    wrap.addEventListener("pointermove", handlePointerMove);
-		    wrap.addEventListener("pointerleave", handlePointerLeave);
+		    wrap4.addEventListener("pointermove", handlePointerMove);
+		    wrap4.addEventListener("pointerleave", handlePointerLeave);
 		    void (async () => {
 		      try {
 		        await ensureLive2DVendorLoaded(vendorBaseUrl);
@@ -4045,7 +17781,7 @@ window.__ModuleLoader__.load({
 		        const PIXI = window.PIXI;
 		        const app = new PIXI.Application({
 		          view: canvas,
-		          resizeTo: wrap,
+		          resizeTo: wrap4,
 		          backgroundAlpha: 0,
 		          antialias: true,
 		          resolution: Math.min(window.devicePixelRatio || 1, 2),
@@ -4085,7 +17821,7 @@ window.__ModuleLoader__.load({
 		        };
 		        fit();
 		        resizeObs = new ResizeObserver(fit);
-		        resizeObs.observe(wrap);
+		        resizeObs.observe(wrap4);
 		        const smooth = {};
 		        const springs = [
 		          { x: 0, v: 0 },
@@ -4205,8 +17941,8 @@ window.__ModuleLoader__.load({
 		    })();
 		    return () => {
 		      disposed = true;
-		      wrap.removeEventListener("pointermove", handlePointerMove);
-		      wrap.removeEventListener("pointerleave", handlePointerLeave);
+		      wrap4.removeEventListener("pointermove", handlePointerMove);
+		      wrap4.removeEventListener("pointerleave", handlePointerLeave);
 		      resizeObs?.disconnect();
 		      if (pixiApp) {
 		        try {
@@ -4219,8 +17955,8 @@ window.__ModuleLoader__.load({
 		  const pack = getCachedCharacterPack(characterId);
 		  const isSpeakingNow = talking;
 		  const zoneHintText = hoverZone ? getTouchZoneHint(pack, hoverZone) : null;
-		  const renderStageOverlays = () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-		    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "p5-portrait-sparks", "aria-hidden": "true", children: AMBIENT_SPARK_SEEDS.map((seed, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+		  const renderStageOverlays = () => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+		    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "p5-portrait-sparks", "aria-hidden": "true", children: AMBIENT_SPARK_SEEDS.map((seed, idx) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
 		      "span",
 		      {
 		        className: "p5-portrait-spark",
@@ -4235,41 +17971,41 @@ window.__ModuleLoader__.load({
 		      },
 		      idx
 		    )) }),
-		    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+		    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
 		      "div",
 		      {
 		        className: `p5-portrait-voice-aura ${isSpeakingNow ? "is-speaking" : ""} ${breathing ? "is-active-turn" : ""}`,
 		        "aria-hidden": "true"
 		      }
 		    ),
-		    isSpeakingNow && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+		    isSpeakingNow && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
 		      "div",
 		      {
 		        className: "p5-voice-eq-badge",
 		        "data-testid": "character-voice-equalizer",
 		        "aria-hidden": "true",
 		        children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "p5-voice-eq-star", children: "\u2605" }),
-		          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "p5-voice-eq-bar bar-1" }),
-		          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "p5-voice-eq-bar bar-2" }),
-		          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "p5-voice-eq-bar bar-3" }),
-		          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "p5-voice-eq-bar bar-4" }),
-		          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "p5-voice-eq-bar bar-5" })
+		          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "p5-voice-eq-star", children: "\u2605" }),
+		          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "p5-voice-eq-bar bar-1" }),
+		          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "p5-voice-eq-bar bar-2" }),
+		          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "p5-voice-eq-bar bar-3" }),
+		          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "p5-voice-eq-bar bar-4" }),
+		          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "p5-voice-eq-bar bar-5" })
 		        ]
 		      }
 		    ),
-		    zoneHintText && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "p5-touch-zone-hint", "aria-hidden": "true", children: [
+		    zoneHintText && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "p5-touch-zone-hint", "aria-hidden": "true", children: [
 		      "\u2726 ",
 		      zoneHintText
 		    ] }),
-		    stamps.map((s) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+		    stamps.map((s) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
 		      "div",
 		      {
 		        className: `p5-touch-stamp zone-${s.zone}`,
 		        "data-testid": "character-touch-stamp",
 		        style: { left: `${s.x}px`, top: `${s.y}px` },
 		        "aria-hidden": "true",
-		        children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: s.text })
+		        children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: s.text })
 		      },
 		      s.id
 		    ))
@@ -4279,7 +18015,7 @@ window.__ModuleLoader__.load({
 		    const portraitUrl = resolveCharacterAssetUrl(characterId, art.portrait);
 		    const activeExpression = art.expressions[emotion] ?? art.expressions.idle ?? "default";
 		    const activeMotion = art.motions[emotion] ?? art.motions.idle ?? { group: "Idle", index: 0 };
-		    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+		    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
 		      "div",
 		      {
 		        ref: stageWrapRef,
@@ -4298,7 +18034,7 @@ window.__ModuleLoader__.load({
 		        onClick: handleFrameClick,
 		        children: [
 		          renderStageOverlays(),
-		          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
 		            "canvas",
 		            {
 		              ref: canvasRef,
@@ -4312,14 +18048,14 @@ window.__ModuleLoader__.load({
 		              }
 		            }
 		          ),
-		          !live2dReady && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+		          !live2dReady && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
 		            "div",
 		            {
 		              className: "p5-live2d-card",
 		              style: { position: "absolute", inset: "auto" },
 		              children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "p5-live2d-badge", children: live2dError ? "LIVE2D // \u52A0\u8F7D\u5931\u8D25" : "LIVE2D // \u6B63\u5728\u52A0\u8F7D\u6A21\u578B\u2026" }),
-		                portraitUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "p5-live2d-badge", children: live2dError ? "LIVE2D // \u52A0\u8F7D\u5931\u8D25" : "LIVE2D // \u6B63\u5728\u52A0\u8F7D\u6A21\u578B\u2026" }),
+		                portraitUrl && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
 		                  "img",
 		                  {
 		                    src: portraitUrl,
@@ -4327,19 +18063,19 @@ window.__ModuleLoader__.load({
 		                    className: "p5-live2d-thumb"
 		                  }
 		                ),
-		                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "p5-live2d-title", children: characterName }),
-		                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "p5-live2d-sub", children: codename }),
-		                /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "p5-live2d-meta", children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "p5-live2d-title", children: characterName }),
+		                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "p5-live2d-sub", children: codename }),
+		                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "p5-live2d-meta", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
 		                    "MODEL3: ",
-		                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", { children: model3Url })
+		                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("code", { children: model3Url })
 		                  ] }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
 		                    "EXP: ",
-		                    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", { children: activeExpression }),
+		                    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("code", { children: activeExpression }),
 		                    " \xB7 MOTION:",
 		                    " ",
-		                    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("code", { children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("code", { children: [
 		                      activeMotion.group,
 		                      "[",
 		                      activeMotion.index ?? 0,
@@ -4358,7 +18094,7 @@ window.__ModuleLoader__.load({
 		  const idleUrl = resolveCharacterAssetUrl(characterId, art.emotions.idle) ?? `/characters/${characterId}/art/idle.png`;
 		  const targetRel = fallbackToIdle ? art.emotions.idle : art.emotions[emotion] ?? art.emotions.idle;
 		  const spriteUrl = resolveCharacterAssetUrl(characterId, targetRel) ?? idleUrl;
-		  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+		  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
 		    "div",
 		    {
 		      ref: stageWrapRef,
@@ -4370,11 +18106,11 @@ window.__ModuleLoader__.load({
 		      onClick: handleFrameClick,
 		      children: [
 		        renderStageOverlays(),
-		        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "p5-portrait-parallax-rig", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "p5-portrait-breath-rig", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "p5-portrait-parallax-rig", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "p5-portrait-breath-rig", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
 		          "div",
 		          {
 		            className: `p5-portrait-voice-rig ${joltActive ? "is-touch-jolt" : ""}`,
-		            children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+		            children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
 		              "img",
 		              {
 		                src: spriteUrl,
@@ -4423,8 +18159,8 @@ window.__ModuleLoader__.load({
 		  };
 		  const lines = diff.replace(/\r\n/g, "\n").split("\n");
 		  if (lines[lines.length - 1] === "") lines.pop();
-		  for (let index = 0; index < lines.length; index++) {
-		    const line = lines[index];
+		  for (let index3 = 0; index3 < lines.length; index3++) {
+		    const line = lines[index3];
 		    if (line.startsWith("diff --git ")) {
 		      const target = beginFile();
 		      target.rows.push({ kind: "meta", text: line });
@@ -4436,10 +18172,10 @@ window.__ModuleLoader__.load({
 		      continue;
 		    }
 		    const current = file ?? beginFile();
-		    if (line.startsWith("--- ") && lines[index + 1]?.startsWith("+++ ") && (oldLine === void 0 || oldRemaining <= 0 && newRemaining <= 0)) {
+		    if (line.startsWith("--- ") && lines[index3 + 1]?.startsWith("+++ ") && (oldLine === void 0 || oldRemaining <= 0 && newRemaining <= 0)) {
 		      const target = current.oldPath !== void 0 && current.rows.some((row) => row.kind === "hunk") ? beginFile() : current;
 		      target.oldPath = filePath(line.slice(4));
-		      target.newPath = filePath(lines[++index].slice(4));
+		      target.newPath = filePath(lines[++index3].slice(4));
 		      oldLine = newLine = void 0;
 		      continue;
 		    }
@@ -4475,39 +18211,39 @@ window.__ModuleLoader__.load({
 		}
 		function foldDiffContext(rows) {
 		  const result = [];
-		  for (let index = 0; index < rows.length; ) {
-		    let end = index;
+		  for (let index3 = 0; index3 < rows.length; ) {
+		    let end = index3;
 		    while (end < rows.length && rows[end].kind === "context") end++;
-		    if (end - index > 8) {
-		      for (let i = index; i < index + 3; i++) result.push({ kind: "line", row: rows[i], index: i });
-		      result.push({ kind: "fold", rows: rows.slice(index + 3, end - 3), index: index + 3 });
+		    if (end - index3 > 8) {
+		      for (let i = index3; i < index3 + 3; i++) result.push({ kind: "line", row: rows[i], index: i });
+		      result.push({ kind: "fold", rows: rows.slice(index3 + 3, end - 3), index: index3 + 3 });
 		      for (let i = end - 3; i < end; i++) result.push({ kind: "line", row: rows[i], index: i });
-		      index = end;
+		      index3 = end;
 		    } else {
-		      result.push({ kind: "line", row: rows[index], index });
-		      index++;
+		      result.push({ kind: "line", row: rows[index3], index: index3 });
+		      index3++;
 		    }
 		  }
 		  return result;
 		}
 		
 		// src/stage/components/DiffViewer.tsx
-		var import_jsx_runtime2 = require("react/jsx-runtime");
+		var import_jsx_runtime3 = require("react/jsx-runtime");
 		function DiffLine({ row }) {
-		  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: `p5-diff-line p5-diff-line--${row.kind}`, "data-testid": "diff-line", children: [
-		    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "p5-diff-gutter", "data-testid": "diff-old-line", "aria-label": "\u65E7\u884C\u53F7", children: row.oldLine ?? "" }),
-		    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "p5-diff-gutter", "data-testid": "diff-new-line", "aria-label": "\u65B0\u884C\u53F7", children: row.newLine ?? "" }),
-		    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "p5-diff-sign", children: row.kind === "add" ? "+" : row.kind === "del" ? "\u2212" : " " }),
-		    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "p5-diff-code", children: row.text || "\xA0" })
+		  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `p5-diff-line p5-diff-line--${row.kind}`, "data-testid": "diff-line", children: [
+		    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "p5-diff-gutter", "data-testid": "diff-old-line", "aria-label": "\u65E7\u884C\u53F7", children: row.oldLine ?? "" }),
+		    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "p5-diff-gutter", "data-testid": "diff-new-line", "aria-label": "\u65B0\u884C\u53F7", children: row.newLine ?? "" }),
+		    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "p5-diff-sign", children: row.kind === "add" ? "+" : row.kind === "del" ? "\u2212" : " " }),
+		    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "p5-diff-code", children: row.text || "\xA0" })
 		  ] });
 		}
-		function DiffFileSection({ file, index }) {
+		function DiffFileSection({ file, index: index3 }) {
 		  const [collapsed, setCollapsed] = (0, import_react2.useState)(false);
 		  const [expanded, setExpanded] = (0, import_react2.useState)(() => /* @__PURE__ */ new Set());
 		  const rows = (0, import_react2.useMemo)(() => foldDiffContext(file.rows), [file.rows]);
-		  const path = (file.newPath === "/dev/null" ? file.oldPath : file.newPath) ?? file.oldPath ?? `\u5DEE\u5F02\u7247\u6BB5 ${index + 1}`;
-		  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { className: "p5-diff-file", "data-testid": "diff-file", children: [
-		    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+		  const path2 = (file.newPath === "/dev/null" ? file.oldPath : file.newPath) ?? file.oldPath ?? `\u5DEE\u5F02\u7247\u6BB5 ${index3 + 1}`;
+		  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "p5-diff-file", "data-testid": "diff-file", children: [
+		    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
 		      "button",
 		      {
 		        type: "button",
@@ -4516,17 +18252,17 @@ window.__ModuleLoader__.load({
 		        "aria-expanded": !collapsed,
 		        onClick: () => setCollapsed((value) => !value),
 		        children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { "aria-hidden": "true", children: collapsed ? "\u25B8" : "\u25BE" }),
-		          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { className: "p5-diff-file-path", children: path }),
-		          file.oldPath === "/dev/null" && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "\u65B0\u589E" }),
-		          file.newPath === "/dev/null" && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: "\u5220\u9664" }),
-		          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "p5-diff-file-stats", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { "aria-hidden": "true", children: collapsed ? "\u25B8" : "\u25BE" }),
+		          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { className: "p5-diff-file-path", children: path2 }),
+		          file.oldPath === "/dev/null" && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "\u65B0\u589E" }),
+		          file.newPath === "/dev/null" && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "\u5220\u9664" }),
+		          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "p5-diff-file-stats", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
 		              "+",
 		              file.added
 		            ] }),
 		            " ",
-		            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
 		              "\u2212",
 		              file.removed
 		            ] })
@@ -4534,9 +18270,9 @@ window.__ModuleLoader__.load({
 		        ]
 		      }
 		    ),
-		    !collapsed && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "p5-diff-file-body", children: [
-		      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "p5-diff-column-labels", children: "\u65E7\u884C\u53F7 / \u65B0\u884C\u53F7" }),
-		      rows.map((item) => item.kind === "line" ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(DiffLine, { row: item.row }, item.index) : expanded.has(item.index) ? item.rows.map((row, offset) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(DiffLine, { row }, item.index + offset)) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+		    !collapsed && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "p5-diff-file-body", children: [
+		      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "p5-diff-column-labels", children: "\u65E7\u884C\u53F7 / \u65B0\u884C\u53F7" }),
+		      rows.map((item) => item.kind === "line" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(DiffLine, { row: item.row }, item.index) : expanded.has(item.index) ? item.rows.map((row, offset) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(DiffLine, { row }, item.index + offset)) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
 		        "button",
 		        {
 		          type: "button",
@@ -4557,11 +18293,11 @@ window.__ModuleLoader__.load({
 		var DiffViewer = ({ diff, output }) => {
 		  const files = (0, import_react2.useMemo)(() => parseUnifiedDiff(diff ?? ""), [diff]);
 		  if (diff) {
-		    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "p5-diff-viewer p5-diff-viewer--numbered", "data-testid": "diff-viewer", children: files.map((file, index) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(DiffFileSection, { file, index }, `${diff}:${index}`)) });
+		    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "p5-diff-viewer p5-diff-viewer--numbered", "data-testid": "diff-viewer", children: files.map((file, index3) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(DiffFileSection, { file, index: index3 }, `${diff}:${index3}`)) });
 		  }
 		  if (output) {
 		    const lines = output.split("\n");
-		    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "p5-terminal-viewer", "data-testid": "terminal-viewer", children: lines.map((line, idx) => {
+		    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "p5-terminal-viewer", "data-testid": "terminal-viewer", children: lines.map((line, idx) => {
 		      let cls = "p5-term-line";
 		      if (line.includes("FAIL") || line.includes("AssertionError") || line.includes("\xD7 ") || line.includes("1 failed")) {
 		        cls += " p5-term-line--err";
@@ -4570,14 +18306,14 @@ window.__ModuleLoader__.load({
 		      } else if (line.startsWith("$ ")) {
 		        cls += " p5-term-line--cmd";
 		      }
-		      return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: cls, children: line || "\xA0" }, idx);
+		      return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: cls, children: line || "\xA0" }, idx);
 		    }) });
 		  }
-		  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "p5-terminal-viewer p5-terminal-viewer--empty", children: "[\u5DE5\u5177\u6267\u884C\u4E2D\uFF0C\u6682\u65E0\u8F93\u51FA\u5185\u5BB9 // EXECUTING...]" });
+		  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "p5-terminal-viewer p5-terminal-viewer--empty", children: "[\u5DE5\u5177\u6267\u884C\u4E2D\uFF0C\u6682\u65E0\u8F93\u51FA\u5185\u5BB9 // EXECUTING...]" });
 		};
 		
 		// src/stage/components/ArchiveModal.tsx
-		var import_jsx_runtime3 = require("react/jsx-runtime");
+		var import_jsx_runtime4 = require("react/jsx-runtime");
 		var GIT_STATUS_LABELS = {
 		  M: { label: "M \u4FEE\u6539", cls: "status-m" },
 		  A: { label: "A \u65B0\u589E", cls: "status-a" },
@@ -4679,7 +18415,7 @@ window.__ModuleLoader__.load({
 		    if (!trimmed || !gitStatus?.files.length) return;
 		    onCommitGit?.(trimmed);
 		  };
-		  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+		  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
 		    "div",
 		    {
 		      className: "p5-modal-backdrop",
@@ -4688,27 +18424,27 @@ window.__ModuleLoader__.load({
 		      role: "dialog",
 		      "aria-modal": "true",
 		      "aria-label": "\u6863\u6848\u5C42\u8BE6\u60C5",
-		      children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+		      children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
 		        "div",
 		        {
 		          className: "p5-archive-modal p5-trophy-drawer",
 		          onClick: (e) => e.stopPropagation(),
 		          children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "p5-archive-header", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "p5-archive-title-group", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "p5-archive-kicker", children: "STAGE DIFF & ARCHIVE // \u4EE3\u7801\u53D8\u66F4\u4E0E\u884C\u52A8\u6863\u6848" }),
-		                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h2", { className: "p5-archive-title", children: activeTab === "git" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_jsx_runtime3.Fragment, { children: "\u5DE5\u4F5C\u533A\u603B\u53D8\u66F4\u5BA1\u67E5 (Git Diff)" }) : card ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-archive-header", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-archive-title-group", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "p5-archive-kicker", children: "STAGE DIFF & ARCHIVE // \u4EE3\u7801\u53D8\u66F4\u4E0E\u884C\u52A8\u6863\u6848" }),
+		                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { className: "p5-archive-title", children: activeTab === "git" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: "\u5DE5\u4F5C\u533A\u603B\u53D8\u66F4\u5BA1\u67E5 (Git Diff)" }) : card ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
 		                  characterName,
 		                  " \u53D1\u52A8 ",
 		                  card.tool.toUpperCase(),
 		                  " \u25B6",
 		                  " ",
-		                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("code", { children: card.file ?? card.summary })
-		                ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_jsx_runtime3.Fragment, { children: "\u5355\u6B65\u884C\u52A8\u6863\u6848" }) })
+		                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("code", { children: card.file ?? card.summary })
+		                ] }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: "\u5355\u6B65\u884C\u52A8\u6863\u6848" }) })
 		              ] }),
-		              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "p5-archive-meta", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "p5-archive-tabs", role: "tablist", children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-archive-meta", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-archive-tabs", role: "tablist", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
 		                    "button",
 		                    {
 		                      type: "button",
@@ -4720,7 +18456,7 @@ window.__ModuleLoader__.load({
 		                      children: "\u5355\u6B65\u884C\u52A8\u6863\u6848"
 		                    }
 		                  ),
-		                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+		                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
 		                    "button",
 		                    {
 		                      type: "button",
@@ -4736,29 +18472,29 @@ window.__ModuleLoader__.load({
 		                    }
 		                  )
 		                ] }),
-		                activeTab === "step" && card?.diffStats && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "p5-diff-stat-pill", children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("strong", { className: "stat-add", children: [
+		                activeTab === "step" && card?.diffStats && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "p5-diff-stat-pill", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("strong", { className: "stat-add", children: [
 		                    "+",
 		                    card.diffStats.added
 		                  ] }),
 		                  " ",
-		                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("strong", { className: "stat-del", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("strong", { className: "stat-del", children: [
 		                    "\u2212",
 		                    card.diffStats.removed
 		                  ] })
 		                ] }),
-		                activeTab === "step" && card && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+		                activeTab === "step" && card && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
 		                  "span",
 		                  {
 		                    className: `p5-status-stamp p5-status-stamp--${card.status}`,
 		                    children: card.status === "running" ? "EXECUTING" : card.status === "success" ? "SUCCESS // \u547D\u4E2D" : "FAILED // \u5931\u8BEF"
 		                  }
 		                ),
-		                activeTab === "step" && durationMs !== null && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "p5-archive-duration", children: [
+		                activeTab === "step" && durationMs !== null && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "p5-archive-duration", children: [
 		                  durationMs,
 		                  "ms"
 		                ] }),
-		                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -4770,25 +18506,25 @@ window.__ModuleLoader__.load({
 		                )
 		              ] })
 		            ] }),
-		            activeTab === "step" ? card ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "p5-archive-subbar", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+		            activeTab === "step" ? card ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-archive-subbar", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
 		                  "RAW TOOL: ",
-		                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: card.rawName }),
+		                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: card.rawName }),
 		                  " (",
 		                  card.toolUseId,
 		                  ")"
 		                ] }),
-		                card.endSummary && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+		                card.endSummary && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
 		                  "RESULT: ",
-		                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: card.endSummary })
+		                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: card.endSummary })
 		                ] })
 		              ] }),
-		              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "p5-archive-body", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(DiffViewer, { diff: card.diff, output: card.output }) })
-		            ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "p5-archive-body", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "p5-git-empty-state", children: "\u5F53\u524D\u5C1A\u672A\u9009\u4E2D\u5355\u6B65\u5DE5\u5177\u5361\u7247\u3002\u53EF\u5728\u4E3B\u821E\u53F0\u70B9\u51FB\u4EFB\u610F\u884C\u52A8\u8BB0\u5F55\uFF0C\u6216\u5207\u6362\u5230\u4E0A\u65B9\u300C\u5DE5\u4F5C\u533A\u603B\u53D8\u66F4 (Git)\u300D\u5BA1\u67E5\u5168\u91CF\u4EE3\u7801\u6539\u52A8\u3002" }) }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "p5-archive-subbar p5-git-subbar", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "p5-git-subbar-left", children: gitStatus?.isRepo !== false ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+		              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "p5-archive-body", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(DiffViewer, { diff: card.diff, output: card.output }) })
+		            ] }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "p5-archive-body", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "p5-git-empty-state", children: "\u5F53\u524D\u5C1A\u672A\u9009\u4E2D\u5355\u6B65\u5DE5\u5177\u5361\u7247\u3002\u53EF\u5728\u4E3B\u821E\u53F0\u70B9\u51FB\u4EFB\u610F\u884C\u52A8\u8BB0\u5F55\uFF0C\u6216\u5207\u6362\u5230\u4E0A\u65B9\u300C\u5DE5\u4F5C\u533A\u603B\u53D8\u66F4 (Git)\u300D\u5BA1\u67E5\u5168\u91CF\u4EE3\u7801\u6539\u52A8\u3002" }) }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-archive-subbar p5-git-subbar", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "p5-git-subbar-left", children: gitStatus?.isRepo !== false ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
 		                    "span",
 		                    {
 		                      className: "p5-git-branch-pill",
@@ -4799,23 +18535,23 @@ window.__ModuleLoader__.load({
 		                      ]
 		                    }
 		                  ),
-		                  /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
 		                    "\u5171 ",
-		                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: gitStatus?.files.length ?? 0 }),
+		                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: gitStatus?.files.length ?? 0 }),
 		                    " \u4E2A\u53D8\u66F4\u6587\u4EF6"
 		                  ] }),
-		                  (gitTotals.added > 0 || gitTotals.removed > 0) && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "p5-diff-stat-pill", children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("strong", { className: "stat-add", children: [
+		                  (gitTotals.added > 0 || gitTotals.removed > 0) && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "p5-diff-stat-pill", children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("strong", { className: "stat-add", children: [
 		                      "+",
 		                      gitTotals.added
 		                    ] }),
 		                    " ",
-		                    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("strong", { className: "stat-del", children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("strong", { className: "stat-del", children: [
 		                      "\u2212",
 		                      gitTotals.removed
 		                    ] })
 		                  ] }),
-		                  selectedFilePath && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+		                  selectedFilePath && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
 		                    "button",
 		                    {
 		                      type: "button",
@@ -4828,8 +18564,8 @@ window.__ModuleLoader__.load({
 		                      ]
 		                    }
 		                  )
-		                ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: "\u5F53\u524D\u5DE5\u4F5C\u6587\u4EF6\u5939\u5C1A\u672A\u521D\u59CB\u5316 Git \u4ED3\u5E93" }) }),
-		                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+		                ] }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "\u5F53\u524D\u5DE5\u4F5C\u6587\u4EF6\u5939\u5C1A\u672A\u521D\u59CB\u5316 Git \u4ED3\u5E93" }) }),
+		                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -4841,33 +18577,33 @@ window.__ModuleLoader__.load({
 		                  }
 		                )
 		              ] }),
-		              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "p5-archive-body p5-git-drawer-body", children: [
-		                gitOpNotice && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-archive-body p5-git-drawer-body", children: [
+		                gitOpNotice && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
 		                  "div",
 		                  {
 		                    className: `p5-git-op-banner ${gitOpNotice.ok ? "is-ok" : "is-err"}`,
 		                    "data-testid": "git-op-notice",
 		                    role: "status",
-		                    children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+		                    children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
 		                      gitOpNotice.ok ? "\u2713" : "\u2717",
 		                      " ",
 		                      gitOpNotice.message
 		                    ] })
 		                  }
 		                ),
-		                gitStatus?.error && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "p5-git-op-banner is-err", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
+		                gitStatus?.error && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "p5-git-op-banner is-err", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
 		                  "\u63D0\u793A\uFF1A",
 		                  gitStatus.error
 		                ] }) }),
-		                gitStatus?.isRepo === false ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "p5-git-empty-state", children: "\u5F53\u524D\u5DE5\u4F5C\u76EE\u5F55\u8FD8\u4E0D\u662F Git \u4ED3\u5E93\uFF0C\u6682\u65F6\u65E0\u6CD5\u5C55\u793A\u5206\u652F\u53D8\u66F4\u3002" }) : (gitStatus?.files.length ?? 0) === 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+		                gitStatus?.isRepo === false ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "p5-git-empty-state", children: "\u5F53\u524D\u5DE5\u4F5C\u76EE\u5F55\u8FD8\u4E0D\u662F Git \u4ED3\u5E93\uFF0C\u6682\u65F6\u65E0\u6CD5\u5C55\u793A\u5206\u652F\u53D8\u66F4\u3002" }) : (gitStatus?.files.length ?? 0) === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
 		                  "div",
 		                  {
 		                    className: "p5-git-empty-state",
 		                    "data-testid": "git-clean-state",
 		                    children: "\u2605 \u5F53\u524D\u5DE5\u4F5C\u533A\u975E\u5E38\u5E72\u51C0\uFF0C\u6CA1\u6709\u672A\u63D0\u4EA4\u7684\u6587\u4EF6\u6539\u52A8\u3002"
 		                  }
-		                ) : /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+		                ) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
 		                    "div",
 		                    {
 		                      className: "p5-git-files-list",
@@ -4879,14 +18615,14 @@ window.__ModuleLoader__.load({
 		                        };
 		                        const isConfirming = confirmRevertPath === f.path;
 		                        const isFiltered = selectedFilePath === f.path;
-		                        return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+		                        return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
 		                          "div",
 		                          {
 		                            className: `p5-git-file-row ${isFiltered ? "is-selected" : ""}`,
 		                            "data-testid": `git-file-row-${idx}`,
 		                            children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `p5-git-status-tag ${meta.cls}`, children: meta.label }),
-		                              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: `p5-git-status-tag ${meta.cls}`, children: meta.label }),
+		                              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
 		                                "button",
 		                                {
 		                                  type: "button",
@@ -4895,22 +18631,22 @@ window.__ModuleLoader__.load({
 		                                    (prev) => prev === f.path ? null : f.path
 		                                  ),
 		                                  title: "\u70B9\u51FB\u7B5B\u9009\u6B64\u6587\u4EF6\u7684 Diff",
-		                                  children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("code", { children: f.path })
+		                                  children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("code", { children: f.path })
 		                                }
 		                              ),
-		                              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "p5-git-file-nums", children: [
-		                                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("strong", { className: "stat-add", children: [
+		                              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "p5-git-file-nums", children: [
+		                                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("strong", { className: "stat-add", children: [
 		                                  "+",
 		                                  f.added
 		                                ] }),
 		                                " ",
-		                                /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("strong", { className: "stat-del", children: [
+		                                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("strong", { className: "stat-del", children: [
 		                                  "\u2212",
 		                                  f.removed
 		                                ] })
 		                              ] }),
-		                              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "p5-git-revert-group", children: isConfirming ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
-		                                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "p5-git-revert-group", children: isConfirming ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+		                                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
 		                                  "button",
 		                                  {
 		                                    type: "button",
@@ -4923,7 +18659,7 @@ window.__ModuleLoader__.load({
 		                                    children: "\u786E\u8BA4\u64A4\u56DE\uFF1F"
 		                                  }
 		                                ),
-		                                /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+		                                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
 		                                  "button",
 		                                  {
 		                                    type: "button",
@@ -4932,7 +18668,7 @@ window.__ModuleLoader__.load({
 		                                    children: "\u53D6\u6D88"
 		                                  }
 		                                )
-		                              ] }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+		                              ] }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
 		                                "button",
 		                                {
 		                                  type: "button",
@@ -4949,17 +18685,17 @@ window.__ModuleLoader__.load({
 		                      })
 		                    }
 		                  ),
-		                  displayedGitDiff ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(DiffViewer, { diff: displayedGitDiff }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "p5-git-empty-state", children: "\u6682\u65E0\u53EF\u89C6\u5316\u6587\u672C Diff\uFF08\u53EF\u80FD\u4EC5\u5305\u542B\u672A\u8DDF\u8E2A\u6216\u4E8C\u8FDB\u5236\u6587\u4EF6\uFF09\u3002" })
+		                  displayedGitDiff ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(DiffViewer, { diff: displayedGitDiff }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "p5-git-empty-state", children: "\u6682\u65E0\u53EF\u89C6\u5316\u6587\u672C Diff\uFF08\u53EF\u80FD\u4EC5\u5305\u542B\u672A\u8DDF\u8E2A\u6216\u4E8C\u8FDB\u5236\u6587\u4EF6\uFF09\u3002" })
 		                ] })
 		              ] }),
-		              /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
+		              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
 		                "form",
 		                {
 		                  className: "p5-git-commit-bar",
 		                  "data-testid": "git-commit-bar",
 		                  onSubmit: handleCommitSubmit,
 		                  children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+		                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
 		                      "input",
 		                      {
 		                        type: "text",
@@ -4971,7 +18707,7 @@ window.__ModuleLoader__.load({
 		                        disabled: gitStatus?.isRepo === false || (gitStatus?.files.length ?? 0) === 0
 		                      }
 		                    ),
-		                    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+		                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
 		                      "button",
 		                      {
 		                        type: "submit",
@@ -4994,7 +18730,7 @@ window.__ModuleLoader__.load({
 		
 		// src/stage/components/PermissionModal.tsx
 		var import_react4 = require("react");
-		var import_jsx_runtime4 = require("react/jsx-runtime");
+		var import_jsx_runtime5 = require("react/jsx-runtime");
 		var PermissionModal = ({
 		  permission,
 		  selectedChoice,
@@ -5016,7 +18752,7 @@ window.__ModuleLoader__.load({
 		  }, [permission?.requestId]);
 		  if (!permission) return null;
 		  const eyePortraitSrc = portraitUrl || `/characters/${characterId}/art/portrait.png`;
-		  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+		  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
 		    "div",
 		    {
 		      className: "p5-permission-backdrop",
@@ -5024,11 +18760,11 @@ window.__ModuleLoader__.load({
 		      role: "dialog",
 		      "aria-modal": "true",
 		      "aria-label": "\u6743\u9650\u5BA1\u6279\u9009\u62E9\u80A2",
-		      children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-permission-cutin", children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-holdup-banner", "data-testid": "permission-holdup-banner", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "p5-holdup-speedlines", "aria-hidden": "true" }),
-		          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-holdup-eye-strip", "aria-hidden": "true", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+		      children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-permission-cutin", children: [
+		        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-holdup-banner", "data-testid": "permission-holdup-banner", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "p5-holdup-speedlines", "aria-hidden": "true" }),
+		          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-holdup-eye-strip", "aria-hidden": "true", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
 		              "img",
 		              {
 		                src: eyePortraitSrc,
@@ -5036,32 +18772,32 @@ window.__ModuleLoader__.load({
 		                className: "p5-holdup-eye-img"
 		              }
 		            ),
-		            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "p5-holdup-eye-gradient" })
+		            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "p5-holdup-eye-gradient" })
 		          ] }),
-		          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-holdup-badge-cluster", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-holdup-kicker", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("em", { children: "ACTION CHECK" }),
+		          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-holdup-badge-cluster", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-holdup-kicker", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("em", { children: "ACTION CHECK" }),
 		              " // \u6743\u9650\u51B3\u65AD"
 		            ] }),
-		            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "p5-permission-kbd-hint", children: "\u952E\u76D8 [\u2190 / \u2192] \u5207\u6362 \xB7 [ENTER] \u51B3\u65AD" })
+		            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "p5-permission-kbd-hint", children: "\u952E\u76D8 [\u2190 / \u2192] \u5207\u6362 \xB7 [ENTER] \u51B3\u65AD" })
 		          ] })
 		        ] }),
-		        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-permission-main", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-permission-header", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "p5-permission-tool-badge", children: [
+		        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-permission-main", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-permission-header", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "p5-permission-tool-badge", children: [
 		              permission.tool.toUpperCase(),
 		              " \xB7 ",
 		              permission.rawName
 		            ] }),
-		            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("h2", { className: "p5-permission-title", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("h2", { className: "p5-permission-title", children: [
 		              characterName,
 		              " \u8BF7\u6C42\u6267\u884C\u7EC8\u7AEF\u6307\u4EE4\uFF1A",
 		              permission.summary
 		            ] })
 		          ] }),
-		          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-permission-detail-box", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "p5-permission-detail-label", children: "COMMAND DETAIL // \u5F85\u6267\u884C\u547D\u4EE4\u5168\u6587\uFF08\u539F\u6837\u5C55\u793A\uFF09" }),
-		            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-permission-detail-box", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "p5-permission-detail-label", children: "COMMAND DETAIL // \u5F85\u6267\u884C\u547D\u4EE4\u5168\u6587\uFF08\u539F\u6837\u5C55\u793A\uFF09" }),
+		            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
 		              "pre",
 		              {
 		                className: "p5-permission-detail-code",
@@ -5070,8 +18806,8 @@ window.__ModuleLoader__.load({
 		              }
 		            )
 		          ] }),
-		          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-permission-choices", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+		          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-permission-choices", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
 		              "button",
 		              {
 		                type: "button",
@@ -5083,16 +18819,16 @@ window.__ModuleLoader__.load({
 		                },
 		                onClick: () => onConfirm(true),
 		                children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "p5-choice-arrow", children: selectedChoice === "allow" ? "\u25B6" : " " }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-choice-text-wrap", children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "p5-choice-en", children: "APPROVE // \u6279\u51C6\u653E\u884C\uFF01" }),
-		                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "p5-choice-zh", children: "\u5141\u8BB8\u6267\u884C" })
+		                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "p5-choice-arrow", children: selectedChoice === "allow" ? "\u25B6" : " " }),
+		                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-choice-text-wrap", children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "p5-choice-en", children: "APPROVE // \u6279\u51C6\u653E\u884C\uFF01" }),
+		                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "p5-choice-zh", children: "\u5141\u8BB8\u6267\u884C" })
 		                  ] }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "p5-choice-sub", children: "\u653E\u884C\u672C\u6B21\u64CD\u4F5C\u5E76\u7EE7\u7EED\u63A8\u8FDB" })
+		                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "p5-choice-sub", children: "\u653E\u884C\u672C\u6B21\u64CD\u4F5C\u5E76\u7EE7\u7EED\u63A8\u8FDB" })
 		                ]
 		              }
 		            ),
-		            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+		            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
 		              "button",
 		              {
 		                type: "button",
@@ -5104,12 +18840,12 @@ window.__ModuleLoader__.load({
 		                },
 		                onClick: () => onConfirm(false),
 		                children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "p5-choice-arrow", children: selectedChoice === "reject" ? "\u25B6" : " " }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "p5-choice-text-wrap", children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "p5-choice-en", children: "INTERCEPT // \u62E6\u622A\u6682\u7F13" }),
-		                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "p5-choice-zh", children: "\u62D2\u7EDD\u6267\u884C" })
+		                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "p5-choice-arrow", children: selectedChoice === "reject" ? "\u25B6" : " " }),
+		                  /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-choice-text-wrap", children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "p5-choice-en", children: "INTERCEPT // \u62E6\u622A\u6682\u7F13" }),
+		                    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "p5-choice-zh", children: "\u62D2\u7EDD\u6267\u884C" })
 		                  ] }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "p5-choice-sub", children: "\u62E6\u622A\u8BE5\u547D\u4EE4\u5E76\u4EA4\u56DE\u4F60\u5904\u7406" })
+		                  /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "p5-choice-sub", children: "\u62E6\u622A\u8BE5\u547D\u4EE4\u5E76\u4EA4\u56DE\u4F60\u5904\u7406" })
 		                ]
 		              }
 		            )
@@ -5122,7 +18858,7 @@ window.__ModuleLoader__.load({
 		
 		// src/stage/components/BacklogModal.tsx
 		var import_react5 = require("react");
-		var import_jsx_runtime5 = require("react/jsx-runtime");
+		var import_jsx_runtime6 = require("react/jsx-runtime");
 		function createEntry(ev, id, characterName, skills) {
 		  const base = { id, at: ev.at };
 		  switch (ev.type) {
@@ -5231,7 +18967,7 @@ window.__ModuleLoader__.load({
 		  const visible = entries.filter((entry) => (!filter || entry.type === filter) && (!needle || `${entry.badge}
 		${entry.text}
 		${entry.detail ?? ""}`.toLocaleLowerCase().includes(needle)));
-		  const matchCount = needle ? visible.reduce((count, entry) => count + [entry.badge, entry.text, entry.detail ?? ""].reduce((sum, text) => sum + text.toLocaleLowerCase().split(needle).length - 1, 0), 0) : 0;
+		  const matchCount = needle ? visible.reduce((count, entry) => count + [entry.badge, entry.text, entry.detail ?? ""].reduce((sum, text7) => sum + text7.toLocaleLowerCase().split(needle).length - 1, 0), 0) : 0;
 		  const selectedMatch = matchCount ? activeMatch % matchCount : 0;
 		  (0, import_react5.useEffect)(() => {
 		    if (!open) {
@@ -5241,34 +18977,34 @@ window.__ModuleLoader__.load({
 		    }
 		  }, [open]);
 		  (0, import_react5.useEffect)(() => {
-		    const list = listRef.current;
-		    const active = list?.querySelector('[data-active-match="true"]');
-		    if (list && active) {
-		      const top = active.getBoundingClientRect().top - list.getBoundingClientRect().top;
-		      list.scrollTop += top - list.clientHeight / 2;
+		    const list4 = listRef.current;
+		    const active = list4?.querySelector('[data-active-match="true"]');
+		    if (list4 && active) {
+		      const top = active.getBoundingClientRect().top - list4.getBoundingClientRect().top;
+		      list4.scrollTop += top - list4.clientHeight / 2;
 		    }
 		  }, [selectedMatch, needle, filter, open]);
 		  if (!open) return null;
 		  let matchIndex = 0;
-		  const highlight = (text) => {
-		    if (!needle) return text;
+		  const highlight = (text7) => {
+		    if (!needle) return text7;
 		    const parts = [];
-		    let start = 0;
-		    let found = text.toLocaleLowerCase().indexOf(needle);
+		    let start2 = 0;
+		    let found = text7.toLocaleLowerCase().indexOf(needle);
 		    while (found !== -1) {
-		      parts.push(text.slice(start, found));
-		      const index = matchIndex++;
-		      parts.push(/* @__PURE__ */ (0, import_jsx_runtime5.jsx)("mark", { "data-active-match": index === selectedMatch, children: text.slice(found, found + needle.length) }, found));
-		      start = found + needle.length;
-		      found = text.toLocaleLowerCase().indexOf(needle, start);
+		      parts.push(text7.slice(start2, found));
+		      const index3 = matchIndex++;
+		      parts.push(/* @__PURE__ */ (0, import_jsx_runtime6.jsx)("mark", { "data-active-match": index3 === selectedMatch, children: text7.slice(found, found + needle.length) }, found));
+		      start2 = found + needle.length;
+		      found = text7.toLocaleLowerCase().indexOf(needle, start2);
 		    }
-		    parts.push(text.slice(start));
+		    parts.push(text7.slice(start2));
 		    return parts;
 		  };
 		  const jump = (direction) => {
 		    if (matchCount) setActiveMatch((selectedMatch + direction + matchCount) % matchCount);
 		  };
-		  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+		  return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
 		    "div",
 		    {
 		      className: "p5-modal-backdrop",
@@ -5277,17 +19013,17 @@ window.__ModuleLoader__.load({
 		      role: "dialog",
 		      "aria-modal": "true",
 		      "aria-label": "Backlog \u5BF9\u8BDD\u4E0E\u884C\u52A8\u56DE\u770B",
-		      children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-backlog-modal p5-backlog-searchable", onClick: (e) => e.stopPropagation(), children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-archive-header", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-archive-title-group", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "p5-archive-kicker", children: "STAGE BACKLOG // \u6F14\u51FA\u56DE\u770B\u8BB0\u5F55" }),
-		            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: "p5-archive-title", children: "\u5BF9\u8BDD\u4E0E\u884C\u52A8 \xB7 \u6309\u65F6\u95F4\u987A\u5E8F\u56DE\u770B" })
+		      children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "p5-backlog-modal p5-backlog-searchable", onClick: (e) => e.stopPropagation(), children: [
+		        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "p5-archive-header", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "p5-archive-title-group", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "p5-archive-kicker", children: "STAGE BACKLOG // \u6F14\u51FA\u56DE\u770B\u8BB0\u5F55" }),
+		            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "p5-archive-title", children: "\u5BF9\u8BDD\u4E0E\u884C\u52A8 \xB7 \u6309\u65F6\u95F4\u987A\u5E8F\u56DE\u770B" })
 		          ] }),
-		          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "p5-close-btn", onClick: onClose, "data-testid": "backlog-close-btn", children: "[L / ESC] \u5173\u95ED" })
+		          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "p5-close-btn", onClick: onClose, "data-testid": "backlog-close-btn", children: "[L / ESC] \u5173\u95ED" })
 		        ] }),
-		        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-backlog-toolbar", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-backlog-search-row", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "p5-backlog-toolbar", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "p5-backlog-search-row", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
 		              "input",
 		              {
 		                type: "search",
@@ -5309,15 +19045,15 @@ window.__ModuleLoader__.load({
 		                }
 		              }
 		            ),
-		            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "p5-backlog-count", "data-testid": "backlog-count", "aria-live": "polite", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "p5-backlog-count", "data-testid": "backlog-count", "aria-live": "polite", children: [
 		              visible.length,
 		              " / ",
 		              entries.length
 		            ] }),
-		            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", "data-testid": "backlog-prev-match", disabled: !matchCount, "aria-label": "\u4E0A\u4E00\u4E2A\u5339\u914D", onClick: () => jump(-1), children: "\u2191" }),
-		            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", "data-testid": "backlog-next-match", disabled: !matchCount, "aria-label": "\u4E0B\u4E00\u4E2A\u5339\u914D", onClick: () => jump(1), children: "\u2193" })
+		            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", "data-testid": "backlog-prev-match", disabled: !matchCount, "aria-label": "\u4E0A\u4E00\u4E2A\u5339\u914D", onClick: () => jump(-1), children: "\u2191" }),
+		            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", "data-testid": "backlog-next-match", disabled: !matchCount, "aria-label": "\u4E0B\u4E00\u4E2A\u5339\u914D", onClick: () => jump(1), children: "\u2193" })
 		          ] }),
-		          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "p5-backlog-filters", "aria-label": "\u8BB0\u5F55\u7C7B\u578B", children: [null, ...ENTRY_TYPES.filter((type) => entries.some((entry) => entry.type === type))].map((type) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "p5-backlog-filters", "aria-label": "\u8BB0\u5F55\u7C7B\u578B", children: [null, ...ENTRY_TYPES.filter((type) => entries.some((entry) => entry.type === type))].map((type) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
 		            "button",
 		            {
 		              type: "button",
@@ -5331,9 +19067,9 @@ window.__ModuleLoader__.load({
 		            },
 		            type ?? "all"
 		          )) }),
-		          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "p5-backlog-search-hint", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { className: "p5-backlog-search-hint", children: [
 		            "Enter \u4E0B\u4E00\u5904 \xB7 Shift+Enter \u4E0A\u4E00\u5904",
-		            needle && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { "data-testid": "backlog-match-position", children: [
+		            needle && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { "data-testid": "backlog-match-position", children: [
 		              " \xB7 ",
 		              matchCount ? selectedMatch + 1 : 0,
 		              " / ",
@@ -5342,14 +19078,14 @@ window.__ModuleLoader__.load({
 		            ] })
 		          ] })
 		        ] }),
-		        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-backlog-list", ref: listRef, "data-testid": "backlog-list", children: [
-		          visible.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "p5-backlog-empty", "data-testid": "backlog-empty", children: entries.length ? "\u6CA1\u6709\u5339\u914D\u7684\u8BB0\u5F55\uFF0C\u8BD5\u8BD5\u5176\u4ED6\u5173\u952E\u8BCD\u6216\u7C7B\u578B\u3002" : "\u8FD8\u6CA1\u6709\u56DE\u770B\u8BB0\u5F55\uFF0C\u53D1\u9001\u4E00\u6761\u6307\u4EE4\u540E\u518D\u6765\u770B\u770B\u3002" }),
-		          visible.map((entry) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: `p5-backlog-item p5-backlog-item--${entry.style}`, "data-testid": "backlog-entry", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "p5-backlog-badge", children: highlight(entry.badge) }),
-		            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "p5-backlog-content", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: entry.type === "\u539F\u6587" ? "p5-backlog-mono" : "p5-backlog-text", children: highlight(entry.text) }),
-		              entry.detail && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "p5-backlog-subtext", children: highlight(entry.detail) }),
-		              entry.toolUseId && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "p5-backlog-list", ref: listRef, "data-testid": "backlog-list", children: [
+		          visible.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "p5-backlog-empty", "data-testid": "backlog-empty", children: entries.length ? "\u6CA1\u6709\u5339\u914D\u7684\u8BB0\u5F55\uFF0C\u8BD5\u8BD5\u5176\u4ED6\u5173\u952E\u8BCD\u6216\u7C7B\u578B\u3002" : "\u8FD8\u6CA1\u6709\u56DE\u770B\u8BB0\u5F55\uFF0C\u53D1\u9001\u4E00\u6761\u6307\u4EE4\u540E\u518D\u6765\u770B\u770B\u3002" }),
+		          visible.map((entry) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: `p5-backlog-item p5-backlog-item--${entry.style}`, "data-testid": "backlog-entry", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "p5-backlog-badge", children: highlight(entry.badge) }),
+		            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "p5-backlog-content", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: entry.type === "\u539F\u6587" ? "p5-backlog-mono" : "p5-backlog-text", children: highlight(entry.text) }),
+		              entry.detail && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "p5-backlog-subtext", children: highlight(entry.detail) }),
+		              entry.toolUseId && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
 		                "button",
 		                {
 		                  type: "button",
@@ -5363,7 +19099,7 @@ window.__ModuleLoader__.load({
 		                }
 		              )
 		            ] }),
-		            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("time", { className: "p5-backlog-time", children: new Date(entry.at).toLocaleTimeString("zh-CN", { hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" }) })
+		            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("time", { className: "p5-backlog-time", children: new Date(entry.at).toLocaleTimeString("zh-CN", { hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" }) })
 		          ] }, entry.id))
 		        ] })
 		      ] })
@@ -5374,7 +19110,7 @@ window.__ModuleLoader__.load({
 		// src/stage/components/SessionListModal.tsx
 		var import_react6 = require("react");
 		var import_react_dom = require("react-dom");
-		var import_jsx_runtime6 = require("react/jsx-runtime");
+		var import_jsx_runtime7 = require("react/jsx-runtime");
 		function relativeTime(at) {
 		  if (!at) return "\u65F6\u95F4\u672A\u77E5";
 		  const minutes = Math.max(0, Math.floor((Date.now() - at) / 6e4));
@@ -5383,21 +19119,21 @@ window.__ModuleLoader__.load({
 		  if (minutes < 1440) return `${Math.floor(minutes / 60)} \u5C0F\u65F6\u524D`;
 		  return `${Math.floor(minutes / 1440)} \u5929\u524D`;
 		}
-		function folderName(cwd) {
-		  return cwd?.replace(/[\\/]+$/, "").split(/[\\/]/).pop() || "\u672A\u9009\u6587\u4EF6\u5939";
+		function folderName(cwd2) {
+		  return cwd2?.replace(/[\\/]+$/, "").split(/[\\/]/).pop() || "\u672A\u9009\u6587\u4EF6\u5939";
 		}
 		var SessionListModal = ({ source, turnActive, onClose }) => {
-		  const [list, setList] = (0, import_react6.useState)({ status: "idle", sessions: [] });
+		  const [list4, setList] = (0, import_react6.useState)({ status: "idle", sessions: [] });
 		  const [query, setQuery] = (0, import_react6.useState)("");
 		  const [selectedId, setSelectedId] = (0, import_react6.useState)();
 		  const dialogRef = (0, import_react6.useRef)(null);
 		  const rowsRef = (0, import_react6.useRef)(null);
 		  const searchRef = (0, import_react6.useRef)(null);
-		  const sessions = (0, import_react6.useMemo)(() => list.sessions.filter(
+		  const sessions = (0, import_react6.useMemo)(() => list4.sessions.filter(
 		    (session) => [session.title, session.model, folderName(session.cwd)].join(" ").toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())
-		  ).sort((a, b) => (b.updatedAt ?? b.createdAt ?? 0) - (a.updatedAt ?? a.createdAt ?? 0)), [list.sessions, query]);
+		  ).sort((a, b) => (b.updatedAt ?? b.createdAt ?? 0) - (a.updatedAt ?? a.createdAt ?? 0)), [list4.sessions, query]);
 		  const selected = sessions.find((session) => session.sessionId === selectedId) ?? sessions[0];
-		  const busy = list.status === "loading";
+		  const busy = list4.status === "loading";
 		  (0, import_react6.useEffect)(() => {
 		    const previousFocus = document.activeElement;
 		    const unsubscribe = source.subscribeSessions(setList);
@@ -5427,8 +19163,8 @@ window.__ModuleLoader__.load({
 		      }
 		      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
 		        event.preventDefault();
-		        const index = sessions.findIndex((session) => session.sessionId === selected?.sessionId);
-		        const next = sessions[Math.max(0, Math.min(sessions.length - 1, index + (event.key === "ArrowDown" ? 1 : -1)))];
+		        const index3 = sessions.findIndex((session) => session.sessionId === selected?.sessionId);
+		        const next = sessions[Math.max(0, Math.min(sessions.length - 1, index3 + (event.key === "ArrowDown" ? 1 : -1)))];
 		        if (next) setSelectedId(next.sessionId);
 		      }
 		      if (event.key === "Enter" && (event.target === searchRef.current || event.target === dialogRef.current || event.target.dataset.testid === "session-row")) {
@@ -5455,60 +19191,60 @@ window.__ModuleLoader__.load({
 		    return () => window.removeEventListener("keydown", handleKey, true);
 		  }, [sessions, selected, source, turnActive, busy, onClose]);
 		  return (0, import_react_dom.createPortal)(
-		    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "p5-modal-backdrop p5-session-backdrop", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "p5-session-modal", ref: dialogRef, role: "dialog", "aria-modal": "true", "aria-labelledby": "session-list-title", "data-testid": "session-list-modal", onClick: (event) => event.stopPropagation(), tabIndex: -1, children: [
-		      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("header", { className: "p5-archive-header", children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "p5-archive-kicker", children: "POND SESSIONS // \u9C7C\u5858\u822A\u8FF9" }),
-		          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "p5-archive-title", id: "session-list-title", children: "\u4F1A\u8BDD\u5217\u8868" })
+		    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "p5-modal-backdrop p5-session-backdrop", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p5-session-modal", ref: dialogRef, role: "dialog", "aria-modal": "true", "aria-labelledby": "session-list-title", "data-testid": "session-list-modal", onClick: (event) => event.stopPropagation(), tabIndex: -1, children: [
+		      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("header", { className: "p5-archive-header", children: [
+		        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "p5-archive-kicker", children: "POND SESSIONS // \u9C7C\u5858\u822A\u8FF9" }),
+		          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { className: "p5-archive-title", id: "session-list-title", children: "\u4F1A\u8BDD\u5217\u8868" })
 		        ] }),
-		        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "p5-close-btn", "data-testid": "session-list-close", onClick: onClose, children: "ESC // \u5173\u95ED" })
+		        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "p5-close-btn", "data-testid": "session-list-close", onClick: onClose, children: "ESC // \u5173\u95ED" })
 		      ] }),
-		      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "p5-session-toolbar", children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { ref: searchRef, type: "search", "aria-label": "\u641C\u7D22\u4F1A\u8BDD", placeholder: "\u641C\u7D22\u6807\u9898\u3001\u6A21\u578B\u3001\u6587\u4EF6\u5939\u2026", "data-testid": "session-search", value: query, onChange: (event) => {
+		      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p5-session-toolbar", children: [
+		        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { ref: searchRef, type: "search", "aria-label": "\u641C\u7D22\u4F1A\u8BDD", placeholder: "\u641C\u7D22\u6807\u9898\u3001\u6A21\u578B\u3001\u6587\u4EF6\u5939\u2026", "data-testid": "session-search", value: query, onChange: (event) => {
 		          setQuery(event.target.value);
 		          setSelectedId(void 0);
 		        } }),
-		        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", "data-testid": "session-refresh", disabled: busy, onClick: () => source.listSessions(), children: "\u5237\u65B0" }),
-		        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "p5-session-primary", "data-testid": "session-new", disabled: turnActive || busy, onClick: () => {
+		        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", "data-testid": "session-refresh", disabled: busy, onClick: () => source.listSessions(), children: "\u5237\u65B0" }),
+		        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "p5-session-primary", "data-testid": "session-new", disabled: turnActive || busy, onClick: () => {
 		          source.newSession();
 		          onClose();
 		        }, children: "\uFF0B \u65B0\u4F1A\u8BDD" })
 		      ] }),
-		      source.mode === "demo" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "p5-session-note", children: "\u6F14\u793A\u4F1A\u8BDD \xB7 \u7EE7\u7EED\u4F1A\u8BDD\u5C06\u91CD\u7F6E\u6F14\u793A\u5267\u672C\uFF0C\u53EF\u5173\u95ED\u9762\u677F\u540E\u53D1\u9001\u6307\u4EE4\u3002" }),
-		      turnActive && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "p5-session-note", role: "status", children: "\u5F53\u524D\u56DE\u5408\u8FDB\u884C\u4E2D\uFF0C\u8BF7\u5148\u7ED3\u675F\u6216\u558A\u505C\uFF0C\u518D\u5207\u6362\u4F1A\u8BDD\u3002" }),
-		      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "p5-session-results", ref: rowsRef, "aria-label": "\u5386\u53F2\u4F1A\u8BDD", "aria-busy": busy, children: [
-		        busy && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "p5-session-state", role: "status", "data-testid": "session-loading", children: "\u6B63\u5728\u6253\u635E\u4F1A\u8BDD\u8BB0\u5F55\u2026" }),
-		        (list.status === "error" || list.status === "unsupported") && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "p5-session-state", role: "status", "data-testid": "session-error", children: list.error }),
-		        !busy && list.status === "ready" && sessions.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "p5-session-state", "data-testid": "session-empty", children: query ? "\u6CA1\u6709\u5339\u914D\u7684\u4F1A\u8BDD\uFF0C\u8BD5\u8BD5\u5176\u4ED6\u5173\u952E\u8BCD\u3002" : "\u8FD8\u6CA1\u6709\u4F1A\u8BDD\uFF0C\u4ECE\u300C\u65B0\u4F1A\u8BDD\u300D\u5F00\u59CB\u4E00\u6BB5\u822A\u8FF9\u3002" }),
-		        !busy && sessions.map((session, index) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "p5-session-row", "data-testid": "session-row", "data-session-id": session.sessionId, "aria-pressed": selected?.sessionId === session.sessionId, onClick: () => setSelectedId(session.sessionId), children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "p5-session-number", children: String(index + 1).padStart(2, "0") }),
-		          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "p5-session-details", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "p5-session-title", children: [
+		      source.mode === "demo" && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "p5-session-note", children: "\u6F14\u793A\u4F1A\u8BDD \xB7 \u7EE7\u7EED\u4F1A\u8BDD\u5C06\u91CD\u7F6E\u6F14\u793A\u5267\u672C\uFF0C\u53EF\u5173\u95ED\u9762\u677F\u540E\u53D1\u9001\u6307\u4EE4\u3002" }),
+		      turnActive && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "p5-session-note", role: "status", children: "\u5F53\u524D\u56DE\u5408\u8FDB\u884C\u4E2D\uFF0C\u8BF7\u5148\u7ED3\u675F\u6216\u558A\u505C\uFF0C\u518D\u5207\u6362\u4F1A\u8BDD\u3002" }),
+		      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "p5-session-results", ref: rowsRef, "aria-label": "\u5386\u53F2\u4F1A\u8BDD", "aria-busy": busy, children: [
+		        busy && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "p5-session-state", role: "status", "data-testid": "session-loading", children: "\u6B63\u5728\u6253\u635E\u4F1A\u8BDD\u8BB0\u5F55\u2026" }),
+		        (list4.status === "error" || list4.status === "unsupported") && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "p5-session-state", role: "status", "data-testid": "session-error", children: list4.error }),
+		        !busy && list4.status === "ready" && sessions.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "p5-session-state", "data-testid": "session-empty", children: query ? "\u6CA1\u6709\u5339\u914D\u7684\u4F1A\u8BDD\uFF0C\u8BD5\u8BD5\u5176\u4ED6\u5173\u952E\u8BCD\u3002" : "\u8FD8\u6CA1\u6709\u4F1A\u8BDD\uFF0C\u4ECE\u300C\u65B0\u4F1A\u8BDD\u300D\u5F00\u59CB\u4E00\u6BB5\u822A\u8FF9\u3002" }),
+		        !busy && sessions.map((session, index3) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "p5-session-row", "data-testid": "session-row", "data-session-id": session.sessionId, "aria-pressed": selected?.sessionId === session.sessionId, onClick: () => setSelectedId(session.sessionId), children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "p5-session-number", children: String(index3 + 1).padStart(2, "0") }),
+		          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "p5-session-details", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "p5-session-title", children: [
 		              session.title || "\u672A\u547D\u540D\u4F1A\u8BDD",
 		              " ",
-		              session.current && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "p5-session-current", "data-testid": "session-current", children: "\u5F53\u524D" })
+		              session.current && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "p5-session-current", "data-testid": "session-current", children: "\u5F53\u524D" })
 		            ] }),
-		            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "p5-session-meta", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: session.model || "\u6A21\u578B\u672A\u77E5" }),
-		              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: folderName(session.cwd) }),
-		              /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "p5-session-meta", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: session.model || "\u6A21\u578B\u672A\u77E5" }),
+		              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: folderName(session.cwd) }),
+		              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
 		                session.turnCount ?? "\u2014",
 		                " \u8F6E"
 		              ] })
 		            ] })
 		          ] }),
-		          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("time", { className: "p5-session-time", dateTime: session.updatedAt ? new Date(session.updatedAt).toISOString() : void 0, children: relativeTime(session.updatedAt ?? session.createdAt) })
+		          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("time", { className: "p5-session-time", dateTime: session.updatedAt ? new Date(session.updatedAt).toISOString() : void 0, children: relativeTime(session.updatedAt ?? session.createdAt) })
 		        ] }, session.sessionId))
 		      ] }),
-		      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("footer", { className: "p5-session-footer", children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { children: [
+		      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("footer", { className: "p5-session-footer", children: [
+		        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
 		          "\u2191 \u2193 \u9009\u62E9 \xB7 Enter \u7EE7\u7EED",
-		          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "p5-session-count", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "p5-session-count", children: [
 		            sessions.length,
 		            " \u4E2A\u4F1A\u8BDD"
 		          ] })
 		        ] }),
-		        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "p5-session-primary", "data-testid": "session-resume", disabled: !selected || turnActive || busy, onClick: () => {
+		        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "p5-session-primary", "data-testid": "session-resume", disabled: !selected || turnActive || busy, onClick: () => {
 		          if (selected) {
 		            source.resumeSession(selected.sessionId);
 		            onClose();
@@ -5535,16 +19271,16 @@ window.__ModuleLoader__.load({
 		    window.addEventListener("keydown", handleKey);
 		    return () => window.removeEventListener("keydown", handleKey);
 		  }, []);
-		  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-		    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "p5-session-hud-btn", "data-testid": "session-list-open", title: "H \xB7 \u67E5\u770B\u4E0E\u5207\u6362\u5386\u53F2\u4F1A\u8BDD", onClick: () => setOpen(true), children: "H // \u4F1A\u8BDD" }),
-		    open && sourceRef.current && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(SessionListModal, { source: sourceRef.current, turnActive, onClose: () => setOpen(false) })
+		  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+		    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "p5-session-hud-btn", "data-testid": "session-list-open", title: "H \xB7 \u67E5\u770B\u4E0E\u5207\u6362\u5386\u53F2\u4F1A\u8BDD", onClick: () => setOpen(true), children: "H // \u4F1A\u8BDD" }),
+		    open && sourceRef.current && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SessionListModal, { source: sourceRef.current, turnActive, onClose: () => setOpen(false) })
 		  ] });
 		};
 		
 		// src/stage/components/ShortcutHelp.tsx
 		var import_react7 = require("react");
 		var import_react_dom2 = require("react-dom");
-		var import_jsx_runtime7 = require("react/jsx-runtime");
+		var import_jsx_runtime8 = require("react/jsx-runtime");
 		function isTypingTarget(target) {
 		  return target instanceof HTMLElement && Boolean(target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]'));
 		}
@@ -5571,10 +19307,10 @@ window.__ModuleLoader__.load({
 		  const closeRef = (0, import_react7.useRef)(null);
 		  (0, import_react7.useEffect)(() => {
 		    if (!open) return;
-		    const previous = document.activeElement;
+		    const previous3 = document.activeElement;
 		    closeRef.current?.focus();
 		    return () => {
-		      if (previous?.isConnected) previous.focus();
+		      if (previous3?.isConnected) previous3.focus();
 		    };
 		  }, [open]);
 		  (0, import_react7.useEffect)(() => {
@@ -5606,8 +19342,8 @@ window.__ModuleLoader__.load({
 		    window.addEventListener("keydown", onKeyDown, true);
 		    return () => window.removeEventListener("keydown", onKeyDown, true);
 		  }, [open, onOpenArchive, archiveAvailable]);
-		  return (0, import_react_dom2.createPortal)(/* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-		    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+		  return (0, import_react_dom2.createPortal)(/* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
+		    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
 		      "button",
 		      {
 		        type: "button",
@@ -5618,7 +19354,7 @@ window.__ModuleLoader__.load({
 		        children: "? \u5FEB\u6377\u952E"
 		      }
 		    ),
-		    open && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+		    open && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
 		      "div",
 		      {
 		        className: "p5-modal-backdrop p5-shortcut-backdrop",
@@ -5627,20 +19363,20 @@ window.__ModuleLoader__.load({
 		        "aria-modal": "true",
 		        "aria-label": "\u5FEB\u6377\u952E\u5E2E\u52A9",
 		        onClick: () => setOpen(false),
-		        children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "p5-shortcut-panel", onClick: (event) => event.stopPropagation(), children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("header", { children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "KEYBOARD // \u64CD\u4F5C\u901F\u67E5" }),
-		              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { children: "\u9C7C\u5858\u5FEB\u6377\u952E" })
+		        children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { className: "p5-shortcut-panel", onClick: (event) => event.stopPropagation(), children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("header", { children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: "KEYBOARD // \u64CD\u4F5C\u901F\u67E5" }),
+		              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h2", { children: "\u9C7C\u5858\u5FEB\u6377\u952E" })
 		            ] }),
-		            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "p5-close-btn", ref: closeRef, "data-testid": "shortcut-help-close", onClick: () => setOpen(false), children: "Esc \u5173\u95ED" })
+		            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "p5-close-btn", ref: closeRef, "data-testid": "shortcut-help-close", onClick: () => setOpen(false), children: "Esc \u5173\u95ED" })
 		          ] }),
-		          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: "\u8F93\u5165\u6587\u5B57\u65F6\u4E0D\u89E6\u53D1\u821E\u53F0\u5FEB\u6377\u952E\u3002\u641C\u7D22\u6846\u4E0E\u6307\u4EE4\u6846\u4FDD\u7559\u5404\u81EA\u7684 Enter \u64CD\u4F5C\u3002" }),
-		          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("dl", { children: SHORTCUTS.map(([key, action, scope]) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("dt", { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("kbd", { children: key }) }),
-		            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("dd", { children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "\u8F93\u5165\u6587\u5B57\u65F6\u4E0D\u89E6\u53D1\u821E\u53F0\u5FEB\u6377\u952E\u3002\u641C\u7D22\u6846\u4E0E\u6307\u4EE4\u6846\u4FDD\u7559\u5404\u81EA\u7684 Enter \u64CD\u4F5C\u3002" }),
+		          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("dl", { children: SHORTCUTS.map(([key, action, scope]) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("dt", { children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("kbd", { children: key }) }),
+		            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("dd", { children: [
 		              action,
-		              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: scope })
+		              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("small", { children: scope })
 		            ] })
 		          ] }, `${key}-${scope}`)) })
 		        ] })
@@ -5650,7 +19386,7 @@ window.__ModuleLoader__.load({
 		}
 		
 		// src/stage/components/EngineeringView.tsx
-		var import_jsx_runtime8 = require("react/jsx-runtime");
+		var import_jsx_runtime9 = require("react/jsx-runtime");
 		var EngineeringView = ({
 		  events,
 		  modelName,
@@ -5668,33 +19404,33 @@ window.__ModuleLoader__.load({
 		  onReplayScript
 		}) => {
 		  const resolvedIsDemo = isDemo ?? (typeof window !== "undefined" && (new URLSearchParams(window.location.search).get("demo") === "1" || new URLSearchParams(window.location.search).get("demo") === "true"));
-		  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "eng-view-root", "data-testid": "engineering-view", children: [
-		    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ShortcutHelp, { showTrigger: true }),
-		    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("header", { className: "eng-view-header", children: [
-		      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "eng-view-header-left", children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "eng-badge-mode", children: "ENGINEERING VIEW // \u6734\u7D20\u5DE5\u7A0B\u89C6\u56FE" }),
-		        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "eng-meta-item", children: [
+		  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "eng-view-root", "data-testid": "engineering-view", children: [
+		    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ShortcutHelp, { showTrigger: true }),
+		    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("header", { className: "eng-view-header", children: [
+		      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "eng-view-header-left", children: [
+		        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "eng-badge-mode", children: "ENGINEERING VIEW // \u6734\u7D20\u5DE5\u7A0B\u89C6\u56FE" }),
+		        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "eng-meta-item", children: [
 		          "MODEL: ",
-		          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: modelName })
+		          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: modelName })
 		        ] }),
-		        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "eng-meta-item", children: [
+		        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "eng-meta-item", children: [
 		          "STATUS: ",
-		          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: hudStatusLabel })
+		          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: hudStatusLabel })
 		        ] }),
-		        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "eng-meta-item", children: [
+		        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "eng-meta-item", children: [
 		          "ELAPSED: ",
-		          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("strong", { children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("strong", { children: [
 		            turnDurationSec,
 		            "s"
 		          ] })
 		        ] }),
-		        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "eng-meta-item", children: [
+		        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "eng-meta-item", children: [
 		          "EVENTS: ",
-		          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: events.length })
+		          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: events.length })
 		        ] })
 		      ] }),
-		      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "eng-view-header-right", children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+		      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "eng-view-header-right", children: [
+		        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
 		          "button",
 		          {
 		            type: "button",
@@ -5703,7 +19439,7 @@ window.__ModuleLoader__.load({
 		            children: resolvedIsDemo ? "\u21BB \u91CD\u64AD\u5267\u672C" : "\uFF0B \u65B0\u5EFA\u4F1A\u8BDD"
 		          }
 		        ),
-		        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
 		          "button",
 		          {
 		            type: "button",
@@ -5715,36 +19451,36 @@ window.__ModuleLoader__.load({
 		        )
 		      ] })
 		    ] }),
-		    steers.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "eng-steer-bar", children: steers.map((st) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "eng-steer-item", children: [
-		      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "eng-steer-tag", children: { queued: "\u6B63\u5728\u63D0\u4EA4", submitted: "\u5DF2\u63D0\u4EA4\uFF0C\u7B49\u5F85\u6267\u884C", acked: "\u5DF2\u8FDB\u5165\u6267\u884C\u4E0A\u4E0B\u6587", failed: "\u63D0\u4EA4\u5931\u8D25" }[st.status] }),
-		      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { children: [
+		    steers.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "eng-steer-bar", children: steers.map((st) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "eng-steer-item", children: [
+		      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "eng-steer-tag", children: { queued: "\u6B63\u5728\u63D0\u4EA4", submitted: "\u5DF2\u63D0\u4EA4\uFF0C\u7B49\u5F85\u6267\u884C", acked: "\u5DF2\u8FDB\u5165\u6267\u884C\u4E0A\u4E0B\u6587", failed: "\u63D0\u4EA4\u5931\u8D25" }[st.status] }),
+		      /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { children: [
 		        "\u63D2\u8BDD\uFF1A",
 		        st.text,
 		        st.error ? `\uFF08${st.error}\uFF09` : ""
 		      ] })
 		    ] }, st.id)) }),
-		    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("main", { className: "eng-timeline", "data-testid": "engineering-timeline", children: events.map((ev, idx) => {
+		    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("main", { className: "eng-timeline", "data-testid": "engineering-timeline", children: events.map((ev, idx) => {
 		      const ts = new Date(ev.at).toLocaleTimeString("zh-CN", {
 		        hour12: false,
 		        hour: "2-digit",
 		        minute: "2-digit",
 		        second: "2-digit"
 		      });
-		      return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
+		      return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
 		        "div",
 		        {
 		          className: `eng-event-row eng-event-row--${ev.type}`,
 		          children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "eng-event-meta", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "eng-event-idx", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "eng-event-meta", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "eng-event-idx", children: [
 		                "#",
 		                idx + 1
 		              ] }),
-		              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "eng-event-time", children: ts }),
-		              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: `eng-event-type type-${ev.type}`, children: ev.type })
+		              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "eng-event-time", children: ts }),
+		              /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: `eng-event-type type-${ev.type}`, children: ev.type })
 		            ] }),
-		            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "eng-event-body", children: [
-		              ev.type === "session_started" && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("code", { children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "eng-event-body", children: [
+		              ev.type === "session_started" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("code", { children: [
 		                "sessionId=",
 		                ev.sessionId,
 		                ' model="',
@@ -5753,9 +19489,9 @@ window.__ModuleLoader__.load({
 		                ev.cwd,
 		                '"'
 		              ] }),
-		              ev.type === "user_message" && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "eng-user-text", children: ev.text }),
-		              ev.type === "character_line" && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "eng-char-text", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "eng-emotion-tag", children: [
+		              ev.type === "user_message" && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "eng-user-text", children: ev.text }),
+		              ev.type === "character_line" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "eng-char-text", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "eng-emotion-tag", children: [
 		                  "[",
 		                  ev.emotion,
 		                  "]"
@@ -5763,8 +19499,8 @@ window.__ModuleLoader__.load({
 		                " ",
 		                ev.text
 		              ] }),
-		              ev.type === "sub_navigator_line" && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "eng-char-text", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "eng-emotion-tag", children: [
+		              ev.type === "sub_navigator_line" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "eng-char-text", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "eng-emotion-tag", children: [
 		                  "[NAVI:",
 		                  ev.characterId,
 		                  "/",
@@ -5774,8 +19510,8 @@ window.__ModuleLoader__.load({
 		                " ",
 		                ev.text
 		              ] }),
-		              ev.type === "baton_pass" && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("strong", { children: [
+		              ev.type === "baton_pass" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("strong", { children: [
 		                  "[BATON PASS] ",
 		                  ev.fromCharacterId,
 		                  " \u2794 ",
@@ -5785,8 +19521,8 @@ window.__ModuleLoader__.load({
 		                "\u2014 ",
 		                ev.summary
 		              ] }),
-		              ev.type === "context_compacted" && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: "[COMPACTED]" }),
+		              ev.type === "context_compacted" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "[COMPACTED]" }),
 		                " turns=",
 		                ev.turnsCompacted,
 		                ", freed=",
@@ -5794,20 +19530,20 @@ window.__ModuleLoader__.load({
 		                " tokens \u2014 ",
 		                ev.summary
 		              ] }),
-		              ev.type === "thinking" && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "eng-mono-muted", children: "Agent thinking... (reasoning in progress)" }),
-		              ev.type === "worker_text" && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
+		              ev.type === "thinking" && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "eng-mono-muted", children: "Agent thinking... (reasoning in progress)" }),
+		              ev.type === "worker_text" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
 		                "div",
 		                {
 		                  className: "eng-worker-text",
 		                  "data-testid": "eng-worker-text",
 		                  children: [
-		                    ev.final && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "eng-final-tag", children: "[FINAL ANSWER] " }),
+		                    ev.final && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "eng-final-tag", children: "[FINAL ANSWER] " }),
 		                    ev.text
 		                  ]
 		                }
 		              ),
-		              ev.type === "tool_start" && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "eng-tool-start", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("strong", { children: [
+		              ev.type === "tool_start" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "eng-tool-start", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("strong", { children: [
 		                  "[",
 		                  ev.tool.toUpperCase(),
 		                  " / ",
@@ -5817,16 +19553,16 @@ window.__ModuleLoader__.load({
 		                " ",
 		                ev.summary,
 		                " ",
-		                ev.file && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("code", { className: "eng-file-tag", children: ev.file }),
-		                /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "eng-mono-id", children: [
+		                ev.file && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("code", { className: "eng-file-tag", children: ev.file }),
+		                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "eng-mono-id", children: [
 		                  " (",
 		                  ev.toolUseId,
 		                  ")"
 		                ] })
 		              ] }),
-		              ev.type === "tool_end" && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "eng-tool-end", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "eng-tool-end-header", children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+		              ev.type === "tool_end" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "eng-tool-end", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "eng-tool-end-header", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
 		                    "span",
 		                    {
 		                      className: ev.ok ? "eng-status-ok" : "eng-status-fail",
@@ -5834,18 +19570,18 @@ window.__ModuleLoader__.load({
 		                    }
 		                  ),
 		                  " ",
-		                  /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: ev.summary }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "eng-mono-id", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { children: ev.summary }),
+		                  /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "eng-mono-id", children: [
 		                    " (",
 		                    ev.toolUseId,
 		                    ")"
 		                  ] })
 		                ] }),
-		                (ev.diff || ev.output) && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "eng-inline-artifact", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(DiffViewer, { diff: ev.diff, output: ev.output }) })
+		                (ev.diff || ev.output) && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "eng-inline-artifact", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(DiffViewer, { diff: ev.diff, output: ev.output }) })
 		              ] }),
-		              ev.type === "permission_request" && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "eng-perm-box", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("strong", { children: [
+		              ev.type === "permission_request" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "eng-perm-box", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("strong", { children: [
 		                    "PERMISSION REQUEST [",
 		                    ev.tool,
 		                    " / ",
@@ -5856,9 +19592,9 @@ window.__ModuleLoader__.load({
 		                  "\u2014 ",
 		                  ev.summary
 		                ] }),
-		                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("pre", { className: "eng-perm-detail", children: ev.detail }),
-		                pendingPermission?.requestId === ev.requestId && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "eng-perm-actions", children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("pre", { className: "eng-perm-detail", children: ev.detail }),
+		                pendingPermission?.requestId === ev.requestId && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "eng-perm-actions", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
 		                    "button",
 		                    {
 		                      type: "button",
@@ -5867,7 +19603,7 @@ window.__ModuleLoader__.load({
 		                      children: "\u5141\u8BB8 (Allow)"
 		                    }
 		                  ),
-		                  /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+		                  /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
 		                    "button",
 		                    {
 		                      type: "button",
@@ -5878,36 +19614,36 @@ window.__ModuleLoader__.load({
 		                  )
 		                ] })
 		              ] }),
-		              ev.type === "permission_resolved" && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+		              ev.type === "permission_resolved" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
 		                "Permission ",
-		                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("code", { children: ev.requestId }),
+		                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("code", { children: ev.requestId }),
 		                " resolved:",
 		                " ",
-		                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: ev.allowed ? "ALLOWED (\u5141\u8BB8)" : "REJECTED (\u62D2\u7EDD)" })
+		                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: ev.allowed ? "ALLOWED (\u5141\u8BB8)" : "REJECTED (\u62D2\u7EDD)" })
 		              ] }),
-		              ev.type === "steer_queued" && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: "[\u5DF2\u4F20\u8FBE\uFF0C\u5F85\u63A5\u6536]" }),
+		              ev.type === "steer_queued" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "[\u5DF2\u4F20\u8FBE\uFF0C\u5F85\u63A5\u6536]" }),
 		                " \u63D2\u8BDD\u5185\u5BB9\uFF1A",
 		                ev.text,
 		                " ",
-		                /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "eng-mono-id", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "eng-mono-id", children: [
 		                  "(",
 		                  ev.id,
 		                  ")"
 		                ] })
 		              ] }),
-		              ev.type === "steer_acked" && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: "[\u5DF2\u63A5\u6536]" }),
+		              ev.type === "steer_acked" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "[\u5DF2\u63A5\u6536]" }),
 		                " Worker \u5DF2\u786E\u8BA4\u63A5\u6536\u63D2\u8BDD",
 		                " ",
-		                /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "eng-mono-id", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "eng-mono-id", children: [
 		                  "(",
 		                  ev.id,
 		                  ")"
 		                ] })
 		              ] }),
-		              ev.type === "turn_done" && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "eng-turn-done", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: ev.ok ? "TURN DONE (OK)" : "TURN FAILED" }),
+		              ev.type === "turn_done" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "eng-turn-done", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: ev.ok ? "TURN DONE (OK)" : "TURN FAILED" }),
 		                " \u2014",
 		                " ",
 		                ev.summary,
@@ -5917,7 +19653,7 @@ window.__ModuleLoader__.load({
 		                ev.costUsd?.toFixed(3),
 		                ")"
 		              ] }),
-		              ev.type === "error" && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "eng-status-fail", children: [
+		              ev.type === "error" && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "eng-status-fail", children: [
 		                "ERROR: ",
 		                ev.message
 		              ] })
@@ -5927,8 +19663,8 @@ window.__ModuleLoader__.load({
 		        `${ev.at}_${idx}`
 		      );
 		    }) }),
-		    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("form", { className: "eng-input-bar", onSubmit: onSubmitInput, children: [
-		      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+		    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("form", { className: "eng-input-bar", onSubmit: onSubmitInput, children: [
+		      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
 		        "input",
 		        {
 		          type: "text",
@@ -5938,7 +19674,7 @@ window.__ModuleLoader__.load({
 		          className: "eng-input"
 		        }
 		      ),
-		      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "submit", className: "eng-btn eng-btn--primary", children: turnActive ? "\u53D1\u9001\u63D2\u8BDD (Steer)" : "\u53D1\u9001\u6307\u4EE4 (Start)" })
+		      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "submit", className: "eng-btn eng-btn--primary", children: turnActive ? "\u53D1\u9001\u63D2\u8BDD (Steer)" : "\u53D1\u9001\u6307\u4EE4 (Start)" })
 		    ] })
 		  ] });
 		};
@@ -6077,7 +19813,7 @@ window.__ModuleLoader__.load({
 		}
 		
 		// src/stage/components/settings/ModelPicker.tsx
-		var import_jsx_runtime9 = require("react/jsx-runtime");
+		var import_jsx_runtime10 = require("react/jsx-runtime");
 		var ModelPicker = ({
 		  target,
 		  label,
@@ -6104,19 +19840,19 @@ window.__ModuleLoader__.load({
 		    onDraftChange(trimmed);
 		    onApplyModel(trimmed);
 		  };
-		  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
+		  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
 		    "div",
 		    {
 		      className: "p5-form-group p5-model-picker",
 		      "data-testid": `${target}-model-picker`,
 		      children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p5-form-label-row", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("label", { className: "p5-form-label", htmlFor: `${target}-model-input`, children: [
+		        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "p5-form-label-row", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("label", { className: "p5-form-label", htmlFor: `${target}-model-input`, children: [
 		            label,
 		            "\uFF1A",
-		            /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("code", { "data-testid": `${target}-current-model-val`, children: currentModel })
+		            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("code", { "data-testid": `${target}-current-model-val`, children: currentModel })
 		          ] }),
-		          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
 		            "button",
 		            {
 		              type: "button",
@@ -6128,8 +19864,8 @@ window.__ModuleLoader__.load({
 		            }
 		          )
 		        ] }),
-		        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "p5-input-inline-row", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "p5-input-inline-row", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
 		            "input",
 		            {
 		              id: `${target}-model-input`,
@@ -6148,7 +19884,7 @@ window.__ModuleLoader__.load({
 		              autoComplete: "off"
 		            }
 		          ),
-		          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
 		            "button",
 		            {
 		              type: "button",
@@ -6159,7 +19895,7 @@ window.__ModuleLoader__.load({
 		            }
 		          )
 		        ] }),
-		        safeModels.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+		        safeModels.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
 		          "div",
 		          {
 		            className: "p5-model-select-chips",
@@ -6168,7 +19904,7 @@ window.__ModuleLoader__.load({
 		            "aria-label": "\u53EF\u9009\u6A21\u578B\u5217\u8868",
 		            children: filteredModels.map((m) => {
 		              const isSelected = currentModel === m;
-		              return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
+		              return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
 		                "button",
 		                {
 		                  type: "button",
@@ -6192,7 +19928,7 @@ window.__ModuleLoader__.load({
 		};
 		
 		// src/stage/components/settings/ConnectionTestResult.tsx
-		var import_jsx_runtime10 = require("react/jsx-runtime");
+		var import_jsx_runtime11 = require("react/jsx-runtime");
 		var ConnectionTestResult = ({
 		  target,
 		  state
@@ -6200,14 +19936,14 @@ window.__ModuleLoader__.load({
 		  if (!state || !state.message) return null;
 		  const isOk = Boolean(state.ok);
 		  if (isOk) {
-		    return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+		    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
 		      "div",
 		      {
 		        className: "p5-conn-card p5-conn-card--ok",
 		        "data-testid": `${target}-conn-result`,
 		        role: "status",
-		        children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "p5-conn-card-head", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+		        children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-conn-card-head", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
 		            "span",
 		            {
 		              className: "p5-conn-badge p5-conn-badge--ok",
@@ -6215,7 +19951,7 @@ window.__ModuleLoader__.load({
 		              children: "\u2713 \u8FDE\u63A5\u6B63\u5E38"
 		            }
 		          ),
-		          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
 		            "strong",
 		            {
 		              className: "p5-conn-card-title",
@@ -6223,7 +19959,7 @@ window.__ModuleLoader__.load({
 		              children: state.message
 		            }
 		          ),
-		          state.latencyMs !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+		          state.latencyMs !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
 		            "span",
 		            {
 		              className: "p5-conn-latency",
@@ -6239,15 +19975,15 @@ window.__ModuleLoader__.load({
 		    );
 		  }
 		  const diagnosis = mapConnectionFailure(state.message, target);
-		  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+		  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
 		    "div",
 		    {
 		      className: "p5-conn-card p5-conn-card--fail",
 		      "data-testid": `${target}-conn-result`,
 		      role: "alert",
 		      children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "p5-conn-card-head", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-conn-card-head", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
 		            "span",
 		            {
 		              className: "p5-conn-badge p5-conn-badge--fail",
@@ -6255,7 +19991,7 @@ window.__ModuleLoader__.load({
 		              children: "\u2717 \u8FDE\u63A5\u672A\u901A\u8FC7"
 		            }
 		          ),
-		          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
 		            "strong",
 		            {
 		              className: "p5-conn-card-title",
@@ -6264,26 +20000,26 @@ window.__ModuleLoader__.load({
 		            }
 		          )
 		        ] }),
-		        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "p5-conn-card-body", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+		        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-conn-card-body", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
 		            "div",
 		            {
 		              className: "p5-conn-diag-row",
 		              "data-testid": `${target}-conn-explanation`,
 		              children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "p5-conn-diag-label", children: "\u539F\u56E0" }),
-		                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "p5-conn-diag-text", children: diagnosis.explanation })
+		                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-conn-diag-label", children: "\u539F\u56E0" }),
+		                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-conn-diag-text", children: diagnosis.explanation })
 		              ]
 		            }
 		          ),
-		          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+		          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
 		            "div",
 		            {
 		              className: "p5-conn-diag-row p5-conn-diag-row--step",
 		              "data-testid": `${target}-conn-next-step`,
 		              children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "p5-conn-diag-label p5-conn-diag-label--step", children: "\u89E3\u51B3\u65B9\u6CD5" }),
-		                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "p5-conn-diag-text", children: diagnosis.nextStep })
+		                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-conn-diag-label p5-conn-diag-label--step", children: "\u89E3\u51B3\u65B9\u6CD5" }),
+		                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-conn-diag-text", children: diagnosis.nextStep })
 		              ]
 		            }
 		          )
@@ -6294,7 +20030,7 @@ window.__ModuleLoader__.load({
 		};
 		
 		// src/stage/components/SystemMenuModal.tsx
-		var import_jsx_runtime11 = require("react/jsx-runtime");
+		var import_jsx_runtime12 = require("react/jsx-runtime");
 		var DEFAULT_MODEL_LIST = {
 		  models: [],
 		  loading: false
@@ -6476,7 +20212,7 @@ window.__ModuleLoader__.load({
 		    settings.worker.adapter
 		  ]);
 		  if (!open) return null;
-		  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		    "div",
 		    {
 		      className: "p5-system-backdrop",
@@ -6485,11 +20221,11 @@ window.__ModuleLoader__.load({
 		      "aria-modal": "true",
 		      "aria-label": "\u8BBE\u7F6E",
 		      onClick: onClose,
-		      children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-system-shell", onClick: (e) => e.stopPropagation(), children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("header", { className: "p5-system-header", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-system-title-group", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h2", { className: "p5-system-title", children: "\u8BBE\u7F6E" }) }),
-		          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-system-header-right", children: [
-		            settingsSyncedAt && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		      children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-system-shell", onClick: (e) => e.stopPropagation(), children: [
+		        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("header", { className: "p5-system-header", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-system-title-group", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h2", { className: "p5-system-title", children: "\u8BBE\u7F6E" }) }),
+		          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-system-header-right", children: [
+		            settingsSyncedAt && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		              "span",
 		              {
 		                className: "p5-system-sync-pill",
@@ -6497,7 +20233,7 @@ window.__ModuleLoader__.load({
 		                children: "\u2713 \u5DF2\u4FDD\u5B58"
 		              }
 		            ),
-		            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		              "button",
 		              {
 		                type: "button",
@@ -6509,35 +20245,35 @@ window.__ModuleLoader__.load({
 		            )
 		          ] })
 		        ] }),
-		        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-system-body", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("nav", { className: "p5-system-nav", "aria-label": "\u8BBE\u7F6E\u5206\u7C7B", children: TABS.filter((t) => !embeddedInDsh || t.id !== "voice").map((t) => {
+		        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-system-body", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("nav", { className: "p5-system-nav", "aria-label": "\u8BBE\u7F6E\u5206\u7C7B", children: TABS.filter((t) => !embeddedInDsh || t.id !== "voice").map((t) => {
 		            const isActive = activeTab === t.id;
-		            return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		            return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		              "button",
 		              {
 		                type: "button",
 		                "data-testid": `system-tab-${t.id}`,
 		                className: `p5-system-tab-btn ${isActive ? "is-active" : ""}`,
 		                onClick: () => onSelectTab(t.id),
-		                children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-system-tab-zh", children: t.zh })
+		                children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-system-tab-zh", children: t.zh })
 		              },
 		              t.id
 		            );
 		          }) }),
-		          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-system-content", "data-testid": "system-content-pane", children: [
-		            activeTab === "characters" && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-system-content", "data-testid": "system-content-pane", children: [
+		            activeTab === "characters" && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		              "div",
 		              {
 		                className: "p5-sys-panel",
 		                "data-testid": "system-panel-characters",
 		                children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-sys-panel-head", children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "\u89D2\u8272\u4E0E\u72EC\u7ACB\u5927\u8111" }),
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "\u6BCF\u4F4D\u89D2\u8272\u62E5\u6709\u300C\u72EC\u7ACB\u5927\u8111\u4E0E\u4E13\u5C5E\u623F\u95F4\u300D\uFF1A\u5355\u72EC\u8BB0\u4F4F\u5404\u81EA\u7684\u6A21\u578B\u4E0E\u5BF9\u8BDD\u5386\u53F2\uFF0C\u5207\u6362\u89D2\u8272\u4E0D\u4E32\u8BB0\u5FC6\u3002" }),
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { type: "button", className: "p5-apply-btn", disabled: safeWorkerModels.loading, onClick: () => onListModels("worker"), children: "\u5237\u65B0\u53EF\u7528\u6A21\u578B" }),
-		                    safeWorkerModels.error && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { role: "alert", children: safeWorkerModels.error })
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-sys-panel-head", children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: "\u89D2\u8272\u4E0E\u72EC\u7ACB\u5927\u8111" }),
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: "\u6BCF\u4F4D\u89D2\u8272\u62E5\u6709\u300C\u72EC\u7ACB\u5927\u8111\u4E0E\u4E13\u5C5E\u623F\u95F4\u300D\uFF1A\u5355\u72EC\u8BB0\u4F4F\u5404\u81EA\u7684\u6A21\u578B\u4E0E\u5BF9\u8BDD\u5386\u53F2\uFF0C\u5207\u6362\u89D2\u8272\u4E0D\u4E32\u8BB0\u5FC6\u3002" }),
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "p5-apply-btn", disabled: safeWorkerModels.loading, onClick: () => onListModels("worker"), children: "\u5237\u65B0\u53EF\u7528\u6A21\u578B" }),
+		                    safeWorkerModels.error && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { role: "alert", children: safeWorkerModels.error })
 		                  ] }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-char-grid", children: characters.map((ch) => {
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-char-grid", children: characters.map((ch) => {
 		                    const pack = getCachedCharacterPack(ch.id);
 		                    const isCurrent = settings.activeCharacterId === ch.id;
 		                    const shortName = ch.name.split("\uFF08")[0];
@@ -6554,7 +20290,7 @@ window.__ModuleLoader__.load({
 		                    if (brainModel && !pillCandidates.includes(brainModel)) {
 		                      pillCandidates.unshift(brainModel);
 		                    }
-		                    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		                    return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		                      "div",
 		                      {
 		                        "data-testid": `char-card-${ch.id}`,
@@ -6566,20 +20302,20 @@ window.__ModuleLoader__.load({
 		                          onSwitchCharacter(ch.id);
 		                        },
 		                        children: [
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-char-card-top", children: [
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-char-card-avatar-wrap", children: ch.portraitUrl ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-char-card-top", children: [
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-char-card-avatar-wrap", children: ch.portraitUrl ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                              "img",
 		                              {
 		                                src: ch.portraitUrl,
 		                                alt: shortName,
 		                                className: "p5-char-card-avatar"
 		                              }
-		                            ) : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-char-card-avatar-fallback", children: shortName.slice(0, 2) }) }),
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-char-card-titles", children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-char-card-name-row", children: [
-		                                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h4", { className: "p5-char-card-name", children: shortName }),
-		                                roleMeta && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-char-specialty-pill", children: roleMeta.specialtyTag }),
-		                                hasActiveRoom && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                            ) : /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-char-card-avatar-fallback", children: shortName.slice(0, 2) }) }),
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-char-card-titles", children: [
+		                              /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-char-card-name-row", children: [
+		                                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h4", { className: "p5-char-card-name", children: shortName }),
+		                                roleMeta && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-char-specialty-pill", children: roleMeta.specialtyTag }),
+		                                hasActiveRoom && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                                  "span",
 		                                  {
 		                                    className: "p5-char-room-active-badge",
@@ -6588,9 +20324,9 @@ window.__ModuleLoader__.load({
 		                                  }
 		                                )
 		                              ] }),
-		                              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-char-card-tagline", children: pack.tagline })
+		                              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-char-card-tagline", children: pack.tagline })
 		                            ] }),
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                              "span",
 		                              {
 		                                className: `p5-char-card-status ${isCurrent ? "is-current" : ""}`,
@@ -6598,13 +20334,13 @@ window.__ModuleLoader__.load({
 		                              }
 		                            )
 		                          ] }),
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		                            "div",
 		                            {
 		                              className: "p5-char-card-model-bar",
 		                              onClick: (e) => e.stopPropagation(),
 		                              children: [
-		                                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                                  "span",
 		                                  {
 		                                    className: "p5-field-tag p5-brain-room-label",
@@ -6612,7 +20348,7 @@ window.__ModuleLoader__.load({
 		                                    children: "\u72EC\u7ACB\u5927\u8111\u4E0E\u4E13\u5C5E\u623F\u95F4\uFF1A"
 		                                  }
 		                                ),
-		                                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-model-pills", children: embeddedInDsh ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-model-pills", children: embeddedInDsh ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                                  "select",
 		                                  {
 		                                    className: "p5-form-input",
@@ -6620,14 +20356,14 @@ window.__ModuleLoader__.load({
 		                                    "data-testid": `char-brain-select-${ch.id}`,
 		                                    value: brainModel,
 		                                    onChange: (event) => onUpdateSettings({ characterBrains: { [ch.id]: { model: event.target.value } } }),
-		                                    children: pillCandidates.map((model) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("option", { value: model, disabled: !safeWorkerModels.models.includes(model), children: [
+		                                    children: pillCandidates.map((model) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("option", { value: model, disabled: !safeWorkerModels.models.includes(model), children: [
 		                                      model,
 		                                      safeWorkerModels.models.includes(model) ? "" : "\uFF08\u5F53\u524D\u914D\u7F6E\uFF0C\u76EE\u5F55\u4E2D\u4E0D\u53EF\u7528\uFF09"
 		                                    ] }, model))
 		                                  }
 		                                ) : pillCandidates.slice(0, 5).map((m) => {
 		                                  const isSelectedModel = brainModel === m;
-		                                  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                                  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                                    "button",
 		                                    {
 		                                      type: "button",
@@ -6656,22 +20392,22 @@ window.__ModuleLoader__.load({
 		                ]
 		              }
 		            ),
-		            activeTab === "presets" && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		            activeTab === "presets" && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		              "div",
 		              {
 		                className: "p5-sys-panel",
 		                "data-testid": "system-panel-presets",
 		                children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-sys-panel-head", children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "Agent \u5DE5\u4F5C\u9884\u8BBE\u6A21\u5F0F" }),
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "p5-preset-lead", children: "\u9009\u62E9\u89D2\u8272\u8C03\u7528\u5DE5\u5177\u4E0E\u63A8\u8FDB\u4EFB\u52A1\u7684\u65B9\u5F0F\u3002\u65E5\u5E38\u5F00\u53D1\u63A8\u8350\u300C\u6807\u51C6\u6A21\u5F0F\u300D\uFF0C\u6279\u91CF\u6570\u636E\u5904\u7406\u9009\u300CPTC \u6A21\u5F0F\u300D\uFF0C\u6269\u5C55\u65B0\u5DE5\u5177\u4E0E\u81EA\u5B9A\u4E49\u6A21\u5F0F\u9009\u300C\u521B\u9020\u6A21\u5F0F\u300D\u3002" })
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-sys-panel-head", children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: "Agent \u5DE5\u4F5C\u9884\u8BBE\u6A21\u5F0F" }),
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "p5-preset-lead", children: "\u9009\u62E9\u89D2\u8272\u8C03\u7528\u5DE5\u5177\u4E0E\u63A8\u8FDB\u4EFB\u52A1\u7684\u65B9\u5F0F\u3002\u65E5\u5E38\u5F00\u53D1\u63A8\u8350\u300C\u6807\u51C6\u6A21\u5F0F\u300D\uFF0C\u6279\u91CF\u6570\u636E\u5904\u7406\u9009\u300CPTC \u6A21\u5F0F\u300D\uFF0C\u6269\u5C55\u65B0\u5DE5\u5177\u4E0E\u81EA\u5B9A\u4E49\u6A21\u5F0F\u9009\u300C\u521B\u9020\u6A21\u5F0F\u300D\u3002" })
 		                  ] }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-preset-section-label", children: "\u5185\u7F6E\u9884\u8BBE\u6A21\u5F0F" }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-preset-grid", children: BUILTIN_AGENT_PRESETS.map((preset, idx) => {
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-preset-section-label", children: "\u5185\u7F6E\u9884\u8BBE\u6A21\u5F0F" }),
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-preset-grid", children: BUILTIN_AGENT_PRESETS.map((preset, idx) => {
 		                    const currentPreset = settings.worker.agentPreset || "standard";
 		                    const isActive = currentPreset === preset.id;
 		                    const openDrawer = presetGuideOpen[preset.id] ?? null;
-		                    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		                    return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		                      "div",
 		                      {
 		                        "data-testid": `preset-card-${preset.id}`,
@@ -6680,35 +20416,35 @@ window.__ModuleLoader__.load({
 		                          worker: { agentPreset: preset.id }
 		                        }),
 		                        children: [
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-preset-card-head", children: [
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-preset-title-group", children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-preset-name", children: preset.name }),
-		                              isActive ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-preset-badge is-default", children: "\u2605 \u65B0\u4EFB\u52A1\u9ED8\u8BA4" }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-preset-badge", children: preset.badge })
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-preset-card-head", children: [
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-preset-title-group", children: [
+		                              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-preset-name", children: preset.name }),
+		                              isActive ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-preset-badge is-default", children: "\u2605 \u65B0\u4EFB\u52A1\u9ED8\u8BA4" }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-preset-badge", children: preset.badge })
 		                            ] }),
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("code", { className: "p5-preset-code", children: preset.id })
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("code", { className: "p5-preset-code", children: preset.id })
 		                          ] }),
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "p5-preset-desc", children: preset.description }),
-		                          openDrawer && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "p5-preset-desc", children: preset.description }),
+		                          openDrawer && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		                            "div",
 		                            {
 		                              className: "p5-preset-drawer",
 		                              onClick: (e) => e.stopPropagation(),
 		                              children: [
-		                                openDrawer === "details" && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: preset.modeDetails }),
-		                                openDrawer === "usage" && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: preset.howToUse }),
-		                                openDrawer === "source" && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("pre", { className: "p5-preset-source-pre", children: presetSourceCache[preset.id] || `# preset: ${preset.id}
+		                                openDrawer === "details" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: preset.modeDetails }),
+		                                openDrawer === "usage" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: preset.howToUse }),
+		                                openDrawer === "source" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("pre", { className: "p5-preset-source-pre", children: presetSourceCache[preset.id] || `# preset: ${preset.id}
 		${preset.modeDetails}` })
 		                              ]
 		                            }
 		                          ),
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		                            "div",
 		                            {
 		                              className: "p5-preset-footer",
 		                              onClick: (e) => e.stopPropagation(),
 		                              children: [
-		                                /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-preset-links", children: [
-		                                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                                /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-preset-links", children: [
+		                                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                                    "button",
 		                                    {
 		                                      type: "button",
@@ -6720,7 +20456,7 @@ window.__ModuleLoader__.load({
 		                                      children: "\u6A21\u5F0F\u8BF4\u660E"
 		                                    }
 		                                  ),
-		                                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                                    "button",
 		                                    {
 		                                      type: "button",
@@ -6733,8 +20469,8 @@ window.__ModuleLoader__.load({
 		                                    }
 		                                  )
 		                                ] }),
-		                                /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-preset-actions", children: [
-		                                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                                /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-preset-actions", children: [
+		                                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                                    "button",
 		                                    {
 		                                      type: "button",
@@ -6761,7 +20497,7 @@ window.__ModuleLoader__.load({
 		                                      children: "\u2261"
 		                                    }
 		                                  ),
-		                                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                                    "button",
 		                                    {
 		                                      type: "button",
@@ -6781,11 +20517,11 @@ window.__ModuleLoader__.load({
 		                      preset.id
 		                    );
 		                  }) }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-preset-section-label", children: "\u81EA\u5B9A\u4E49\u9884\u8BBE" }),
-		                  customPresets.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-preset-grid p5-preset-grid--custom", children: customPresets.map((preset) => {
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-preset-section-label", children: "\u81EA\u5B9A\u4E49\u9884\u8BBE" }),
+		                  customPresets.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-preset-grid p5-preset-grid--custom", children: customPresets.map((preset) => {
 		                    const currentPreset = settings.worker.agentPreset || "standard";
 		                    const isActive = currentPreset === preset.id;
-		                    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		                    return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		                      "div",
 		                      {
 		                        className: `p5-preset-card ${isActive ? "is-active" : ""}`,
@@ -6793,10 +20529,10 @@ window.__ModuleLoader__.load({
 		                          worker: { agentPreset: preset.id }
 		                        }),
 		                        children: [
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-preset-card-head", children: [
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-preset-title-group", children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-preset-name", children: preset.name }),
-		                              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-preset-card-head", children: [
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-preset-title-group", children: [
+		                              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-preset-name", children: preset.name }),
+		                              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                                "span",
 		                                {
 		                                  className: `p5-preset-badge ${isActive ? "is-default" : ""}`,
@@ -6804,15 +20540,15 @@ window.__ModuleLoader__.load({
 		                                }
 		                              )
 		                            ] }),
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("code", { className: "p5-preset-code", children: preset.id })
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("code", { className: "p5-preset-code", children: preset.id })
 		                          ] }),
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "p5-preset-desc", children: preset.description })
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "p5-preset-desc", children: preset.description })
 		                        ]
 		                      },
 		                      preset.id
 		                    );
 		                  }) }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		                    "button",
 		                    {
 		                      type: "button",
@@ -6831,22 +20567,22 @@ window.__ModuleLoader__.load({
 		                        onClose();
 		                      },
 		                      children: [
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-preset-creator-tag", children: "CREATOR" }),
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "\uFF0B \u8BA9\u5F53\u524D\u89D2\u8272\u5E2E\u6211\u521B\u5EFA\u4E13\u5C5E\u9884\u8BBE\u6A21\u5F0F" })
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-preset-creator-tag", children: "CREATOR" }),
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: "\uFF0B \u8BA9\u5F53\u524D\u89D2\u8272\u5E2E\u6211\u521B\u5EFA\u4E13\u5C5E\u9884\u8BBE\u6A21\u5F0F" })
 		                      ]
 		                    }
 		                  )
 		                ]
 		              }
 		            ),
-		            activeTab === "worker" && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-sys-panel", "data-testid": "system-panel-worker", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-sys-panel-head", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "AI \u5F15\u64CE\u5E95\u5EA7\u8BBE\u7F6E" }),
-		                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "\u7EDF\u4E00\u914D\u7F6E\u6267\u884C\u5F15\u64CE\uFF08DeepSeek Harness / \u76F4\u8FDE\u6A21\u5F0F\uFF09\u4E0E\u5168\u5C40\u9ED8\u8BA4\u6A21\u578B\u3002" })
+		            activeTab === "worker" && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-sys-panel", "data-testid": "system-panel-worker", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-sys-panel-head", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: "AI \u5F15\u64CE\u5E95\u5EA7\u8BBE\u7F6E" }),
+		                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: "\u7EDF\u4E00\u914D\u7F6E\u6267\u884C\u5F15\u64CE\uFF08DeepSeek Harness / \u76F4\u8FDE\u6A21\u5F0F\uFF09\u4E0E\u5168\u5C40\u9ED8\u8BA4\u6A21\u578B\u3002" })
 		              ] }),
-		              /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-sys-form", children: [
-		                workerAdapters.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-group", children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-sys-form", children: [
+		                workerAdapters.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-group", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                    "label",
 		                    {
 		                      className: "p5-form-label",
@@ -6854,7 +20590,7 @@ window.__ModuleLoader__.load({
 		                      children: "\u6838\u5FC3\u6267\u884C\u5F15\u64CE"
 		                    }
 		                  ),
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                    "select",
 		                    {
 		                      id: "worker-adapter-select",
@@ -6864,7 +20600,7 @@ window.__ModuleLoader__.load({
 		                      onChange: (e) => onUpdateSettings({
 		                        worker: { adapter: e.target.value }
 		                      }),
-		                      children: workerAdapters.map((ad) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		                      children: workerAdapters.map((ad) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		                        "option",
 		                        {
 		                          value: ad.id,
@@ -6879,7 +20615,7 @@ window.__ModuleLoader__.load({
 		                    }
 		                  )
 		                ] }),
-		                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                  ModelPicker,
 		                  {
 		                    target: "worker",
@@ -6893,9 +20629,9 @@ window.__ModuleLoader__.load({
 		                    onApplyModel: (model) => onUpdateSettings({ worker: { model } })
 		                  }
 		                ),
-		                /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-group", "data-testid": "worker-effort-group", children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("label", { className: "p5-form-label", htmlFor: "worker-effort-select", children: "\u601D\u8003\u5F3A\u5EA6" }),
-		                  effortOptions.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		                /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-group", "data-testid": "worker-effort-group", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("label", { className: "p5-form-label", htmlFor: "worker-effort-select", children: "\u601D\u8003\u5F3A\u5EA6" }),
+		                  effortOptions.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		                    "select",
 		                    {
 		                      id: "worker-effort-select",
@@ -6903,24 +20639,24 @@ window.__ModuleLoader__.load({
 		                      value: currentEffort,
 		                      onChange: (e) => onUpdateSettings({ worker: { reasoningEffort: e.target.value } }),
 		                      children: [
-		                        !currentEffort && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "", children: "\u6A21\u578B\u9ED8\u8BA4" }),
-		                        effortOptions.map((eff) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("option", { value: eff.id, children: [
+		                        !currentEffort && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "", children: "\u6A21\u578B\u9ED8\u8BA4" }),
+		                        effortOptions.map((eff) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("option", { value: eff.id, children: [
 		                          eff.name,
 		                          eff.description ? ` \u2014 ${eff.description}` : ""
 		                        ] }, eff.id))
 		                      ]
 		                    }
-		                  ) : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "p5-model-error-hint", children: "\u5F53\u524D\u6A21\u578B\u4E0D\u652F\u6301\u8C03\u8282\u601D\u8003\u5F3A\u5EA6\u3002" })
+		                  ) : /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "p5-model-error-hint", children: "\u5F53\u524D\u6A21\u578B\u4E0D\u652F\u6301\u8C03\u8282\u601D\u8003\u5F3A\u5EA6\u3002" })
 		                ] }),
-		                /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-group", "data-testid": "worker-image-group", children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-form-label", children: "\u8F93\u5165\u7C7B\u578B" }),
-		                  imageEditable ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-modality-row", children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "p5-modality-chip is-locked", title: "\u6587\u672C\u8F93\u5165\u59CB\u7EC8\u5F00\u542F", children: [
-		                      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("input", { type: "checkbox", checked: true, disabled: true }),
+		                /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-group", "data-testid": "worker-image-group", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-form-label", children: "\u8F93\u5165\u7C7B\u578B" }),
+		                  imageEditable ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-modality-row", children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { className: "p5-modality-chip is-locked", title: "\u6587\u672C\u8F93\u5165\u59CB\u7EC8\u5F00\u542F", children: [
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("input", { type: "checkbox", checked: true, disabled: true }),
 		                      " \u6587\u672C"
 		                    ] }),
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: `p5-modality-chip${imageSupported ? " is-on" : ""}`, children: [
-		                      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { className: `p5-modality-chip${imageSupported ? " is-on" : ""}`, children: [
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                        "input",
 		                        {
 		                          type: "checkbox",
@@ -6940,40 +20676,40 @@ window.__ModuleLoader__.load({
 		                      " ",
 		                      "\u56FE\u7247\uFF08\u770B\u56FE\uFF09"
 		                    ] }),
-		                    imageSaving && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-model-error-hint", children: "\u4FDD\u5B58\u4E2D\u2026" })
-		                  ] }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "p5-model-error-hint", children: "\u8BE5\u6A21\u578B\u4E0D\u5728\u53EF\u7F16\u8F91\u7684\u6A21\u578B\u914D\u7F6E\u4E2D\uFF0C\u6309\u4EC5\u6587\u672C\u5904\u7406\uFF0C\u821E\u53F0\u4E0D\u5141\u8BB8\u4E0A\u4F20\u56FE\u7247\u3002" }),
-		                  imageSaveError && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "p5-pond-dir-error", children: imageSaveError })
+		                    imageSaving && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-model-error-hint", children: "\u4FDD\u5B58\u4E2D\u2026" })
+		                  ] }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "p5-model-error-hint", children: "\u8BE5\u6A21\u578B\u4E0D\u5728\u53EF\u7F16\u8F91\u7684\u6A21\u578B\u914D\u7F6E\u4E2D\uFF0C\u6309\u4EC5\u6587\u672C\u5904\u7406\uFF0C\u821E\u53F0\u4E0D\u5141\u8BB8\u4E0A\u4F20\u56FE\u7247\u3002" }),
+		                  imageSaveError && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "p5-pond-dir-error", children: imageSaveError })
 		                ] }),
-		                providersBridge2 ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		                providersBridge2 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		                  "div",
 		                  {
 		                    className: "p5-provider-hub-card",
 		                    "data-testid": "dsh-provider-hub",
 		                    children: [
-		                      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-provider-hub-head", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { children: [
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h4", { className: "p5-tts-card-title", children: "\u63A5\u5165\u5916\u90E8\u5927\u6A21\u578B\uFF08OpenAI GPT / Anthropic Claude / \u517C\u5BB9\u7F51\u5173\uFF09" }),
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "p5-tts-card-sub", children: "\u914D\u7F6E\u540E\u6A21\u578B\u4F1A\u81EA\u52A8\u51FA\u73B0\u5728\u821E\u53F0\u5DE6\u4E0B\u89D2\u6A21\u578B\u9009\u62E9\u5668\u4E0E\u4E0A\u65B9\u9ED8\u8BA4\u6A21\u578B\u5217\u8868\u4E2D\uFF1B\u5BC6\u94A5\u72EC\u7ACB\u52A0\u5BC6\u4FDD\u5B58\u5728\u672C\u673A\u51ED\u8BC1\u5E93\u3002" })
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-provider-hub-head", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h4", { className: "p5-tts-card-title", children: "\u63A5\u5165\u5916\u90E8\u5927\u6A21\u578B\uFF08OpenAI GPT / Anthropic Claude / \u517C\u5BB9\u7F51\u5173\uFF09" }),
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "p5-tts-card-sub", children: "\u914D\u7F6E\u540E\u6A21\u578B\u4F1A\u81EA\u52A8\u51FA\u73B0\u5728\u821E\u53F0\u5DE6\u4E0B\u89D2\u6A21\u578B\u9009\u62E9\u5668\u4E0E\u4E0A\u65B9\u9ED8\u8BA4\u6A21\u578B\u5217\u8868\u4E2D\uFF1B\u5BC6\u94A5\u72EC\u7ACB\u52A0\u5BC6\u4FDD\u5B58\u5728\u672C\u673A\u51ED\u8BC1\u5E93\u3002" })
 		                      ] }) }),
-		                      extProviders.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-provider-saved-list", children: extProviders.map((row) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		                      extProviders.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-provider-saved-list", children: extProviders.map((row) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		                        "div",
 		                        {
 		                          className: "p5-provider-saved-item",
 		                          "data-testid": `saved-provider-${row.route}`,
 		                          children: [
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-provider-saved-main", children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-provider-saved-name", children: row.displayName }),
-		                              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("code", { className: "p5-preset-code", children: row.route }),
-		                              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-provider-saved-main", children: [
+		                              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-provider-saved-name", children: row.displayName }),
+		                              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("code", { className: "p5-preset-code", children: row.route }),
+		                              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                                "span",
 		                                {
 		                                  className: `p5-provider-key-pill ${row.keyConfigured ? "is-ok" : "is-warn"}`,
 		                                  children: row.keyConfigured ? "\u25CF \u5BC6\u94A5\u5DF2\u5C31\u7EEA" : "\u25CB \u5F85\u586B\u5BC6\u94A5"
 		                                }
 		                              ),
-		                              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-provider-model-count", children: row.models.length > 0 ? `${row.models.length} \u4E2A\u6307\u5B9A\u6A21\u578B` : "\u5B98\u65B9\u5185\u7F6E\u5168\u7CFB\u6A21\u578B" })
+		                              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-provider-model-count", children: row.models.length > 0 ? `${row.models.length} \u4E2A\u6307\u5B9A\u6A21\u578B` : "\u5B98\u65B9\u5185\u7F6E\u5168\u7CFB\u6A21\u578B" })
 		                            ] }),
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-provider-saved-actions", children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-provider-saved-actions", children: [
+		                              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                                "button",
 		                                {
 		                                  type: "button",
@@ -7001,7 +20737,7 @@ window.__ModuleLoader__.load({
 		                                  children: "\u7F16\u8F91"
 		                                }
 		                              ),
-		                              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                                "button",
 		                                {
 		                                  type: "button",
@@ -7033,8 +20769,8 @@ window.__ModuleLoader__.load({
 		                        },
 		                        row.route
 		                      )) }),
-		                      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-provider-template-bar", children: [
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-provider-template-bar", children: [
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                          "button",
 		                          {
 		                            type: "button",
@@ -7043,7 +20779,7 @@ window.__ModuleLoader__.load({
 		                            children: "\uFF0B OpenAI (GPT \u7CFB\u5217)"
 		                          }
 		                        ),
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                          "button",
 		                          {
 		                            type: "button",
@@ -7052,7 +20788,7 @@ window.__ModuleLoader__.load({
 		                            children: "\uFF0B Anthropic (Claude \u7CFB\u5217)"
 		                          }
 		                        ),
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                          "button",
 		                          {
 		                            type: "button",
@@ -7062,11 +20798,11 @@ window.__ModuleLoader__.load({
 		                          }
 		                        )
 		                      ] }),
-		                      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-provider-form-grid", children: [
-		                        provMode === "custom" && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-provider-field", children: [
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("label", { className: "p5-form-label", children: "\u670D\u52A1\u5546\u4EE3\u53F7\uFF08\u82F1\u6587\u6807\u8BC6\uFF09" }),
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-provider-form-grid", children: [
+		                        provMode === "custom" && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-provider-field", children: [
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("label", { className: "p5-form-label", children: "\u670D\u52A1\u5546\u4EE3\u53F7\uFF08\u82F1\u6587\u6807\u8BC6\uFF09" }),
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                              "input",
 		                              {
 		                                type: "text",
@@ -7077,9 +20813,9 @@ window.__ModuleLoader__.load({
 		                              }
 		                            )
 		                          ] }),
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-provider-field", children: [
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("label", { className: "p5-form-label", children: "\u663E\u793A\u540D\u79F0" }),
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-provider-field", children: [
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("label", { className: "p5-form-label", children: "\u663E\u793A\u540D\u79F0" }),
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                              "input",
 		                              {
 		                                type: "text",
@@ -7090,9 +20826,9 @@ window.__ModuleLoader__.load({
 		                              }
 		                            )
 		                          ] }),
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-provider-field p5-provider-field--full", children: [
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("label", { className: "p5-form-label", children: "\u63A5\u53E3\u534F\u8BAE" }),
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-provider-field p5-provider-field--full", children: [
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("label", { className: "p5-form-label", children: "\u63A5\u53E3\u534F\u8BAE" }),
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		                              "select",
 		                              {
 		                                className: "p5-form-select",
@@ -7101,20 +20837,20 @@ window.__ModuleLoader__.load({
 		                                  e.target.value
 		                                ),
 		                                children: [
-		                                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "openai-completions", children: "OpenAI Chat Completions \u517C\u5BB9\uFF08/v1/chat/completions \xB7 \u6700\u901A\u7528\uFF09" }),
-		                                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "openai-responses", children: "OpenAI Responses \u534F\u8BAE\uFF08/v1/responses \xB7 GPT \u65B0\u534F\u8BAE\uFF09" }),
-		                                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "anthropic-messages", children: "Anthropic Messages \u534F\u8BAE\uFF08/v1/messages \xB7 Claude \u539F\u751F\u534F\u8BAE\uFF09" })
+		                                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "openai-completions", children: "OpenAI Chat Completions \u517C\u5BB9\uFF08/v1/chat/completions \xB7 \u6700\u901A\u7528\uFF09" }),
+		                                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "openai-responses", children: "OpenAI Responses \u534F\u8BAE\uFF08/v1/responses \xB7 GPT \u65B0\u534F\u8BAE\uFF09" }),
+		                                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "anthropic-messages", children: "Anthropic Messages \u534F\u8BAE\uFF08/v1/messages \xB7 Claude \u539F\u751F\u534F\u8BAE\uFF09" })
 		                                ]
 		                              }
 		                            )
 		                          ] })
 		                        ] }),
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-provider-field p5-provider-field--full", children: [
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "p5-form-label", children: [
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-provider-field p5-provider-field--full", children: [
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { className: "p5-form-label", children: [
 		                            "\u63A5\u53E3\u5730\u5740 (Base URL)",
-		                            provMode !== "custom" && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-provider-opt-hint", children: "\uFF08\u9009\u586B\uFF1A\u7559\u7A7A\u76F4\u8FDE\u5B98\u65B9\u63A5\u53E3\uFF0C\u8D70\u4EE3\u7406\u53EF\u586B\u4EE3\u7406\u5730\u5740\uFF09" })
+		                            provMode !== "custom" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-provider-opt-hint", children: "\uFF08\u9009\u586B\uFF1A\u7559\u7A7A\u76F4\u8FDE\u5B98\u65B9\u63A5\u53E3\uFF0C\u8D70\u4EE3\u7406\u53EF\u586B\u4EE3\u7406\u5730\u5740\uFF09" })
 		                          ] }),
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                            "input",
 		                            {
 		                              type: "text",
@@ -7125,12 +20861,12 @@ window.__ModuleLoader__.load({
 		                            }
 		                          )
 		                        ] }),
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-provider-field p5-provider-field--full", children: [
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "p5-form-label", children: [
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-provider-field p5-provider-field--full", children: [
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { className: "p5-form-label", children: [
 		                            "\u63A5\u53E3\u5BC6\u94A5 (API Key)",
-		                            extProviders.find((r) => r.route === provRoute)?.keyConfigured && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-provider-opt-hint is-green", children: "\uFF08\u5DF2\u4FDD\u5B58\u5BC6\u94A5\uFF0C\u4E0D\u4FEE\u6539\u53EF\u7559\u7A7A\uFF09" })
+		                            extProviders.find((r) => r.route === provRoute)?.keyConfigured && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-provider-opt-hint is-green", children: "\uFF08\u5DF2\u4FDD\u5B58\u5BC6\u94A5\uFF0C\u4E0D\u4FEE\u6539\u53EF\u7559\u7A7A\uFF09" })
 		                          ] }),
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                            "input",
 		                            {
 		                              type: "password",
@@ -7142,13 +20878,13 @@ window.__ModuleLoader__.load({
 		                            }
 		                          )
 		                        ] }),
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-provider-field p5-provider-field--full", children: [
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-label-row", children: [
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "p5-form-label", children: [
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-provider-field p5-provider-field--full", children: [
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-label-row", children: [
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("label", { className: "p5-form-label", children: [
 		                              "\u6A21\u578B ID \u5217\u8868\uFF08\u9017\u53F7\u6216\u6362\u884C\u5206\u9694\uFF09",
-		                              provMode !== "custom" && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-provider-opt-hint", children: "\uFF08\u7559\u7A7A\u5373\u81EA\u52A8\u8F7D\u5165\u5B98\u65B9\u5168\u7CFB GPT/Claude \u6A21\u578B\u4E0E\u63A8\u7406\u5F3A\u5EA6\u6863\u4F4D\uFF09" })
+		                              provMode !== "custom" && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-provider-opt-hint", children: "\uFF08\u7559\u7A7A\u5373\u81EA\u52A8\u8F7D\u5165\u5B98\u65B9\u5168\u7CFB GPT/Claude \u6A21\u578B\u4E0E\u63A8\u7406\u5F3A\u5EA6\u6863\u4F4D\uFF09" })
 		                            ] }),
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                              "button",
 		                              {
 		                                type: "button",
@@ -7189,7 +20925,7 @@ window.__ModuleLoader__.load({
 		                              }
 		                            )
 		                          ] }),
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                            "input",
 		                            {
 		                              type: "text",
@@ -7201,14 +20937,14 @@ window.__ModuleLoader__.load({
 		                          )
 		                        ] })
 		                      ] }),
-		                      provNotice && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                      provNotice && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                        "div",
 		                        {
 		                          className: `p5-provider-notice ${provNotice.ok ? "is-ok" : "is-err"}`,
 		                          children: provNotice.text
 		                        }
 		                      ),
-		                      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-provider-submit-row", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-provider-submit-row", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                        "button",
 		                        {
 		                          type: "button",
@@ -7250,9 +20986,9 @@ window.__ModuleLoader__.load({
 		                      ) })
 		                    ]
 		                  }
-		                ) : /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-group p5-conn-test-row", children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                ) : /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-group p5-conn-test-row", children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                      "button",
 		                      {
 		                        type: "button",
@@ -7263,7 +20999,7 @@ window.__ModuleLoader__.load({
 		                        children: safeWorkerConn.testing ? "\u6B63\u5728\u68C0\u6D4B\u2026" : "\u68C0\u6D4B\u8FDE\u63A5\u72B6\u6001"
 		                      }
 		                    ),
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                      ConnectionTestResult,
 		                      {
 		                        target: "worker",
@@ -7271,7 +21007,7 @@ window.__ModuleLoader__.load({
 		                      }
 		                    )
 		                  ] }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                    "button",
 		                    {
 		                      type: "button",
@@ -7280,9 +21016,9 @@ window.__ModuleLoader__.load({
 		                      children: showWorkerAdvanced ? "\u25BE \u6536\u8D77\u9AD8\u7EA7\u63A5\u53E3\u8BBE\u7F6E" : "\u25B8 \u9AD8\u7EA7\u63A5\u53E3\u8BBE\u7F6E\uFF08\u4E00\u822C\u65E0\u9700\u4FEE\u6539\uFF09"
 		                    }
 		                  ) }),
-		                  showWorkerAdvanced && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-group", children: [
-		                      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                  showWorkerAdvanced && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-group", children: [
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                        "label",
 		                        {
 		                          className: "p5-form-label",
@@ -7290,7 +21026,7 @@ window.__ModuleLoader__.load({
 		                          children: "\u8D26\u53F7\u4E0E\u63A5\u53E3\u6765\u6E90"
 		                        }
 		                      ),
-		                      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		                        "select",
 		                        {
 		                          id: "worker-connection-select",
@@ -7306,15 +21042,15 @@ window.__ModuleLoader__.load({
 		                            });
 		                          },
 		                          children: [
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "agent-default", children: "\u76F4\u63A5\u4F7F\u7528\u672C\u673A\u5DF2\u767B\u5F55\u8D26\u53F7\uFF08\u63A8\u8350\uFF09" }),
-		                            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("option", { value: "endpoint", children: "\u81EA\u5B9A\u4E49\u63A5\u53E3\u5730\u5740" })
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "agent-default", children: "\u76F4\u63A5\u4F7F\u7528\u672C\u673A\u5DF2\u767B\u5F55\u8D26\u53F7\uFF08\u63A8\u8350\uFF09" }),
+		                            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("option", { value: "endpoint", children: "\u81EA\u5B9A\u4E49\u63A5\u53E3\u5730\u5740" })
 		                          ]
 		                        }
 		                      )
 		                    ] }),
-		                    settings.worker.connection === "endpoint" && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
-		                      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-group", children: [
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                    settings.worker.connection === "endpoint" && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-group", children: [
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                          "label",
 		                          {
 		                            className: "p5-form-label",
@@ -7322,8 +21058,8 @@ window.__ModuleLoader__.load({
 		                            children: "\u63A5\u53E3\u5730\u5740"
 		                          }
 		                        ),
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-input-inline-row", children: [
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-input-inline-row", children: [
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                            "input",
 		                            {
 		                              id: "worker-baseurl-input",
@@ -7335,7 +21071,7 @@ window.__ModuleLoader__.load({
 		                              placeholder: "https://api.deepseek.com/v1"
 		                            }
 		                          ),
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                            "button",
 		                            {
 		                              type: "button",
@@ -7353,9 +21089,9 @@ window.__ModuleLoader__.load({
 		                          )
 		                        ] })
 		                      ] }),
-		                      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-group", children: [
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-label-row", children: [
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-group", children: [
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-label-row", children: [
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                            "label",
 		                            {
 		                              className: "p5-form-label",
@@ -7363,7 +21099,7 @@ window.__ModuleLoader__.load({
 		                              children: "\u63A5\u53E3\u5BC6\u94A5 (API Key)"
 		                            }
 		                          ),
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                            "span",
 		                            {
 		                              className: `p5-apikey-status ${settings.worker.endpoint.apiKeySet ? "is-set" : "is-unset"}`,
@@ -7372,8 +21108,8 @@ window.__ModuleLoader__.load({
 		                            }
 		                          )
 		                        ] }),
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-input-inline-row", children: [
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-input-inline-row", children: [
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                            "input",
 		                            {
 		                              id: "worker-apikey-input",
@@ -7386,7 +21122,7 @@ window.__ModuleLoader__.load({
 		                              autoComplete: "off"
 		                            }
 		                          ),
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                            "button",
 		                            {
 		                              type: "button",
@@ -7403,7 +21139,7 @@ window.__ModuleLoader__.load({
 		                              children: "\u4FDD\u5B58"
 		                            }
 		                          ),
-		                          settings.worker.endpoint.apiKeySet && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                          settings.worker.endpoint.apiKeySet && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                            "button",
 		                            {
 		                              type: "button",
@@ -7425,15 +21161,15 @@ window.__ModuleLoader__.load({
 		                ] })
 		              ] })
 		            ] }),
-		            activeTab === "voice" && !embeddedInDsh && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-sys-panel", "data-testid": "system-panel-voice", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-sys-panel-head", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "\u4E92\u52A8\u53F0\u8BCD\u8BBE\u7F6E" }),
-		                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { children: "\u914D\u7F6E\u89D2\u8272\u5728\u821E\u53F0\u4E8B\u4EF6\u4E0E\u70B9\u51FB\u4E92\u52A8\u65F6\u7684\u81EA\u7531\u53F0\u8BCD\u751F\u6210\u3002" })
+		            activeTab === "voice" && !embeddedInDsh && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-sys-panel", "data-testid": "system-panel-voice", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-sys-panel-head", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: "\u4E92\u52A8\u53F0\u8BCD\u8BBE\u7F6E" }),
+		                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { children: "\u914D\u7F6E\u89D2\u8272\u5728\u821E\u53F0\u4E8B\u4EF6\u4E0E\u70B9\u51FB\u4E92\u52A8\u65F6\u7684\u81EA\u7531\u53F0\u8BCD\u751F\u6210\u3002" })
 		              ] }),
-		              /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-sys-form", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-group p5-form-group--inline", children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("label", { className: "p5-form-label", children: "AI \u81EA\u7531\u4E92\u52A8\u53F0\u8BCD" }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-sys-form", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-group p5-form-group--inline", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("label", { className: "p5-form-label", children: "AI \u81EA\u7531\u4E92\u52A8\u53F0\u8BCD" }),
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                    "button",
 		                    {
 		                      type: "button",
@@ -7446,8 +21182,8 @@ window.__ModuleLoader__.load({
 		                    }
 		                  )
 		                ] }),
-		                settings.voice.enabled && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                settings.voice.enabled && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                    ModelPicker,
 		                    {
 		                      target: "voice",
@@ -7462,8 +21198,8 @@ window.__ModuleLoader__.load({
 		                      onApplyModel: (model) => onUpdateSettings({ voice: { endpoint: { model } } })
 		                    }
 		                  ),
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-group p5-conn-test-row", children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-group p5-conn-test-row", children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                      "button",
 		                      {
 		                        type: "button",
@@ -7474,7 +21210,7 @@ window.__ModuleLoader__.load({
 		                        children: safeVoiceConn.testing ? "\u6B63\u5728\u68C0\u6D4B\u2026" : "\u68C0\u6D4B\u8FDE\u63A5\u72B6\u6001"
 		                      }
 		                    ),
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                      ConnectionTestResult,
 		                      {
 		                        target: "voice",
@@ -7482,7 +21218,7 @@ window.__ModuleLoader__.load({
 		                      }
 		                    )
 		                  ] }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                    "button",
 		                    {
 		                      type: "button",
@@ -7491,9 +21227,9 @@ window.__ModuleLoader__.load({
 		                      children: showVoiceAdvanced ? "\u25BE \u6536\u8D77\u9AD8\u7EA7\u63A5\u53E3\u8BBE\u7F6E" : "\u25B8 \u9AD8\u7EA7\u63A5\u53E3\u8BBE\u7F6E\uFF08\u4E00\u822C\u65E0\u9700\u4FEE\u6539\uFF09"
 		                    }
 		                  ) }),
-		                  showVoiceAdvanced && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-group", children: [
-		                      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                  showVoiceAdvanced && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-group", children: [
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                        "label",
 		                        {
 		                          className: "p5-form-label",
@@ -7501,8 +21237,8 @@ window.__ModuleLoader__.load({
 		                          children: "\u63A5\u53E3\u5730\u5740"
 		                        }
 		                      ),
-		                      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-input-inline-row", children: [
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-input-inline-row", children: [
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                          "input",
 		                          {
 		                            id: "voice-baseurl-input",
@@ -7514,7 +21250,7 @@ window.__ModuleLoader__.load({
 		                            placeholder: "https://api.deepseek.com/v1"
 		                          }
 		                        ),
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                          "button",
 		                          {
 		                            type: "button",
@@ -7533,9 +21269,9 @@ window.__ModuleLoader__.load({
 		                        )
 		                      ] })
 		                    ] }),
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-group", children: [
-		                      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-label-row", children: [
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-group", children: [
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-label-row", children: [
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                          "label",
 		                          {
 		                            className: "p5-form-label",
@@ -7543,7 +21279,7 @@ window.__ModuleLoader__.load({
 		                            children: "\u63A5\u53E3\u5BC6\u94A5 (API Key)"
 		                          }
 		                        ),
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                          "span",
 		                          {
 		                            className: `p5-apikey-status ${settings.voice.endpoint.apiKeySet ? "is-set" : "is-unset"}`,
@@ -7552,8 +21288,8 @@ window.__ModuleLoader__.load({
 		                          }
 		                        )
 		                      ] }),
-		                      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-input-inline-row", children: [
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-input-inline-row", children: [
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                          "input",
 		                          {
 		                            id: "voice-apikey-input",
@@ -7566,7 +21302,7 @@ window.__ModuleLoader__.load({
 		                            autoComplete: "off"
 		                          }
 		                        ),
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                          "button",
 		                          {
 		                            type: "button",
@@ -7586,7 +21322,7 @@ window.__ModuleLoader__.load({
 		                            children: "\u4FDD\u5B58"
 		                          }
 		                        ),
-		                        settings.voice.endpoint.apiKeySet && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                        settings.voice.endpoint.apiKeySet && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                          "button",
 		                          {
 		                            type: "button",
@@ -7607,11 +21343,11 @@ window.__ModuleLoader__.load({
 		                ] })
 		              ] })
 		            ] }),
-		            activeTab === "pond" && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-sys-panel", "data-testid": "system-panel-pond", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-sys-panel-head", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "\u5DE5\u4F5C\u6587\u4EF6\u5939" }) }),
-		              /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-sys-form", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-group", children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		            activeTab === "pond" && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-sys-panel", "data-testid": "system-panel-pond", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-sys-panel-head", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: "\u5DE5\u4F5C\u6587\u4EF6\u5939" }) }),
+		              /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-sys-form", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-group", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                    "label",
 		                    {
 		                      className: "p5-form-label",
@@ -7619,8 +21355,8 @@ window.__ModuleLoader__.load({
 		                      children: "\u5F53\u524D\u6587\u4EF6\u5939\u8DEF\u5F84"
 		                    }
 		                  ),
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-input-inline-row", children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-input-inline-row", children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                      "input",
 		                      {
 		                        id: "pond-project-dir-input",
@@ -7635,7 +21371,7 @@ window.__ModuleLoader__.load({
 		                        placeholder: "/Users/\u4F60\u7684\u540D\u5B57/\u9879\u76EE\u6587\u4EF6\u5939"
 		                      }
 		                    ),
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                      "button",
 		                      {
 		                        type: "button",
@@ -7688,7 +21424,7 @@ window.__ModuleLoader__.load({
 		                        children: "\u{1F4C1} \u9009\u62E9\u6587\u4EF6\u5939"
 		                      }
 		                    ),
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                      "button",
 		                      {
 		                        type: "button",
@@ -7705,7 +21441,7 @@ window.__ModuleLoader__.load({
 		                      }
 		                    )
 		                  ] }),
-		                  dirPickError && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                  dirPickError && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                    "p",
 		                    {
 		                      className: "p5-pond-dir-error",
@@ -7715,7 +21451,7 @@ window.__ModuleLoader__.load({
 		                    }
 		                  )
 		                ] }),
-		                onStartNewSessionWithDir && /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-form-group", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                onStartNewSessionWithDir && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-form-group", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -7730,16 +21466,16 @@ window.__ModuleLoader__.load({
 		                    children: "\u2605 \u8FDB\u5165\u8BE5\u6587\u4EF6\u5939\u5E76\u5F00\u59CB\u65B0\u5BF9\u8BDD"
 		                  }
 		                ) }),
-		                settings.recentProjects.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-group", children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "p5-form-label", children: "\u6700\u8FD1\u6253\u5F00\u7684\u6587\u4EF6\u5939" }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                settings.recentProjects.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-group", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-form-label", children: "\u6700\u8FD1\u6253\u5F00\u7684\u6587\u4EF6\u5939" }),
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                    "div",
 		                    {
 		                      className: "p5-recent-projects-list",
 		                      "data-testid": "pond-recent-list",
-		                      children: settings.recentProjects.map((dir) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-recent-project-item", children: [
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("code", { className: "p5-recent-path", children: dir }),
-		                        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-recent-actions", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                      children: settings.recentProjects.map((dir) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-recent-project-item", children: [
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("code", { className: "p5-recent-path", children: dir }),
+		                        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-recent-actions", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                          "button",
 		                          {
 		                            type: "button",
@@ -7761,30 +21497,30 @@ window.__ModuleLoader__.load({
 		                ] })
 		              ] })
 		            ] }),
-		            activeTab === "performance" && /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		            activeTab === "performance" && /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		              "div",
 		              {
 		                className: "p5-sys-panel",
 		                "data-testid": "system-panel-performance",
 		                children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-sys-panel-head", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h3", { children: "\u5BF9\u8BDD\u663E\u793A\u901F\u5EA6" }) }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "p5-sys-form", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-form-group", children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-sys-panel-head", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { children: "\u5BF9\u8BDD\u663E\u793A\u901F\u5EA6" }) }),
+		                  /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-sys-form", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-form-group", children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
 		                      "label",
 		                      {
 		                        className: "p5-form-label",
 		                        htmlFor: "perf-typing-speed-input",
 		                        children: [
 		                          "\u53F0\u8BCD\u9010\u5B57\u663E\u793A\u901F\u5EA6\uFF1A",
-		                          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("strong", { "data-testid": "perf-current-speed-val", children: [
+		                          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("strong", { "data-testid": "perf-current-speed-val", children: [
 		                            settings.performance.typingCharsPerSec,
 		                            " \u5B57/\u79D2"
 		                          ] })
 		                        ]
 		                      }
 		                    ),
-		                    /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "p5-input-inline-row", children: [
-		                      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+		                    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-input-inline-row", children: [
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
 		                        "input",
 		                        {
 		                          id: "perf-typing-speed-input",
@@ -7804,7 +21540,7 @@ window.__ModuleLoader__.load({
 		                          }
 		                        }
 		                      ),
-		                      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("span", { className: "p5-range-val", children: [
+		                      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "p5-range-val", children: [
 		                        typingSpeedDraft,
 		                        " \u5B57/\u79D2"
 		                      ] })
@@ -7822,7 +21558,7 @@ window.__ModuleLoader__.load({
 		
 		// src/stage/components/SwitchTransition.tsx
 		var import_react10 = require("react");
-		var import_jsx_runtime12 = require("react/jsx-runtime");
+		var import_jsx_runtime13 = require("react/jsx-runtime");
 		var WIPE_DURATION_MS = 620;
 		var WIPE_REDUCED_DURATION_MS = 180;
 		function prefersReducedMotionNow() {
@@ -7832,7 +21568,7 @@ window.__ModuleLoader__.load({
 		var SwitchTransition = ({
 		  characterId,
 		  characterSwitchKey,
-		  name,
+		  name: name2,
 		  codename,
 		  tagline,
 		  themeColor,
@@ -7861,7 +21597,7 @@ window.__ModuleLoader__.load({
 		    playSfx("switch");
 		    const reducedMotion = prefersReducedMotionNow();
 		    const duration = reducedMotion ? WIPE_REDUCED_DURATION_MS : WIPE_DURATION_MS;
-		    const shortName = name.split("\uFF08")[0] || name;
+		    const shortName = name2.split("\uFF08")[0] || name2;
 		    if (timerRef.current !== null) {
 		      window.clearTimeout(timerRef.current);
 		    }
@@ -7869,7 +21605,7 @@ window.__ModuleLoader__.load({
 		      wipeKey: characterSwitchKey,
 		      characterId,
 		      shortName,
-		      fullName: name,
+		      fullName: name2,
 		      codename,
 		      tagline,
 		      themeColor,
@@ -7884,7 +21620,7 @@ window.__ModuleLoader__.load({
 		  }, [
 		    characterId,
 		    characterSwitchKey,
-		    name,
+		    name2,
 		    codename,
 		    tagline,
 		    themeColor,
@@ -7903,7 +21639,7 @@ window.__ModuleLoader__.load({
 		    "--wipe-theme-color": activeWipe.themeColor,
 		    "--wipe-accent-color": activeWipe.accentColor
 		  };
-		  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+		  return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
 		    "div",
 		    {
 		      className: `p5-switch-wipe ${activeWipe.reducedMotion ? "is-reduced-motion" : ""}`,
@@ -7912,13 +21648,13 @@ window.__ModuleLoader__.load({
 		      "data-character-id": activeWipe.characterId,
 		      "aria-hidden": "true",
 		      children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-switch-wipe-backdrop" }),
-		        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-switch-wipe-blade p5-switch-wipe-blade--top" }),
-		        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-switch-wipe-blade p5-switch-wipe-blade--main" }),
-		        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-switch-wipe-blade p5-switch-wipe-blade--bottom" }),
-		        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-switch-wipe-speedlines" }),
-		        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-switch-wipe-card", children: [
-		          activeWipe.portraitUrl && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-switch-wipe-avatar-box", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-switch-wipe-backdrop" }),
+		        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-switch-wipe-blade p5-switch-wipe-blade--top" }),
+		        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-switch-wipe-blade p5-switch-wipe-blade--main" }),
+		        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-switch-wipe-blade p5-switch-wipe-blade--bottom" }),
+		        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-switch-wipe-speedlines" }),
+		        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-switch-wipe-card", children: [
+		          activeWipe.portraitUrl && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-switch-wipe-avatar-box", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
 		            "img",
 		            {
 		              src: activeWipe.portraitUrl,
@@ -7926,9 +21662,9 @@ window.__ModuleLoader__.load({
 		              className: "p5-switch-wipe-avatar"
 		            }
 		          ) }),
-		          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "p5-switch-wipe-copy", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-switch-wipe-kicker", children: "PARTY SWITCH // \u9C7C\u5858\u6362\u4EBA\u5165\u573A" }),
-		            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-switch-wipe-copy", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "p5-switch-wipe-kicker", children: "PARTY SWITCH // \u9C7C\u5858\u6362\u4EBA\u5165\u573A" }),
+		            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
 		              "div",
 		              {
 		                className: "p5-switch-wipe-codename",
@@ -7936,8 +21672,8 @@ window.__ModuleLoader__.load({
 		                children: activeWipe.codename
 		              }
 		            ),
-		            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-switch-wipe-name", "data-testid": "switch-wipe-name", children: activeWipe.fullName }),
-		            activeWipe.tagline && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "p5-switch-wipe-tagline", children: activeWipe.tagline })
+		            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-switch-wipe-name", "data-testid": "switch-wipe-name", children: activeWipe.fullName }),
+		            activeWipe.tagline && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-switch-wipe-tagline", children: activeWipe.tagline })
 		          ] })
 		        ] })
 		      ]
@@ -7952,7 +21688,7 @@ window.__ModuleLoader__.load({
 		      setMuted(next);
 		    });
 		  }, []);
-		  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+		  return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
 		    "button",
 		    {
 		      type: "button",
@@ -7966,7 +21702,7 @@ window.__ModuleLoader__.load({
 		        toggleSfxMuted();
 		      },
 		      children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+		        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
 		          "svg",
 		          {
 		            className: "p5-hud-mute-icon",
@@ -7975,14 +21711,14 @@ window.__ModuleLoader__.load({
 		            height: "13",
 		            "aria-hidden": "true",
 		            children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
 		                "path",
 		                {
 		                  d: "M2 6h3l4-3.5v11L5 10H2V6z",
 		                  fill: "currentColor"
 		                }
 		              ),
-		              muted ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+		              muted ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
 		                "path",
 		                {
 		                  d: "M11 5.5l3.5 5M14.5 5.5l-3.5 5",
@@ -7990,8 +21726,8 @@ window.__ModuleLoader__.load({
 		                  strokeWidth: "1.8",
 		                  strokeLinecap: "round"
 		                }
-		              ) : /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+		              ) : /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
 		                  "path",
 		                  {
 		                    d: "M11.2 5.2a4.2 4.2 0 0 1 0 5.6",
@@ -8001,7 +21737,7 @@ window.__ModuleLoader__.load({
 		                    strokeLinecap: "round"
 		                  }
 		                ),
-		                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
 		                  "path",
 		                  {
 		                    d: "M13.2 3.5a6.8 6.8 0 0 1 0 9",
@@ -8015,7 +21751,7 @@ window.__ModuleLoader__.load({
 		            ]
 		          }
 		        ),
-		        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "p5-hud-mute-label", children: muted ? "MUTE" : "SFX" })
+		        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "p5-hud-mute-label", children: muted ? "MUTE" : "SFX" })
 		      ]
 		    }
 		  );
@@ -8023,7 +21759,7 @@ window.__ModuleLoader__.load({
 		
 		// src/stage/components/P5Cutins.tsx
 		var import_react11 = require("react");
-		var import_jsx_runtime13 = require("react/jsx-runtime");
+		var import_jsx_runtime14 = require("react/jsx-runtime");
 		var AllOutFinishOverlay = ({
 		  data,
 		  onDismiss
@@ -8043,7 +21779,7 @@ window.__ModuleLoader__.load({
 		  ) : `/characters/${data.characterId}/art/happy.png`;
 		  const artSrc = happySprite || `/characters/${data.characterId}/art/idle.png`;
 		  const shortName = data.characterName.split("\uFF08")[0] || data.characterName;
-		  return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
+		  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
 		    "div",
 		    {
 		      className: "p5-allout-overlay",
@@ -8052,7 +21788,7 @@ window.__ModuleLoader__.load({
 		      "aria-label": "\u4EFB\u52A1\u7ED3\u7B97\u6F14\u51FA",
 		      onClick: onDismiss,
 		      children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
+		        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
 		          "svg",
 		          {
 		            className: "p5-allout-shatter-svg",
@@ -8060,8 +21796,8 @@ window.__ModuleLoader__.load({
 		            preserveAspectRatio: "none",
 		            "aria-hidden": "true",
 		            children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("polygon", { points: "0,0 640,0 420,900 0,900", fill: "#07070c", opacity: "0.62" }),
-		              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("polygon", { points: "0,0 640,0 420,900 0,900", fill: "#07070c", opacity: "0.62" }),
+		              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
 		                "polygon",
 		                {
 		                  points: "520,0 760,0 1600,320 1600,520 620,460",
@@ -8069,7 +21805,7 @@ window.__ModuleLoader__.load({
 		                  opacity: "0.72"
 		                }
 		              ),
-		              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
 		                "polygon",
 		                {
 		                  points: "480,450 1600,140 1600,220 530,480",
@@ -8077,7 +21813,7 @@ window.__ModuleLoader__.load({
 		                  opacity: "0.92"
 		                }
 		              ),
-		              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
 		                "polygon",
 		                {
 		                  points: "410,610 1600,560 1600,900 680,900",
@@ -8085,7 +21821,7 @@ window.__ModuleLoader__.load({
 		                  opacity: "0.82"
 		                }
 		              ),
-		              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
 		                "polygon",
 		                {
 		                  points: "360,590 1600,525 1600,552 380,612",
@@ -8096,10 +21832,10 @@ window.__ModuleLoader__.load({
 		            ]
 		          }
 		        ),
-		        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-allout-halftone", "aria-hidden": "true" }),
-		        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-allout-stage", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-allout-portrait-zone", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "p5-allout-halftone", "aria-hidden": "true" }),
+		        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-allout-stage", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-allout-portrait-zone", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
 		              "img",
 		              {
 		                src: artSrc,
@@ -8108,7 +21844,7 @@ window.__ModuleLoader__.load({
 		                className: "p5-allout-portrait-silhouette"
 		              }
 		            ),
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
 		              "img",
 		              {
 		                src: artSrc,
@@ -8117,36 +21853,36 @@ window.__ModuleLoader__.load({
 		              }
 		            )
 		          ] }),
-		          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-allout-copy-zone", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "p5-allout-kicker", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-allout-copy-zone", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("span", { className: "p5-allout-kicker", children: [
 		              "STAGE CLEAR // ",
 		              shortName,
 		              " \xB7 \u4EFB\u52A1\u51B3\u80DC\u7ED3\u7B97"
 		            ] }),
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-allout-headline-en", children: "MISSION ACCOMPLISHED" }),
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-allout-headline-zh", children: "STAGE CLEAR // \u534E\u4E3D\u6536\u5DE5" }),
-		            data.summaryText && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-allout-summary-strip", children: data.summaryText }),
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-allout-stats-row", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "p5-allout-stat-pill", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "p5-allout-headline-en", children: "MISSION ACCOMPLISHED" }),
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "p5-allout-headline-zh", children: "STAGE CLEAR // \u534E\u4E3D\u6536\u5DE5" }),
+		            data.summaryText && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "p5-allout-summary-strip", children: data.summaryText }),
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-allout-stats-row", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("span", { className: "p5-allout-stat-pill", children: [
 		                "\u23F1 \u8017\u65F6 ",
 		                data.durationSec,
 		                "s"
 		              ] }),
-		              /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "p5-allout-stat-pill", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("span", { className: "p5-allout-stat-pill", children: [
 		                "\u{1F4C1} \u89E6\u53CA ",
 		                data.filesCount,
 		                " \u4E2A\u6587\u4EF6"
 		              ] }),
-		              /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "p5-allout-stat-pill", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("span", { className: "p5-allout-stat-pill", children: [
 		                "\u26A1",
 		                " ",
-		                /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "stat-add", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("span", { className: "stat-add", children: [
 		                  "+",
 		                  data.added
 		                ] }),
 		                " /",
 		                " ",
-		                /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "stat-del", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("span", { className: "stat-del", children: [
 		                  "\u2212",
 		                  data.removed
 		                ] }),
@@ -8156,8 +21892,8 @@ window.__ModuleLoader__.load({
 		            ] })
 		          ] })
 		        ] }),
-		        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-allout-seal", "aria-hidden": "true", children: "\u2605 BIGFISH CLEAR!" }),
-		        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-allout-dismiss-hint", children: "\u70B9\u51FB\u5C4F\u5E55\u4EFB\u610F\u5904\u6216\u6309 ESC \u7ACB\u5373\u5173\u95ED" })
+		        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "p5-allout-seal", "aria-hidden": "true", children: "\u2605 BIGFISH CLEAR!" }),
+		        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "p5-allout-dismiss-hint", children: "\u70B9\u51FB\u5C4F\u5E55\u4EFB\u610F\u5904\u6216\u6309 ESC \u7ACB\u5373\u5173\u95ED" })
 		      ]
 		    },
 		    `allout_${data.key}`
@@ -8197,7 +21933,7 @@ window.__ModuleLoader__.load({
 		    if (!selectedId) return;
 		    onConfirm(selectedId, instruction.trim());
 		  };
-		  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+		  return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
 		    "div",
 		    {
 		      className: "p5-modal-backdrop",
@@ -8206,17 +21942,17 @@ window.__ModuleLoader__.load({
 		      "aria-modal": "true",
 		      "aria-label": "\u89D2\u8272\u6362\u624B\u63A5\u529B\u9009\u62E9",
 		      onClick: onClose,
-		      children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-baton-modal", onClick: (e) => e.stopPropagation(), children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("header", { className: "p5-baton-header", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "p5-baton-kicker", children: "AGENT RELAY // \u6362\u624B\u63A5\u529B" }),
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("h2", { className: "p5-baton-title", children: [
+		      children: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-baton-modal", onClick: (e) => e.stopPropagation(), children: [
+		        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("header", { className: "p5-baton-header", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "p5-baton-kicker", children: "AGENT RELAY // \u6362\u624B\u63A5\u529B" }),
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("h2", { className: "p5-baton-title", children: [
 		              "\u4ECE\u300C",
 		              fromShortName,
 		              "\u300D\u51FB\u638C\u4EA4\u63A5\u7ED9\u54EA\u4F4D\u961F\u53CB\uFF1F"
 		            ] })
 		          ] }),
-		          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
 		            "button",
 		            {
 		              type: "button",
@@ -8227,8 +21963,8 @@ window.__ModuleLoader__.load({
 		            }
 		          )
 		        ] }),
-		        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("form", { className: "p5-baton-body", onSubmit: handleSubmit, children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-baton-grid", children: teammates.map((mate) => {
+		        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("form", { className: "p5-baton-body", onSubmit: handleSubmit, children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "p5-baton-grid", children: teammates.map((mate) => {
 		            const isSelected = mate.id === selectedId;
 		            const roleMeta = CHARACTER_ROLE_META[mate.id] ?? {
 		              shortTitle: mate.name.split("\uFF08")[0],
@@ -8237,7 +21973,7 @@ window.__ModuleLoader__.load({
 		            };
 		            const brainModel = settings.characterBrains?.[mate.id]?.model || settings.worker.model;
 		            const avatarSrc = mate.portraitUrl || `/characters/${mate.id}/art/portrait.png`;
-		            return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
+		            return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
 		              "button",
 		              {
 		                type: "button",
@@ -8252,8 +21988,8 @@ window.__ModuleLoader__.load({
 		                  setSelectedId(mate.id);
 		                },
 		                children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-baton-card-top", children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+		                  /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-baton-card-top", children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
 		                      "img",
 		                      {
 		                        src: avatarSrc,
@@ -8261,13 +21997,13 @@ window.__ModuleLoader__.load({
 		                        className: "p5-baton-avatar"
 		                      }
 		                    ),
-		                    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { children: [
-		                      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "p5-baton-role-tag", children: roleMeta.specialtyTag }),
-		                      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-baton-char-name", children: roleMeta.shortTitle })
+		                    /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { children: [
+		                      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "p5-baton-role-tag", children: roleMeta.specialtyTag }),
+		                      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "p5-baton-char-name", children: roleMeta.shortTitle })
 		                    ] })
 		                  ] }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "p5-baton-desc", children: roleMeta.specialtyDesc }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "p5-baton-brain-pill", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "p5-baton-desc", children: roleMeta.specialtyDesc }),
+		                  /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("span", { className: "p5-baton-brain-pill", children: [
 		                    "\u72EC\u7ACB\u5927\u8111\uFF1A",
 		                    brainModel
 		                  ] })
@@ -8276,9 +22012,9 @@ window.__ModuleLoader__.load({
 		              mate.id
 		            );
 		          }) }),
-		          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-baton-presets", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "p5-baton-preset-label", children: "\u5FEB\u6377\u4EA4\u63A5\u6307\u4EE4\uFF1A" }),
-		            BATON_PRESET_INSTRUCTIONS.map((preset) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-baton-presets", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "p5-baton-preset-label", children: "\u5FEB\u6377\u4EA4\u63A5\u6307\u4EE4\uFF1A" }),
+		            BATON_PRESET_INSTRUCTIONS.map((preset) => /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
 		              "button",
 		              {
 		                type: "button",
@@ -8289,8 +22025,8 @@ window.__ModuleLoader__.load({
 		              preset
 		            ))
 		          ] }),
-		          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-baton-input-row", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-baton-input-row", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
 		              "input",
 		              {
 		                type: "text",
@@ -8301,7 +22037,7 @@ window.__ModuleLoader__.load({
 		                placeholder: "\u53EF\u9009\uFF1A\u8865\u5145\u4E00\u53E5\u4EA4\u63A5\u53EE\u5631\uFF08\u5C06\u8FDE\u540C\u672C\u8F6E\u6458\u8981\u4E0E\u4EE3\u7801 Diff \u4E00\u8D77\u4F20\u9012\u7ED9\u5979\uFF09\u2026"
 		              }
 		            ),
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
 		              "button",
 		              {
 		                type: "submit",
@@ -8330,7 +22066,7 @@ window.__ModuleLoader__.load({
 		  const fromName = fromPack.name.split("\uFF08")[0];
 		  const toName = toPack.name.split("\uFF08")[0];
 		  const toRole = CHARACTER_ROLE_META[data.toCharacterId]?.specialtyTag ?? "\u63A5\u529B\u767B\u573A";
-		  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+		  return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
 		    "div",
 		    {
 		      className: "p5-baton-cutin",
@@ -8339,10 +22075,10 @@ window.__ModuleLoader__.load({
 		        "--baton-to-color": toPack.themeColor
 		      },
 		      onClick: onDismiss,
-		      children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-baton-cutin-slash", children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-baton-relay-row", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-baton-fighter", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+		      children: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-baton-cutin-slash", children: [
+		        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-baton-relay-row", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-baton-fighter", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
 		              "img",
 		              {
 		                src: `/characters/${data.fromCharacterId}/art/portrait.png`,
@@ -8350,14 +22086,14 @@ window.__ModuleLoader__.load({
 		                className: "p5-baton-fighter-img"
 		              }
 		            ),
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-baton-fighter-meta", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "p5-baton-fighter-tag", children: "HANDOFF FROM // \u4EA4\u68D2" }),
-		              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("strong", { className: "p5-baton-fighter-name", children: fromName })
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-baton-fighter-meta", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "p5-baton-fighter-tag", children: "HANDOFF FROM // \u4EA4\u68D2" }),
+		              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("strong", { className: "p5-baton-fighter-name", children: fromName })
 		            ] })
 		          ] }),
-		          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-baton-lightning-hub", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-baton-lightning-bolt", children: "\u26A1 AGENT RELAY // \u6362\u624B\u63A5\u529B! \u2605" }) }),
-		          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-baton-fighter is-to", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "p5-baton-lightning-hub", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "p5-baton-lightning-bolt", children: "\u26A1 AGENT RELAY // \u6362\u624B\u63A5\u529B! \u2605" }) }),
+		          /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-baton-fighter is-to", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
 		              "img",
 		              {
 		                src: `/characters/${data.toCharacterId}/art/portrait.png`,
@@ -8365,16 +22101,16 @@ window.__ModuleLoader__.load({
 		                className: "p5-baton-fighter-img"
 		              }
 		            ),
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-baton-fighter-meta", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "p5-baton-fighter-tag", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-baton-fighter-meta", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("span", { className: "p5-baton-fighter-tag", children: [
 		                "RELAY TO // ",
 		                toRole
 		              ] }),
-		              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("strong", { className: "p5-baton-fighter-name", children: toName })
+		              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("strong", { className: "p5-baton-fighter-name", children: toName })
 		            ] })
 		          ] })
 		        ] }),
-		        data.summary && /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-baton-summary-bar", children: data.summary })
+		        data.summary && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "p5-baton-summary-bar", children: data.summary })
 		      ] })
 		    },
 		    `baton_cutin_${data.key}`
@@ -8392,7 +22128,7 @@ window.__ModuleLoader__.load({
 		  const pack = getCachedCharacterPack(data.characterId);
 		  const shortName = pack.name.split("\uFF08")[0] || pack.name;
 		  const portraitSrc = resolveCharacterAssetUrl(data.characterId, pack.art.portrait) || `/characters/${data.characterId}/art/portrait.png`;
-		  return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
+		  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
 		    "aside",
 		    {
 		      className: "p5-navi-cutin",
@@ -8403,16 +22139,16 @@ window.__ModuleLoader__.load({
 		      onClick: onDismiss,
 		      title: "\u70B9\u51FB\u5173\u95ED\u573A\u5916\u652F\u63F4\u63D0\u793A",
 		      children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-navi-callout", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-navi-callout-head", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "p5-navi-badge", children: "NAVI // \u573A\u5916\u652F\u63F4" }),
-		            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("strong", { className: "p5-navi-speaker", children: shortName })
+		        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-navi-callout", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-navi-callout-head", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "p5-navi-badge", children: "NAVI // \u573A\u5916\u652F\u63F4" }),
+		            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("strong", { className: "p5-navi-speaker", children: shortName })
 		          ] }),
-		          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-navi-text", children: data.text })
+		          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "p5-navi-text", children: data.text })
 		        ] }),
-		        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "p5-navi-diamond-wrap", "aria-hidden": "true", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-navi-diamond-ring" }),
-		          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "p5-navi-diamond-frame", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-navi-diamond-wrap", "aria-hidden": "true", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "p5-navi-diamond-ring" }),
+		          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "p5-navi-diamond-frame", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
 		            "img",
 		            {
 		              src: portraitSrc,
@@ -8429,7 +22165,7 @@ window.__ModuleLoader__.load({
 		
 		// src/stage/components/OnboardingCard.tsx
 		var import_react12 = require("react");
-		var import_jsx_runtime14 = require("react/jsx-runtime");
+		var import_jsx_runtime15 = require("react/jsx-runtime");
 		function isAbsoluteProjectPath(value) {
 		  const trimmed = value.trim();
 		  if (!trimmed || trimmed.startsWith("~")) return false;
@@ -8501,7 +22237,7 @@ window.__ModuleLoader__.load({
 		    }
 		    onStartWithDir(trimmed);
 		  };
-		  return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+		  return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
 		    "div",
 		    {
 		      className: "p5-onboard-card",
@@ -8509,13 +22245,13 @@ window.__ModuleLoader__.load({
 		      role: "region",
 		      "aria-label": "\u9009\u62E9\u5DE5\u4F5C\u6587\u4EF6\u5939",
 		      children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-onboard-ribbon", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "p5-onboard-ribbon-left", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("strong", { className: "p5-onboard-title", children: [
+		        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-onboard-ribbon", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-onboard-ribbon-left", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("strong", { className: "p5-onboard-title", children: [
 		            "\u5148\u9009\u62E9\u4E00\u4E2A\u5DE5\u4F5C\u6587\u4EF6\u5939\uFF0C\u8BA9",
 		            shortName,
 		            "\u5F00\u59CB\u5E2E\u4F60\u5E72\u6D3B"
 		          ] }) }),
-		          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
 		            "button",
 		            {
 		              type: "button",
@@ -8526,10 +22262,10 @@ window.__ModuleLoader__.load({
 		            }
 		          )
 		        ] }),
-		        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-onboard-body", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("form", { className: "p5-onboard-form", onSubmit: handleSubmit, children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "p5-onboard-input-row", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-onboard-body", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("form", { className: "p5-onboard-form", onSubmit: handleSubmit, children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-onboard-input-row", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
 		                "input",
 		                {
 		                  type: "text",
@@ -8544,7 +22280,7 @@ window.__ModuleLoader__.load({
 		                  autoComplete: "off"
 		                }
 		              ),
-		              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
 		                "button",
 		                {
 		                  type: "button",
@@ -8555,7 +22291,7 @@ window.__ModuleLoader__.load({
 		                  children: browsing ? "\u6253\u5F00\u4E2D\u2026" : "\u{1F4C1} \u9009\u62E9\u6587\u4EF6\u5939"
 		                }
 		              ),
-		              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
 		                "button",
 		                {
 		                  type: "submit",
@@ -8566,7 +22302,7 @@ window.__ModuleLoader__.load({
 		                }
 		              )
 		            ] }),
-		            localError && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+		            localError && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
 		              "div",
 		              {
 		                className: "p5-onboard-error-msg",
@@ -8576,14 +22312,14 @@ window.__ModuleLoader__.load({
 		              }
 		            )
 		          ] }),
-		          settings.recentProjects.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+		          settings.recentProjects.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
 		            "div",
 		            {
 		              className: "p5-onboard-recent",
 		              "data-testid": "onboarding-recent-section",
 		              children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "p5-onboard-recent-label", children: "\u6700\u8FD1\u6253\u5F00\u7684\u6587\u4EF6\u5939\uFF1A" }),
-		                /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "p5-onboard-recent-chips", children: settings.recentProjects.map((dir) => /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+		                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-onboard-recent-label", children: "\u6700\u8FD1\u6253\u5F00\u7684\u6587\u4EF6\u5939\uFF1A" }),
+		                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-onboard-recent-chips", children: settings.recentProjects.map((dir) => /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -8607,7 +22343,7 @@ window.__ModuleLoader__.load({
 		};
 		
 		// src/stage/StageApp.tsx
-		var import_jsx_runtime15 = require("react/jsx-runtime");
+		var import_jsx_runtime16 = require("react/jsx-runtime");
 		var HUD_STATUS_TEXT = {
 		  idle: { zh: "\u5F85\u673A", en: "STANDBY", gauge: 38 },
 		  thinking: { zh: "\u601D\u8003\u4E2D", en: "THINKING", gauge: 72 },
@@ -8655,108 +22391,49 @@ window.__ModuleLoader__.load({
 		  const matches = base.match(/[A-Za-z0-9._-]+|[^\sA-Za-z0-9._-]/g);
 		  return matches && matches.length > 0 ? matches : [base];
 		}
-		function stripTypingMarkdown(text) {
-		  return text.replace(/```[a-zA-Z0-9_-]*\n?/g, "").replace(/`/g, "").replace(/\*\*/g, "").replace(/^#{1,4}\s+/gm, "");
+		function stripTypingMarkdown(text7) {
+		  return text7.replace(/```[a-zA-Z0-9_-]*\n?/g, "").replace(/`/g, "").replace(/\*\*/g, "").replace(/^#{1,4}\s+/gm, "");
 		}
-		function renderInlineMarkdown(line, keyPrefix) {
-		  const segments = line.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
-		  const parts = [];
-		  segments.forEach((seg, idx) => {
-		    if (!seg) return;
-		    if (seg.startsWith("`") && seg.endsWith("`") && seg.length > 2) {
-		      parts.push(
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("code", { className: "p5-md-code", children: seg.slice(1, -1) }, `${keyPrefix}-code-${idx}`)
-		      );
-		    } else if (seg.startsWith("**") && seg.endsWith("**") && seg.length > 4) {
-		      parts.push(
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("strong", { className: "p5-md-bold", children: seg.slice(2, -2) }, `${keyPrefix}-bold-${idx}`)
-		      );
-		    } else {
-		      parts.push(seg);
-		    }
-		  });
-		  return parts.length === 1 ? parts[0] : parts;
+		function stopLinkBubble(e) {
+		  e.stopPropagation();
 		}
-		function renderFormattedText(text) {
-		  if (!text) return null;
-		  if (!text.includes("```") && !text.includes("`") && !text.includes("**") && !text.includes("\n")) {
-		    return text;
+		var MD_COMPONENTS = {
+		  p: ({ node: _n, ...props }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-md-para", ...props }),
+		  strong: ({ node: _n, ...props }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { className: "p5-md-bold", ...props }),
+		  h1: ({ node: _n, children }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-md-para", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { className: "p5-md-heading", children }) }),
+		  h2: ({ node: _n, children }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-md-para", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { className: "p5-md-heading", children }) }),
+		  h3: ({ node: _n, children }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-md-para", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { className: "p5-md-heading", children }) }),
+		  h4: ({ node: _n, children }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-md-para", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { className: "p5-md-heading", children }) }),
+		  h5: ({ node: _n, children }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-md-para", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { className: "p5-md-heading", children }) }),
+		  h6: ({ node: _n, children }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-md-para", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { className: "p5-md-heading", children }) }),
+		  ul: ({ node: _n, ...props }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("ul", { className: "p5-md-list", ...props }),
+		  ol: ({ node: _n, ...props }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("ol", { className: "p5-md-list p5-md-list--ordered", ...props }),
+		  blockquote: ({ node: _n, ...props }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("blockquote", { className: "p5-md-quote", ...props }),
+		  hr: () => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("hr", { className: "p5-md-hr" }),
+		  a: ({ node: _n, href, children }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("a", { className: "p5-md-link", href, target: "_blank", rel: "noopener noreferrer", onClick: stopLinkBubble, children }),
+		  // 不自动加载远程图片，只显示成链接
+		  img: ({ node: _n, src, alt }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("a", { className: "p5-md-link", href: src, target: "_blank", rel: "noopener noreferrer", onClick: stopLinkBubble, children: [
+		    "\u{1F5BC} ",
+		    alt || "\u56FE\u7247"
+		  ] }),
+		  table: ({ node: _n, ...props }) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-md-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("table", { className: "p5-md-table", ...props }) }),
+		  pre: ({ node: node2, children }) => {
+		    const codeEl = node2?.children?.[0];
+		    const cls = codeEl?.properties?.className;
+		    const first = Array.isArray(cls) ? String(cls[0] ?? "") : "";
+		    const lang = first.startsWith("language-") ? first.slice("language-".length) : void 0;
+		    return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("pre", { className: "p5-md-pre", "data-lang": lang, children });
+		  },
+		  code: ({ node: _n, className, children, ...props }) => {
+		    const isBlock = /language-/.test(className ?? "") || String(children ?? "").includes("\n");
+		    if (isBlock) return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("code", { className, ...props, children });
+		    return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("code", { className: "p5-md-code", ...props, children });
 		  }
-		  const blocks = [];
-		  let blockIdx = 0;
-		  const pushProseSegment = (segment, segKey) => {
-		    const rawLines = segment.replace(/\r\n/g, "\n").split("\n");
-		    let listBuffer = [];
-		    let paraBuffer = [];
-		    const flushList = () => {
-		      if (listBuffer.length === 0) return;
-		      blocks.push(
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("ul", { className: "p5-md-list", children: listBuffer.map((item) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("li", { children: item.content }, item.key)) }, `${segKey}-ul-${blockIdx++}`)
-		      );
-		      listBuffer = [];
-		    };
-		    const flushPara = () => {
-		      if (paraBuffer.length === 0) return;
-		      blocks.push(
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-md-para", children: paraBuffer }, `${segKey}-p-${blockIdx++}`)
-		      );
-		      paraBuffer = [];
-		    };
-		    rawLines.forEach((rawLine, lineIdx) => {
-		      const trimmed = rawLine.trim();
-		      if (!trimmed) {
-		        flushList();
-		        flushPara();
-		        return;
-		      }
-		      const bulletMatch = trimmed.match(/^[-*•]\s+(.*)$/) || trimmed.match(/^\d+\.\s+(.*)$/);
-		      if (bulletMatch) {
-		        flushPara();
-		        listBuffer.push({
-		          key: `${segKey}-li-${lineIdx}`,
-		          content: renderInlineMarkdown(
-		            bulletMatch[1],
-		            `${segKey}-li-${lineIdx}`
-		          )
-		        });
-		        return;
-		      }
-		      flushList();
-		      const headingMatch = trimmed.match(/^#{1,4}\s+(.*)$/);
-		      const inlineNode = headingMatch ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("strong", { className: "p5-md-heading", children: renderInlineMarkdown(headingMatch[1], `${segKey}-h-${lineIdx}`) }, `${segKey}-h-${lineIdx}`) : renderInlineMarkdown(rawLine, `${segKey}-ln-${lineIdx}`);
-		      if (paraBuffer.length > 0) {
-		        paraBuffer.push(/* @__PURE__ */ (0, import_jsx_runtime15.jsx)("br", {}, `${segKey}-br-${lineIdx}`));
-		      }
-		      paraBuffer.push(inlineNode);
-		    });
-		    flushList();
-		    flushPara();
-		  };
-		  const fenceParts = text.split(/(```[a-zA-Z0-9_-]*\n?[\s\S]*?```)/g);
-		  fenceParts.forEach((part, idx) => {
-		    if (!part) return;
-		    if (part.startsWith("```") && part.endsWith("```") && part.length >= 6) {
-		      const inner = part.slice(3, -3);
-		      const newlineIdx = inner.indexOf("\n");
-		      const firstLine = newlineIdx >= 0 ? inner.slice(0, newlineIdx).trim() : "";
-		      const isLangToken = /^[a-zA-Z0-9_-]{1,20}$/.test(firstLine);
-		      const codeBody = (newlineIdx >= 0 && isLangToken ? inner.slice(newlineIdx + 1) : inner).replace(/\n$/, "");
-		      blocks.push(
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
-		          "pre",
-		          {
-		            className: "p5-md-pre",
-		            "data-lang": isLangToken ? firstLine : void 0,
-		            children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("code", { children: codeBody })
-		          },
-		          `pre-${blockIdx++}`
-		        )
-		      );
-		    } else {
-		      pushProseSegment(part, `seg-${idx}`);
-		    }
-		  });
-		  return blocks.length === 1 ? blocks[0] : blocks;
+		};
+		var MD_REMARK_PLUGINS = [remarkGfm];
+		function renderFormattedText(text7) {
+		  if (!text7) return null;
+		  return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Markdown, { remarkPlugins: MD_REMARK_PLUGINS, components: MD_COMPONENTS, children: text7 });
 		}
 		function formatStageModelBanner(modelName, fallbackCodename) {
 		  const raw = (modelName || "").trim();
@@ -9223,10 +22900,13 @@ window.__ModuleLoader__.load({
 		  const fullLineText = state.currentLine?.text ?? "";
 		  const currentLineKey = state.currentLine?.lineKey ?? "";
 		  const currentReplaceVersion = state.currentLine?.replaceVersion ?? 0;
+		  const currentLineInstant = state.currentLine?.instant === true;
 		  (0, import_react13.useEffect)(() => {
 		    const prev = prevLineTrackRef.current;
 		    const isInPlaceReplace = currentReplaceVersion > 0 && currentReplaceVersion !== prev.replaceVersion;
-		    if (isInPlaceReplace) {
+		    if (currentLineInstant && currentLineKey !== prev.lineKey) {
+		      setTypedLength(fullLineText.length);
+		    } else if (isInPlaceReplace) {
 		      if (prev.wasTyping) {
 		        setTypedLength(0);
 		      } else {
@@ -9239,9 +22919,9 @@ window.__ModuleLoader__.load({
 		    prevLineTrackRef.current = {
 		      lineKey: currentLineKey,
 		      replaceVersion: currentReplaceVersion,
-		      wasTyping: true
+		      wasTyping: !currentLineInstant
 		    };
-		  }, [currentLineKey, currentReplaceVersion, fullLineText]);
+		  }, [currentLineKey, currentReplaceVersion, fullLineText, currentLineInstant]);
 		  const isTypingLine = typedLength < fullLineText.length;
 		  (0, import_react13.useEffect)(() => {
 		    prevLineTrackRef.current.wasTyping = isTypingLine;
@@ -9280,8 +22960,8 @@ window.__ModuleLoader__.load({
 		    if (!nextCharId || state.turnActive) return;
 		    sourceRef.current?.switchCharacter(nextCharId);
 		  };
-		  const handleUpdateSettings = (patch) => {
-		    sourceRef.current?.updateSettings(patch);
+		  const handleUpdateSettings = (patch2) => {
+		    sourceRef.current?.updateSettings(patch2);
 		  };
 		  const handleListModels = (target) => {
 		    dispatch({ type: "MARK_MODELS_LOADING", target });
@@ -9324,9 +23004,9 @@ window.__ModuleLoader__.load({
 		    dispatch({ type: "MARK_GIT_LOADING" });
 		    sourceRef.current?.requestGitStatus?.();
 		  };
-		  const handleRevertGitFile = (path) => {
+		  const handleRevertGitFile = (path2) => {
 		    playSfx("deny");
-		    sourceRef.current?.revertGitFile?.(path);
+		    sourceRef.current?.revertGitFile?.(path2);
 		  };
 		  const handleCommitGit = (message) => {
 		    playSfx("allow");
@@ -9594,7 +23274,7 @@ window.__ModuleLoader__.load({
 		    (e) => e.type === "user_message" || e.type === "worker_text" || e.type === "tool_end"
 		  );
 		  if (state.engineeringView) {
-		    return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		    return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		      EngineeringView,
 		      {
 		        events: state.events,
@@ -9641,7 +23321,7 @@ window.__ModuleLoader__.load({
 		    "--char-theme-color": character.themeColor,
 		    "--char-accent-color": character.accentColor ?? character.themeColor
 		  };
-		  return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		  return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		    "div",
 		    {
 		      className: `p5-stage-viewport${isNativeApp ? " is-native-app" : ""}${embeddedInDsh ? " is-dsh-embedded" : ""}`,
@@ -9649,26 +23329,26 @@ window.__ModuleLoader__.load({
 		      "data-active-character": character.id,
 		      style: viewportStyle,
 		      children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-bg-crimson-wedge", "aria-hidden": "true" }),
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-bg-halftone", "aria-hidden": "true" }),
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-bg-right-red-corner", "aria-hidden": "true" }),
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-bg-right-halftone", "aria-hidden": "true" }),
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-bg-vertical-watermark", "aria-hidden": "true", children: "CHARACTER" }),
-		        isDisconnected && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-bg-crimson-wedge", "aria-hidden": "true" }),
+		        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-bg-halftone", "aria-hidden": "true" }),
+		        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-bg-right-red-corner", "aria-hidden": "true" }),
+		        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-bg-right-halftone", "aria-hidden": "true" }),
+		        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-bg-vertical-watermark", "aria-hidden": "true", children: "CHARACTER" }),
+		        isDisconnected && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		          "div",
 		          {
 		            className: "p5-disconnect-banner",
 		            "data-testid": "disconnect-banner",
 		            role: "status",
 		            children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-disconnect-left", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-disconnect-badge", children: "OFFLINE // \u4FE1\u53F7\u4E2D\u65AD" }),
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("strong", { className: "p5-disconnect-title", children: "\u9C7C\u5858\u65AD\u7EBF\uFF0C\u91CD\u8FDE\u4E2D\u2026" }),
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-disconnect-detail", children: connStatus.hasEverConnected ? `\u6B63\u5728\u7B2C ${connStatus.attempt} \u6B21\u91CD\u8FDE \u2014 \u82E5\u670D\u52A1\u5DF2\u505C\u6B62\u8BF7\u8FD0\u884C\uFF1A` : `\u5C1A\u672A\u8FDE\u4E0A\u672C\u5730\u670D\u52A1\uFF08\u7B2C ${Math.max(1, connStatus.attempt)} \u6B21\u5C1D\u8BD5\uFF09\u2014 \u8BF7\u542F\u52A8\u670D\u52A1\uFF1A` }),
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("code", { className: "p5-disconnect-cmd", children: "npm run dev:server" })
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-disconnect-left", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-disconnect-badge", children: "OFFLINE // \u4FE1\u53F7\u4E2D\u65AD" }),
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { className: "p5-disconnect-title", children: "\u9C7C\u5858\u65AD\u7EBF\uFF0C\u91CD\u8FDE\u4E2D\u2026" }),
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-disconnect-detail", children: connStatus.hasEverConnected ? `\u6B63\u5728\u7B2C ${connStatus.attempt} \u6B21\u91CD\u8FDE \u2014 \u82E5\u670D\u52A1\u5DF2\u505C\u6B62\u8BF7\u8FD0\u884C\uFF1A` : `\u5C1A\u672A\u8FDE\u4E0A\u672C\u5730\u670D\u52A1\uFF08\u7B2C ${Math.max(1, connStatus.attempt)} \u6B21\u5C1D\u8BD5\uFF09\u2014 \u8BF7\u542F\u52A8\u670D\u52A1\uFF1A` }),
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("code", { className: "p5-disconnect-cmd", children: "npm run dev:server" })
 		              ] }),
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-disconnect-actions", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-disconnect-actions", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -9678,7 +23358,7 @@ window.__ModuleLoader__.load({
 		                    children: "\u21BB \u7ACB\u5373\u91CD\u8FDE"
 		                  }
 		                ),
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                  "a",
 		                  {
 		                    href: "?demo=1",
@@ -9691,33 +23371,33 @@ window.__ModuleLoader__.load({
 		            ]
 		          }
 		        ),
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-main-grid", children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("aside", { className: "p5-left-column", "data-testid": "hud-layer", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-brand-strip", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-brand-tag", children: "BIGFISH STAGE" }),
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-main-grid", children: [
+		          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("aside", { className: "p5-left-column", "data-testid": "hud-layer", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-brand-strip", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-brand-tag", children: "BIGFISH STAGE" }),
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                "div",
 		                {
 		                  className: `p5-live-pill mode-${sourceMode}`,
 		                  "data-testid": "data-source-badge",
 		                  children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                      "span",
 		                      {
 		                        className: `p5-live-dot status-${state.hudStatus}`
 		                      }
 		                    ),
-		                    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: sourceMode === "demo" ? "DEMO \xB7 \u5267\u672C\u6F14\u793A" : connStatus.state === "connected" ? "\u5B9E\u65F6\u8FDE\u63A5 \xB7 \u5DF2\u5C31\u7EEA" : "\u8FDE\u63A5\u4E2D\u2026" })
+		                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: sourceMode === "demo" ? "DEMO \xB7 \u5267\u672C\u6F14\u793A" : connStatus.state === "connected" ? "\u5B9E\u65F6\u8FDE\u63A5 \xB7 \u5DF2\u5C31\u7EEA" : "\u8FDE\u63A5\u4E2D\u2026" })
 		                  ]
 		                }
 		              )
 		            ] }),
-		            /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		              "div",
 		              {
 		                className: "p5-portrait-stage p5-portrait-stage--theme",
 		                children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                    "div",
 		                    {
 		                      className: "p5-char-tilted-card",
@@ -9725,16 +23405,16 @@ window.__ModuleLoader__.load({
 		                      "aria-hidden": "true"
 		                    }
 		                  ),
-		                  /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                    "div",
 		                    {
 		                      className: "p5-portrait-emotion-tag",
 		                      "data-testid": "emotion-badge",
 		                      title: `${emotionMeta.en} \xB7 ${emotionMeta.zh}`,
-		                      children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "emotion-zh", children: emotionMeta.zh })
+		                      children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "emotion-zh", children: emotionMeta.zh })
 		                    }
 		                  ),
-		                  /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                    CharacterRenderer,
 		                    {
 		                      characterId: character.id,
@@ -9753,8 +23433,8 @@ window.__ModuleLoader__.load({
 		              },
 		              `stage_frame_${state.characterSwitchKey}`
 		            ),
-		            /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-char-info-cluster", "data-testid": "hud-status-card", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-char-info-cluster", "data-testid": "hud-status-card", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                "div",
 		                {
 		                  className: "p5-char-codename-giant",
@@ -9762,13 +23442,13 @@ window.__ModuleLoader__.load({
 		                  children: shortNickname
 		                }
 		              ),
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                "div",
 		                {
 		                  className: "p5-char-name-pill p5-char-name-pill--interactive",
 		                  ref: stageModelPopoverRef,
 		                  children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                      "button",
 		                      {
 		                        type: "button",
@@ -9787,15 +23467,15 @@ window.__ModuleLoader__.load({
 		                          }
 		                        },
 		                        children: [
-		                          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-char-name-main", children: formatStageModelBanner(
+		                          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-char-name-main", children: formatStageModelBanner(
 		                            state.serverSettings.worker.model || state.modelName,
 		                            character.codename
 		                          ) }),
-		                          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-stage-model-caret", "aria-hidden": "true", children: stageModelPickerOpen ? "\u25B4" : "\u25BE" })
+		                          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-stage-model-caret", "aria-hidden": "true", children: stageModelPickerOpen ? "\u25B4" : "\u25BE" })
 		                        ]
 		                      }
 		                    ),
-		                    effortOptions.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                    effortOptions.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                      "button",
 		                      {
 		                        type: "button",
@@ -9815,7 +23495,7 @@ window.__ModuleLoader__.load({
 		                        ]
 		                      }
 		                    ),
-		                    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                      "span",
 		                      {
 		                        className: "p5-speaker-codename-sr",
@@ -9823,18 +23503,18 @@ window.__ModuleLoader__.load({
 		                        children: state.modelName
 		                      }
 		                    ),
-		                    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                      "span",
 		                      {
 		                        className: `p5-char-status-inline status-${state.hudStatus}`,
 		                        "data-testid": "hud-status-text",
 		                        children: [
-		                          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { children: [
+		                          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { children: [
 		                            "\u2605 ",
 		                            hudStatusMeta.zh
 		                          ] }),
-		                          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: "\xB7" }),
-		                          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("strong", { "data-testid": "hud-elapsed-time", children: [
+		                          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: "\xB7" }),
+		                          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("strong", { "data-testid": "hud-elapsed-time", children: [
 		                            turnDurationSec,
 		                            "s"
 		                          ] })
@@ -9861,7 +23541,7 @@ window.__ModuleLoader__.load({
 		                        handleUpdateSettings({ worker: { model: clean } });
 		                        setStageModelPickerOpen(false);
 		                      };
-		                      return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                      return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                        "div",
 		                        {
 		                          className: "p5-stage-model-popover",
@@ -9869,12 +23549,12 @@ window.__ModuleLoader__.load({
 		                          role: "dialog",
 		                          "aria-label": "\u5207\u6362\u9A71\u52A8\u6A21\u578B",
 		                          children: [
-		                            /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-stage-model-pop-head", children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-stage-model-pop-title", children: [
-		                                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-stage-model-pop-tag", children: "MODEL" }),
-		                                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: "\u9009\u62E9\u5F53\u524D\u9A71\u52A8\u6A21\u578B" })
+		                            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-stage-model-pop-head", children: [
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-stage-model-pop-title", children: [
+		                                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-stage-model-pop-tag", children: "MODEL" }),
+		                                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: "\u9009\u62E9\u5F53\u524D\u9A71\u52A8\u6A21\u578B" })
 		                              ] }),
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                "button",
 		                                {
 		                                  type: "button",
@@ -9885,7 +23565,7 @@ window.__ModuleLoader__.load({
 		                                }
 		                              )
 		                            ] }),
-		                            /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                              "form",
 		                              {
 		                                className: "p5-stage-model-search-row",
@@ -9898,8 +23578,8 @@ window.__ModuleLoader__.load({
 		                                  }
 		                                },
 		                                children: [
-		                                  /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-stage-model-search-icon", children: "\u2315" }),
-		                                  /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-stage-model-search-icon", children: "\u2315" }),
+		                                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                    "input",
 		                                    {
 		                                      type: "text",
@@ -9914,9 +23594,9 @@ window.__ModuleLoader__.load({
 		                                ]
 		                              }
 		                            ),
-		                            effortOptions.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-effort-row", "data-testid": "reasoning-effort-row", children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-effort-row-label", children: "\u601D\u8003\u5F3A\u5EA6" }),
-		                              effortOptions.map((e) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                            effortOptions.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-effort-row", "data-testid": "reasoning-effort-row", children: [
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-effort-row-label", children: "\u601D\u8003\u5F3A\u5EA6" }),
+		                              effortOptions.map((e) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                "button",
 		                                {
 		                                  type: "button",
@@ -9931,17 +23611,17 @@ window.__ModuleLoader__.load({
 		                                e.id
 		                              ))
 		                            ] }),
-		                            /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-stage-model-list", role: "listbox", children: [
-		                              state.workerModels.loading && mergedModels.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-stage-model-empty", children: "\u6B63\u5728\u8BFB\u53D6\u53EF\u7528\u6A21\u578B\u5217\u8868\u2026" }),
-		                              !state.workerModels.loading && filtered.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-stage-model-empty", children: stageModelQuery.trim() ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-stage-model-list", role: "listbox", children: [
+		                              state.workerModels.loading && mergedModels.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-stage-model-empty", children: "\u6B63\u5728\u8BFB\u53D6\u53EF\u7528\u6A21\u578B\u5217\u8868\u2026" }),
+		                              !state.workerModels.loading && filtered.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-stage-model-empty", children: stageModelQuery.trim() ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                                "button",
 		                                {
 		                                  type: "button",
 		                                  className: "p5-stage-model-item is-custom-apply",
 		                                  onClick: () => applyModelChoice(stageModelQuery),
 		                                  children: [
-		                                    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: "\u76F4\u63A5\u4F7F\u7528\u81EA\u5B9A\u4E49\u6A21\u578B\uFF1A" }),
-		                                    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("strong", { children: stageModelQuery.trim() })
+		                                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: "\u76F4\u63A5\u4F7F\u7528\u81EA\u5B9A\u4E49\u6A21\u578B\uFF1A" }),
+		                                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { children: stageModelQuery.trim() })
 		                                  ]
 		                                }
 		                              ) : "\u6682\u65E0\u6A21\u578B\u5217\u8868\uFF0C\u70B9\u51FB\u4E0B\u65B9\u8FDB\u5165\u6A21\u578B\u8BBE\u7F6E\u914D\u7F6E\u63A5\u53E3" }),
@@ -9951,7 +23631,7 @@ window.__ModuleLoader__.load({
 		                                const shortId = slashIdx >= 0 ? m.slice(slashIdx + 1) : m;
 		                                const prefix = slashIdx > 0 ? m.slice(0, slashIdx) : "";
 		                                const isRec = recList.includes(m);
-		                                return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                                return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                                  "button",
 		                                  {
 		                                    type: "button",
@@ -9960,19 +23640,19 @@ window.__ModuleLoader__.load({
 		                                    className: `p5-stage-model-item ${isCurrent ? "is-active" : ""}`,
 		                                    onClick: () => applyModelChoice(m),
 		                                    children: [
-		                                      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-stage-model-item-main", children: [
-		                                        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-stage-model-item-name", children: isCurrent ? `\u2713 ${shortId}` : shortId }),
-		                                        isRec && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-stage-model-rec-pill", children: "\u63A8\u8350" })
+		                                      /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-stage-model-item-main", children: [
+		                                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-stage-model-item-name", children: isCurrent ? `\u2713 ${shortId}` : shortId }),
+		                                        isRec && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-stage-model-rec-pill", children: "\u63A8\u8350" })
 		                                      ] }),
-		                                      prefix && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-stage-model-item-prefix", children: prefix })
+		                                      prefix && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-stage-model-item-prefix", children: prefix })
 		                                    ]
 		                                  },
 		                                  m
 		                                );
 		                              })
 		                            ] }),
-		                            /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-stage-model-pop-foot", children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-stage-model-pop-foot", children: [
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                "button",
 		                                {
 		                                  type: "button",
@@ -9981,7 +23661,7 @@ window.__ModuleLoader__.load({
 		                                  children: "\u21BB \u5237\u65B0\u5217\u8868"
 		                                }
 		                              ),
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                "button",
 		                                {
 		                                  type: "button",
@@ -10005,16 +23685,16 @@ window.__ModuleLoader__.load({
 		                  ]
 		                }
 		              ),
-		              isLongWaiting && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		              isLongWaiting && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                "div",
 		                {
 		                  className: "p5-hud-wait-alert",
 		                  "data-testid": "hud-idle-wait-timer",
 		                  children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-wait-pulse" }),
-		                    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-wait-pulse" }),
+		                    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { children: [
 		                      "\u6DF1\u5EA6\u601D\u8003\u4E2D \xB7 \u5DF2\u7B49\u5F85 ",
-		                      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("strong", { children: [
+		                      /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("strong", { children: [
 		                        idleWaitSec,
 		                        "s"
 		                      ] })
@@ -10022,29 +23702,29 @@ window.__ModuleLoader__.load({
 		                  ]
 		                }
 		              ),
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-bottom-left-dock", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-bottom-left-dock", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                  "div",
 		                  {
 		                    className: `p5-context-radar ${contextPercent >= 75 ? "is-high" : contextPercent >= 40 ? "is-mid" : "is-low"}`,
 		                    "data-testid": "context-meter",
 		                    children: [
-		                      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-radar-dial-wrap", children: [
-		                        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                      /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-radar-dial-wrap", children: [
+		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                          "svg",
 		                          {
 		                            className: "p5-radar-svg",
 		                            viewBox: "0 0 64 64",
 		                            "aria-hidden": "true",
 		                            children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                "polygon",
 		                                {
 		                                  className: "p5-radar-outer-star",
 		                                  points: "32,2 39,21 60,18 44,33 54,53 32,43 10,53 20,33 4,18 25,21"
 		                                }
 		                              ),
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                "circle",
 		                                {
 		                                  className: "p5-radar-track",
@@ -10053,7 +23733,7 @@ window.__ModuleLoader__.load({
 		                                  r: "22"
 		                                }
 		                              ),
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                "circle",
 		                                {
 		                                  className: "p5-radar-fill",
@@ -10067,17 +23747,17 @@ window.__ModuleLoader__.load({
 		                            ]
 		                          }
 		                        ),
-		                        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-radar-pct", children: contextCapacityKnown ? `${contextPercent}%` : "\u2014" })
+		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-radar-pct", children: contextCapacityKnown ? `${contextPercent}%` : "\u2014" })
 		                      ] }),
-		                      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-radar-info", children: [
-		                        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-radar-kicker", children: "CONTEXT GAUGE" }),
-		                        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                      /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-radar-info", children: [
+		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-radar-kicker", children: "CONTEXT GAUGE" }),
+		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                          "span",
 		                          {
 		                            className: "p5-radar-tokens",
 		                            "data-testid": "context-meter-value",
-		                            children: contextUsageKnown ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("strong", { children: [
+		                            children: contextUsageKnown ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("strong", { children: [
 		                                usedK,
 		                                "k"
 		                              ] }),
@@ -10086,7 +23766,7 @@ window.__ModuleLoader__.load({
 		                            ] }) : "\u7B49\u5F85\u5F15\u64CE\u7EDF\u8BA1"
 		                          }
 		                        ),
-		                        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                          "button",
 		                          {
 		                            type: "button",
@@ -10102,10 +23782,10 @@ window.__ModuleLoader__.load({
 		                    ]
 		                  }
 		                ),
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-party-medals", "data-testid": "party-bar", children: state.characters.map((ch) => {
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-party-medals", "data-testid": "party-bar", children: state.characters.map((ch) => {
 		                  const isActive = ch.id === character.id;
 		                  const shortLabel = ch.name.split("\uFF08")[0];
-		                  return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                  return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                    "button",
 		                    {
 		                      type: "button",
@@ -10118,15 +23798,15 @@ window.__ModuleLoader__.load({
 		                      onClick: () => handleSwitchCharacter(ch.id),
 		                      title: `${ch.name} (${ch.codename})`,
 		                      children: [
-		                        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-medal-ring", children: ch.portraitUrl ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-medal-ring", children: ch.portraitUrl ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                          "img",
 		                          {
 		                            src: ch.portraitUrl,
 		                            alt: shortLabel,
 		                            className: "p5-party-avatar"
 		                          }
-		                        ) : /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-party-avatar-text", children: shortLabel.slice(0, 2) }) }),
-		                        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-medal-name", children: shortLabel })
+		                        ) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-party-avatar-text", children: shortLabel.slice(0, 2) }) }),
+		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-medal-name", children: shortLabel })
 		                      ]
 		                    },
 		                    ch.id
@@ -10135,12 +23815,12 @@ window.__ModuleLoader__.load({
 		              ] })
 		            ] })
 		          ] }),
-		          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("main", { className: "p5-center-stage", children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("header", { className: "p5-workspace-header", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-workspace-header-left", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-session-switcher-wrap", children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-session-badge", children: "SESSION" }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("main", { className: "p5-center-stage", children: [
+		            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("header", { className: "p5-workspace-header", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-workspace-header-left", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-session-switcher-wrap", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-session-badge", children: "SESSION" }),
+		                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                    SessionListControl,
 		                    {
 		                      sourceRef,
@@ -10148,7 +23828,7 @@ window.__ModuleLoader__.load({
 		                    }
 		                  )
 		                ] }),
-		                sourceMode === "demo" && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                sourceMode === "demo" && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -10159,9 +23839,9 @@ window.__ModuleLoader__.load({
 		                  }
 		                )
 		              ] }),
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-workspace-header-right", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(SfxMuteButton, {}),
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-workspace-header-right", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(SfxMuteButton, {}),
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -10171,11 +23851,11 @@ window.__ModuleLoader__.load({
 		                    title: "\u67E5\u770B\u5DE5\u4F5C\u533A\u5168\u91CF Git \u53D8\u66F4\u3001\u5355\u6587\u4EF6\u64A4\u56DE\u4E0E\u4E00\u952E\u63D0\u4EA4",
 		                    children: [
 		                      "\u{1F5C2} \u4EE3\u7801\u53D8\u66F4",
-		                      state.gitStatus.loaded && state.gitStatus.files.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-trophy-count", children: state.gitStatus.files.length })
+		                      state.gitStatus.loaded && state.gitStatus.files.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-trophy-count", children: state.gitStatus.files.length })
 		                    ]
 		                  }
 		                ),
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -10183,14 +23863,14 @@ window.__ModuleLoader__.load({
 		                    onClick: () => dispatch({ type: "TOGGLE_BACKLOG" }),
 		                    "data-testid": "backlog-open-btn",
 		                    children: [
-		                      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("kbd", { children: "L" }),
+		                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("kbd", { children: "L" }),
 		                      " \u5BF9\u8BDD\u56DE\u770B (",
 		                      backlogCount,
 		                      ")"
 		                    ]
 		                  }
 		                ),
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -10201,12 +23881,12 @@ window.__ModuleLoader__.load({
 		                    }),
 		                    "data-testid": "system-menu-btn",
 		                    children: [
-		                      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("kbd", { children: "ESC" }),
+		                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("kbd", { children: "ESC" }),
 		                      " \u8BBE\u7F6E"
 		                    ]
 		                  }
 		                ),
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -10220,7 +23900,7 @@ window.__ModuleLoader__.load({
 		                    children: "\u5FEB\u8FDB"
 		                  }
 		                ),
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -10233,12 +23913,12 @@ window.__ModuleLoader__.load({
 		                )
 		              ] })
 		            ] }),
-		            /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("section", { className: "p5-dialogue-section", "data-testid": "dialogue-layer", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-dialogue-top-row", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-user-mission-bar", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("strong", { children: "\u5F53\u524D\u6307\u4EE4 //" }),
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-mission-text", children: latestUserMsg && latestUserMsg.type === "user_message" ? latestUserMsg.text : `\u7B49\u5F85${uiCopy.userTitle}\u4E0B\u8FBE\u7B2C\u4E00\u6761\u4EFB\u52A1\u6307\u4EE4\u2026\u2026` }),
-		                state.lastTurnOk !== null && !state.turnActive && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("section", { className: "p5-dialogue-section", "data-testid": "dialogue-layer", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-dialogue-top-row", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-user-mission-bar", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { children: "\u5F53\u524D\u6307\u4EE4 //" }),
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-mission-text", children: latestUserMsg && latestUserMsg.type === "user_message" ? latestUserMsg.text : `\u7B49\u5F85${uiCopy.userTitle}\u4E0B\u8FBE\u7B2C\u4E00\u6761\u4EFB\u52A1\u6307\u4EE4\u2026\u2026` }),
+		                state.lastTurnOk !== null && !state.turnActive && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                    "span",
 		                    {
 		                      className: "p5-mission-done-stamp",
@@ -10246,7 +23926,7 @@ window.__ModuleLoader__.load({
 		                      children: state.lastTurnOk ? "\u2713 \u5DF2\u5B8C\u6210" : "\u25A0 \u5DF2\u4E2D\u6B62"
 		                    }
 		                  ),
-		                  state.lastTurnOk && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                  state.lastTurnOk && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                    "button",
 		                    {
 		                      type: "button",
@@ -10259,19 +23939,19 @@ window.__ModuleLoader__.load({
 		                  )
 		                ] })
 		              ] }) }),
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-comic-bubble-wrap", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-speaker-sticker", children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-comic-bubble-wrap", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-speaker-sticker", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                    "span",
 		                    {
 		                      className: "p5-speaker-chars",
 		                      "data-testid": "dialogue-speaker-name",
 		                      children: tokenizeSpeakerName(dialogueCharacter.name).map(
-		                        (token, idx) => idx === 1 ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-speaker-char-invert", children: token }, idx) : /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-speaker-char-normal", children: token }, idx)
+		                        (token, idx) => idx === 1 ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-speaker-char-invert", children: token }, idx) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-speaker-char-normal", children: token }, idx)
 		                      )
 		                    }
 		                  ),
-		                  /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                    "span",
 		                    {
 		                      className: "p5-speaker-codename-sr",
@@ -10279,7 +23959,7 @@ window.__ModuleLoader__.load({
 		                      children: dialogueCharacter.codename
 		                    }
 		                  ),
-		                  state.currentLine?.source && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                  state.currentLine?.source && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                    "span",
 		                    {
 		                      className: "p5-speaker-source-sr",
@@ -10302,7 +23982,7 @@ window.__ModuleLoader__.load({
 		                  const t1 = Math.min(1, t0 + dlgScroll.thumbFrac);
 		                  const trackPts = `${trackX1 - 3.5},${trackY1 + 0.5} ${trackX1 + 3.5},${trackY1 - 0.5} ${trackX2 + 3.5},${trackY2 - 0.5} ${trackX2 - 3.5},${trackY2 + 0.5}`;
 		                  const thumbPts = `${lerpX(t0) - 4.5},${lerpY(t0) + 0.6} ${lerpX(t0) + 4.5},${lerpY(t0) - 0.6} ${lerpX(t1) + 4.5},${lerpY(t1) - 0.6} ${lerpX(t1) - 4.5},${lerpY(t1) + 0.6}`;
-		                  return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                  return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                    "div",
 		                    {
 		                      ref: dialogueBoxRef,
@@ -10313,7 +23993,7 @@ window.__ModuleLoader__.load({
 		                      "aria-label": "\u89D2\u8272\u5F53\u524D\u53F0\u8BCD",
 		                      title: "\u70B9\u51FB\u5BF9\u8BDD\u6846\u6216\u6309 Space \u7ACB\u5373\u663E\u793A\u6574\u53E5",
 		                      children: [
-		                        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                          "svg",
 		                          {
 		                            className: "p5-dialogue-svg-bg",
@@ -10321,7 +24001,7 @@ window.__ModuleLoader__.load({
 		                            preserveAspectRatio: "none",
 		                            "aria-hidden": "true",
 		                            children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                "polygon",
 		                                {
 		                                  points: polyPts,
@@ -10331,7 +24011,7 @@ window.__ModuleLoader__.load({
 		                                  strokeLinejoin: "miter"
 		                                }
 		                              ),
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                "polygon",
 		                                {
 		                                  points: polyPts,
@@ -10344,7 +24024,7 @@ window.__ModuleLoader__.load({
 		                            ]
 		                          }
 		                        ),
-		                        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                          "svg",
 		                          {
 		                            className: "p5-dialogue-tail-svg",
@@ -10352,14 +24032,14 @@ window.__ModuleLoader__.load({
 		                            preserveAspectRatio: "none",
 		                            "aria-hidden": "true",
 		                            children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                "polygon",
 		                                {
 		                                  points: "180,12 82,34 106,18 4,52 108,42 84,60 180,66",
 		                                  fill: "#09090f"
 		                                }
 		                              ),
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                "polyline",
 		                                {
 		                                  points: "170,13 82,34 106,18 4,52 108,42 84,60 170,65",
@@ -10371,7 +24051,7 @@ window.__ModuleLoader__.load({
 		                                  vectorEffect: "non-scaling-stroke"
 		                                }
 		                              ),
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                "polyline",
 		                                {
 		                                  points: "172,13 82,34 106,18 4,52 108,42 84,60 172,65",
@@ -10386,21 +24066,21 @@ window.__ModuleLoader__.load({
 		                            ]
 		                          }
 		                        ),
-		                        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                          "div",
 		                          {
 		                            ref: dialogueTextRef,
 		                            onScroll: syncDialogueScroll,
-		                            className: `p5-dialogue-text ${isLongDialogue ? "is-long-text" : ""} ${fadeReplaceKey > 0 ? "p5-dialogue-text--fade-replace" : ""}`,
+		                            className: `p5-dialogue-text ${isLongDialogue ? "is-long-text" : ""} ${fadeReplaceKey > 0 ? "p5-dialogue-text--fade-replace" : ""} ${isTypingLine ? "is-typing-raw" : ""}`,
 		                            "data-testid": "dialogue-line-text",
 		                            children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-dialogue-right-slope-spacer", "aria-hidden": "true" }),
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-dialogue-right-slope-spacer", "aria-hidden": "true" }),
 		                              isTypingLine ? stripTypingMarkdown(displayedText) : renderFormattedText(displayedText)
 		                            ]
 		                          },
 		                          fadeReplaceKey
 		                        ),
-		                        dlgScroll.canScroll && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                        dlgScroll.canScroll && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                          "svg",
 		                          {
 		                            className: "p5-dialogue-slant-scrollbar",
@@ -10409,7 +24089,7 @@ window.__ModuleLoader__.load({
 		                            "data-testid": "dialogue-slant-scrollbar",
 		                            onClick: (e) => e.stopPropagation(),
 		                            children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                "polygon",
 		                                {
 		                                  points: `${trackX1 - 10},${trackY1} ${trackX1 + 10},${trackY1} ${trackX2 + 10},${trackY2} ${trackX2 - 10},${trackY2}`,
@@ -10431,7 +24111,7 @@ window.__ModuleLoader__.load({
 		                                  }
 		                                }
 		                              ),
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                "polygon",
 		                                {
 		                                  points: trackPts,
@@ -10441,7 +24121,7 @@ window.__ModuleLoader__.load({
 		                                  style: { pointerEvents: "none" }
 		                                }
 		                              ),
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                "polygon",
 		                                {
 		                                  points: thumbPts,
@@ -10490,14 +24170,14 @@ window.__ModuleLoader__.load({
 		                            ]
 		                          }
 		                        ),
-		                        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                          "span",
 		                          {
 		                            className: `p5-dialogue-cursor p5-cursor-wedge ${isTypingLine ? "is-typing" : "is-ready"} ${dlgScroll.canScroll ? "is-compact-corner" : ""}`,
 		                            "aria-hidden": "true"
 		                          }
 		                        ),
-		                        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                          "button",
 		                          {
 		                            type: "button",
@@ -10517,10 +24197,10 @@ window.__ModuleLoader__.load({
 		                })()
 		              ] })
 		            ] }),
-		            /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("section", { className: "p5-action-section", "data-testid": "action-layer", children: [
-		              state.skillCards.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-deck-header", children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-deck-title-group", children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("section", { className: "p5-action-section", "data-testid": "action-layer", children: [
+		              state.skillCards.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-deck-header", children: [
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-deck-title-group", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                    "span",
 		                    {
 		                      className: "p5-deck-slash-badge",
@@ -10532,7 +24212,7 @@ window.__ModuleLoader__.load({
 		                      ]
 		                    }
 		                  ),
-		                  touchedFiles.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                  touchedFiles.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                    "span",
 		                    {
 		                      className: "p5-deck-summary-text",
@@ -10540,17 +24220,17 @@ window.__ModuleLoader__.load({
 		                      children: [
 		                        "\u6D89\u53CA",
 		                        " ",
-		                        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("strong", { children: touchedFiles.map((f) => f.split("/").pop()).join(", ") }),
-		                        (totalDiffStats.added > 0 || totalDiffStats.removed > 0) && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
+		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { children: touchedFiles.map((f) => f.split("/").pop()).join(", ") }),
+		                        (totalDiffStats.added > 0 || totalDiffStats.removed > 0) && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
 		                          " \xB7 ",
-		                          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "diff-add", children: [
+		                          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { className: "diff-add", children: [
 		                            "+",
 		                            totalDiffStats.added
 		                          ] }),
 		                          " ",
 		                          "/",
 		                          " ",
-		                          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "diff-del", children: [
+		                          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { className: "diff-del", children: [
 		                            "\u2212",
 		                            totalDiffStats.removed
 		                          ] })
@@ -10559,7 +24239,7 @@ window.__ModuleLoader__.load({
 		                    }
 		                  )
 		                ] }),
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -10577,23 +24257,23 @@ window.__ModuleLoader__.load({
 		                  }
 		                )
 		              ] }),
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                "div",
 		                {
 		                  className: "p5-active-skills-zone",
 		                  "data-testid": "action-log-strip",
 		                  children: [
-		                    state.lastError && !needsOnboarding && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                    state.lastError && !needsOnboarding && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                      "div",
 		                      {
 		                        className: "p5-error-notice-card",
 		                        "data-testid": "stage-error-banner",
 		                        children: [
-		                          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-error-notice-left", children: [
-		                            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-error-notice-tag", children: "NOTICE // \u8FD0\u884C\u63D0\u793A" }),
-		                            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-error-notice-msg", children: state.lastError.message })
+		                          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-error-notice-left", children: [
+		                            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-error-notice-tag", children: "NOTICE // \u8FD0\u884C\u63D0\u793A" }),
+		                            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-error-notice-msg", children: state.lastError.message })
 		                          ] }),
-		                          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                            "button",
 		                            {
 		                              type: "button",
@@ -10605,19 +24285,19 @@ window.__ModuleLoader__.load({
 		                        ]
 		                      }
 		                    ),
-		                    compactionState.compactedAt && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                    compactionState.compactedAt && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                      "div",
 		                      {
 		                        className: "p5-compaction-summary-node",
 		                        "data-testid": "compaction-summary-card",
 		                        children: [
-		                          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-compaction-node-badge", children: "\u2726 MEMORY DISTILLED // \u8BB0\u5FC6\u6458\u8981\u5361" }),
-		                          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-compaction-node-text", children: compactionState.summaryText }),
-		                          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-compaction-node-freed", children: compactionState.freedTokens > 0 ? `\u2212${Math.round(compactionState.freedTokens / 1e3)}k Tokens` : "\u5F15\u64CE\u672A\u63D0\u4F9B\u8282\u7701\u6570\u91CF" })
+		                          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-compaction-node-badge", children: "\u2726 MEMORY DISTILLED // \u8BB0\u5FC6\u6458\u8981\u5361" }),
+		                          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-compaction-node-text", children: compactionState.summaryText }),
+		                          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-compaction-node-freed", children: compactionState.freedTokens > 0 ? `\u2212${Math.round(compactionState.freedTokens / 1e3)}k Tokens` : "\u5F15\u64CE\u672A\u63D0\u4F9B\u8282\u7701\u6570\u91CF" })
 		                        ]
 		                      }
 		                    ),
-		                    needsOnboarding ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                    needsOnboarding ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                      OnboardingCard,
 		                      {
 		                        character,
@@ -10625,25 +24305,25 @@ window.__ModuleLoader__.load({
 		                        workerAdapters: state.workerAdapters,
 		                        lastError: state.lastError,
 		                        onStartWithDir: handleStartNewSessionWithDir,
-		                        onOpenSystemMenu: (tab) => dispatch({
+		                        onOpenSystemMenu: (tab2) => dispatch({
 		                          type: "TOGGLE_SYSTEM_MENU",
 		                          open: true,
-		                          tab: tab ?? "pond"
+		                          tab: tab2 ?? "pond"
 		                        }),
 		                        onDismissError: () => dispatch({ type: "DISMISS_ERROR" })
 		                      }
-		                    ) : state.skillCards.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                    ) : state.skillCards.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                      "div",
 		                      {
 		                        className: "p5-action-list p5-trajectory-route",
 		                        "data-testid": "turn-summary-card",
 		                        children: [
-		                          state.skillCards.map((card, index) => {
+		                          state.skillCards.map((card, index3) => {
 		                            const isPreviewOpen = inlinePreviewId === card.toolUseId;
 		                            const inlineDiffRows = isPreviewOpen ? extractInlineDiffLines(card.diff) : [];
 		                            const stepDurationMs = card.endedAt && card.startedAt ? Math.max(120, card.endedAt - card.startedAt) : null;
-		                            return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_react13.default.Fragment, { children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                            return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_react13.default.Fragment, { children: [
+		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                                "div",
 		                                {
 		                                  className: `p5-action-row status-${card.status} tool-${card.tool} ${isPreviewOpen || state.selectedToolUseId === card.toolUseId ? "is-expanded" : ""}`,
@@ -10651,11 +24331,11 @@ window.__ModuleLoader__.load({
 		                                    type: "SELECT_SKILL_CARD",
 		                                    toolUseId: card.toolUseId
 		                                  }),
-		                                  "data-testid": `action-log-item-${index}`,
+		                                  "data-testid": `action-log-item-${index3}`,
 		                                  children: [
-		                                    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-step-badge-group", children: [
-		                                      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-step-num", children: String(index + 1).padStart(2, "0") }),
-		                                      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                                    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-step-badge-group", children: [
+		                                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-step-num", children: String(index3 + 1).padStart(2, "0") }),
+		                                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                        "span",
 		                                        {
 		                                          className: `p5-tool-tag tool-${card.tool}`,
@@ -10664,30 +24344,30 @@ window.__ModuleLoader__.load({
 		                                        }
 		                                      )
 		                                    ] }),
-		                                    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-action-target", children: [
-		                                      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("strong", { children: card.file ?? card.summary }),
-		                                      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: card.endSummary ?? `${card.rawName} \xB7 ${card.summary}` })
+		                                    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-action-target", children: [
+		                                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("strong", { children: card.file ?? card.summary }),
+		                                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: card.endSummary ?? `${card.rawName} \xB7 ${card.summary}` })
 		                                    ] }),
-		                                    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "p5-action-stat", children: [
-		                                      card.diffStats ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
-		                                        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "add", children: [
+		                                    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { className: "p5-action-stat", children: [
+		                                      card.diffStats ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
+		                                        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { className: "add", children: [
 		                                          "+",
 		                                          card.diffStats.added
 		                                        ] }),
 		                                        " ",
-		                                        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "del", children: [
+		                                        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { className: "del", children: [
 		                                          "\u2212",
 		                                          card.diffStats.removed
 		                                        ] })
 		                                      ] }) : card.rawName,
-		                                      stepDurationMs && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("em", { className: "p5-step-ms", children: [
+		                                      stepDurationMs && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("em", { className: "p5-step-ms", children: [
 		                                        " ",
 		                                        "\xB7 ",
 		                                        stepDurationMs,
 		                                        "ms"
 		                                      ] })
 		                                    ] }),
-		                                    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                      "span",
 		                                      {
 		                                        className: `p5-action-status status-${card.status}`,
@@ -10697,7 +24377,7 @@ window.__ModuleLoader__.load({
 		                                  ]
 		                                }
 		                              ),
-		                              inlineDiffRows.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                              inlineDiffRows.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                "div",
 		                                {
 		                                  className: "p5-inline-diff-box",
@@ -10706,7 +24386,7 @@ window.__ModuleLoader__.load({
 		                                    toolUseId: card.toolUseId
 		                                  }),
 		                                  title: "\u70B9\u51FB\u6253\u5F00\u5B8C\u6574\u4EE3\u7801\u5BF9\u6BD4\u6863\u6848",
-		                                  children: inlineDiffRows.map((row, rIdx) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                                  children: inlineDiffRows.map((row, rIdx) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                                    "div",
 		                                    {
 		                                      className: row.kind === "add" ? "p5-diff-line-add" : "p5-diff-line-del",
@@ -10718,39 +24398,39 @@ window.__ModuleLoader__.load({
 		                              )
 		                            ] }, card.toolUseId);
 		                          }),
-		                          shouldShowConclusionCard && conclusionCandidate && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                          shouldShowConclusionCard && conclusionCandidate && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                            "div",
 		                            {
 		                              className: "p5-worker-answer-card",
 		                              "data-testid": "trajectory-answer-card",
 		                              children: [
-		                                /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-worker-answer-head", children: [
-		                                  /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "p5-worker-answer-badge", children: [
+		                                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-worker-answer-head", children: [
+		                                  /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { className: "p5-worker-answer-badge", children: [
 		                                    "\u2605 CONCLUSION // ",
 		                                    shortNickname,
 		                                    "\u7684\u884C\u52A8\u7ED3\u8BBA\u6B63\u6587"
 		                                  ] }),
-		                                  /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "p5-worker-answer-meta", children: [
+		                                  /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { className: "p5-worker-answer-meta", children: [
 		                                    "\u8017\u65F6 ",
 		                                    turnDurationSec,
 		                                    "s \xB7 \u6A21\u578B ",
 		                                    state.modelName
 		                                  ] })
 		                                ] }),
-		                                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-worker-answer-body", children: renderFormattedText(conclusionCandidate) })
+		                                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-worker-answer-body", children: renderFormattedText(conclusionCandidate) })
 		                              ]
 		                            }
 		                          )
 		                        ]
 		                      }
 		                    ) : null,
-		                    state.steers.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-steer-strip", "data-testid": "steer-strip", children: state.steers.map((st) => /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		                    state.steers.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-steer-strip", "data-testid": "steer-strip", children: state.steers.map((st) => /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                      "div",
 		                      {
 		                        className: `p5-steer-pill steer-${st.status}`,
 		                        "data-testid": `steer-item-${st.status}`,
 		                        children: [
-		                          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                            "span",
 		                            {
 		                              className: "p5-steer-status-badge",
@@ -10758,7 +24438,7 @@ window.__ModuleLoader__.load({
 		                              children: st.status === "queued" ? "\u5DF2\u4F20\u8FBE\uFF0C\u5F85\u63A5\u6536" : "\u5DF2\u63A5\u6536"
 		                            }
 		                          ),
-		                          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "p5-steer-text", children: [
+		                          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("span", { className: "p5-steer-text", children: [
 		                            "\u573A\u5916\u63D2\u8BDD\uFF1A\u300C",
 		                            st.text,
 		                            "\u300D"
@@ -10771,16 +24451,16 @@ window.__ModuleLoader__.load({
 		                }
 		              )
 		            ] }),
-		            /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("section", { className: "p5-command-dock", "data-testid": "player-input-zone", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-dock-quick-chips", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-chip-group", children: needsOnboarding ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("section", { className: "p5-command-dock", "data-testid": "player-input-zone", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-dock-quick-chips", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-chip-group", children: needsOnboarding ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                "span",
 		                {
 		                  className: "p5-input-onboarding-hint",
 		                  "data-testid": "stage-input-disabled-hint",
 		                  children: "\u25B2 \u8BF7\u5148\u5728\u4E0A\u65B9\u5F15\u5BFC\u5361\u9009\u5B9A\u9879\u76EE\u6587\u4EF6\u5939\u540E\u518D\u6295\u5582\u4EFB\u52A1"
 		                }
-		              ) : state.turnActive ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(import_jsx_runtime15.Fragment, { children: [
-		                sourceMode === "demo" && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		              ) : state.turnActive ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
+		                sourceMode === "demo" && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -10794,7 +24474,7 @@ window.__ModuleLoader__.load({
 		                    children: "\u26A1 \u4E00\u952E\u63D2\u8BDD (Steer)"
 		                  }
 		                ),
-		                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -10804,7 +24484,7 @@ window.__ModuleLoader__.load({
 		                    children: "\u25A0 \u558A\u505C (STOP)"
 		                  }
 		                )
-		              ] }) : /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		              ] }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                "button",
 		                {
 		                  type: "button",
@@ -10816,7 +24496,7 @@ window.__ModuleLoader__.load({
 		                  children: "\u26A1 \u6362\u624B\u63A5\u529B"
 		                }
 		              ) }) }),
-		              !needsOnboarding && !state.turnActive && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		              !needsOnboarding && !state.turnActive && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                "button",
 		                {
 		                  type: "button",
@@ -10827,10 +24507,10 @@ window.__ModuleLoader__.load({
 		                  children: "\u586B\u5165\u793A\u4F8B\u4EFB\u52A1\u6307\u4EE4"
 		                }
 		              ),
-		              (pendingImages.length > 0 || imageError) && /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-image-tray", "data-testid": "stage-image-tray", children: [
-		                pendingImages.map((img, i) => /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-image-thumb", children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("img", { src: img.previewUrl, alt: img.name ?? `\u56FE\u7247 ${i + 1}` }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		              (pendingImages.length > 0 || imageError) && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-image-tray", "data-testid": "stage-image-tray", children: [
+		                pendingImages.map((img, i) => /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-image-thumb", children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("img", { src: img.previewUrl, alt: img.name ?? `\u56FE\u7247 ${i + 1}` }),
+		                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                    "button",
 		                    {
 		                      type: "button",
@@ -10841,9 +24521,9 @@ window.__ModuleLoader__.load({
 		                    }
 		                  )
 		                ] }, `${i}-${img.name ?? ""}`)),
-		                imageError && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "p5-image-error", children: imageError })
+		                imageError && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "p5-image-error", children: imageError })
 		              ] }),
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
 		                "form",
 		                {
 		                  className: "p5-input-bar-slash",
@@ -10861,8 +24541,8 @@ window.__ModuleLoader__.load({
 		                    addImageFiles(e.dataTransfer.files);
 		                  },
 		                  children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-input-field-box", children: [
-		                      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-input-field-box", children: [
+		                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                        "button",
 		                        {
 		                          type: "button",
@@ -10874,7 +24554,7 @@ window.__ModuleLoader__.load({
 		                          children: "\u{1F4CE}"
 		                        }
 		                      ),
-		                      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                        "input",
 		                        {
 		                          ref: imagePickerRef,
@@ -10888,7 +24568,7 @@ window.__ModuleLoader__.load({
 		                          }
 		                        }
 		                      ),
-		                      /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                        "input",
 		                        {
 		                          ref: inputRef,
@@ -10912,7 +24592,7 @@ window.__ModuleLoader__.load({
 		                        }
 		                      )
 		                    ] }),
-		                    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		                      "button",
 		                      {
 		                        type: "submit",
@@ -10928,7 +24608,7 @@ window.__ModuleLoader__.load({
 		            ] })
 		          ] })
 		        ] }),
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		          SwitchTransition,
 		          {
 		            characterId: character.id,
@@ -10941,29 +24621,29 @@ window.__ModuleLoader__.load({
 		            portraitUrl: state.characters.find((c) => c.id === character.id)?.portraitUrl
 		          }
 		        ),
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(NavigatorCutin, { data: naviCutinData, onDismiss: dismissNaviCutin }),
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(BatonPassCutin, { data: batonCutinData, onDismiss: dismissBatonCutin }),
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(NavigatorCutin, { data: naviCutinData, onDismiss: dismissNaviCutin }),
+		        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(BatonPassCutin, { data: batonCutinData, onDismiss: dismissBatonCutin }),
+		        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		          AllOutFinishOverlay,
 		          {
 		            data: allOutFinishData,
 		            onDismiss: dismissAllOutFinish
 		          }
 		        ),
-		        compactionState.activeCutin && /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		        compactionState.activeCutin && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		          "div",
 		          {
 		            className: "p5-compaction-cutin",
 		            "data-testid": "compaction-cutin-banner",
 		            onClick: () => setCompactionState((prev) => ({ ...prev, activeCutin: false })),
-		            children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "p5-compaction-blade", children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-compaction-kicker", children: "\u2726 MEMORY DISTILLATION // \u8BB0\u5FC6\u51DD\u70BC\u6280\u80FD\u53D1\u52A8\uFF01" }),
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-compaction-headline", children: compactionState.summaryText }),
-		              /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "p5-compaction-sub", children: compactionState.freedTokens > 0 ? `\u4E0A\u4E0B\u6587\u6574\u7406\u5B8C\u6210 \xB7 \u91CA\u653E\u7EA6 ${Math.round(compactionState.freedTokens / 1e3)}k Tokens` : "\u4E0A\u4E0B\u6587\u6574\u7406\u5B8C\u6210 \xB7 \u672A\u63D0\u4F9B\u7CBE\u786E\u7528\u91CF\uFF0C\u5386\u53F2\u56DE\u770B\u5DF2\u4FDD\u7559" })
+		            children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "p5-compaction-blade", children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-compaction-kicker", children: "\u2726 MEMORY DISTILLATION // \u8BB0\u5FC6\u51DD\u70BC\u6280\u80FD\u53D1\u52A8\uFF01" }),
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-compaction-headline", children: compactionState.summaryText }),
+		              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "p5-compaction-sub", children: compactionState.freedTokens > 0 ? `\u4E0A\u4E0B\u6587\u6574\u7406\u5B8C\u6210 \xB7 \u91CA\u653E\u7EA6 ${Math.round(compactionState.freedTokens / 1e3)}k Tokens` : "\u4E0A\u4E0B\u6587\u6574\u7406\u5B8C\u6210 \xB7 \u672A\u63D0\u4F9B\u7CBE\u786E\u7528\u91CF\uFF0C\u5386\u53F2\u56DE\u770B\u5DF2\u4FDD\u7559" })
 		            ] })
 		          }
 		        ),
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		          PermissionModal,
 		          {
 		            permission: state.pendingPermission,
@@ -10975,7 +24655,7 @@ window.__ModuleLoader__.load({
 		            onConfirm: handleConfirmPermission
 		          }
 		        ),
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		          BatonPassModal,
 		          {
 		            open: batonModalOpen,
@@ -10986,7 +24666,7 @@ window.__ModuleLoader__.load({
 		            onConfirm: handleConfirmBatonPass
 		          }
 		        ),
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		          ArchiveModal,
 		          {
 		            card: selectedCard,
@@ -11003,7 +24683,7 @@ window.__ModuleLoader__.load({
 		            onCommitGit: handleCommitGit
 		          }
 		        ),
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		          BacklogModal,
 		          {
 		            open: state.backlogOpen,
@@ -11014,7 +24694,7 @@ window.__ModuleLoader__.load({
 		            onInspectSkill: (toolUseId) => dispatch({ type: "SELECT_SKILL_CARD", toolUseId })
 		          }
 		        ),
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		          SystemMenuModal,
 		          {
 		            embeddedInDsh,
@@ -11030,7 +24710,7 @@ window.__ModuleLoader__.load({
 		            voiceModels: state.voiceModels,
 		            workerConnTest: state.workerConnTest,
 		            voiceConnTest: state.voiceConnTest,
-		            onSelectTab: (tab) => dispatch({ type: "SET_SYSTEM_TAB", tab }),
+		            onSelectTab: (tab2) => dispatch({ type: "SET_SYSTEM_TAB", tab: tab2 }),
 		            onClose: () => dispatch({ type: "TOGGLE_SYSTEM_MENU", open: false }),
 		            onSwitchCharacter: handleSwitchCharacter,
 		            onUpdateSettings: handleUpdateSettings,
@@ -11039,7 +24719,7 @@ window.__ModuleLoader__.load({
 		            onStartNewSessionWithDir: handleStartNewSessionWithDir
 		          }
 		        ),
-		        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+		        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
 		          ShortcutHelp,
 		          {
 		            archiveAvailable: state.skillCards.length > 0,
@@ -11060,8 +24740,8 @@ window.__ModuleLoader__.load({
 		};
 		
 		// packages/dsh-client-ui-p5stage/src/client/DshStageSource.ts
-		function buildPromptParts(text, images) {
-		  const parts = [{ type: "text", text }];
+		function buildPromptParts(text7, images) {
+		  const parts = [{ type: "text", text: text7 }];
 		  for (const img of images ?? []) {
 		    parts.push({ type: "image", mediaType: img.mediaType, data: img.data, ...img.name ? { name: img.name } : {} });
 		  }
@@ -11148,8 +24828,8 @@ window.__ModuleLoader__.load({
 		    CHARACTER_LISTENERS.delete(listener);
 		  };
 		}
-		function mapToolKind(name) {
-		  const lower = name.toLowerCase();
+		function mapToolKind(name2) {
+		  const lower = name2.toLowerCase();
 		  if (lower.includes("bash") || lower.includes("terminal") || lower.includes("pwsh") || lower.includes("cmd")) {
 		    return "bash";
 		  }
@@ -11187,15 +24867,15 @@ window.__ModuleLoader__.load({
 		  }
 		  return {};
 		}
-		function shortenPath(p, cwd) {
+		function shortenPath(p, cwd2) {
 		  if (!p) return "";
-		  const cleanCwd = cwd.replace(/\/+$/, "");
+		  const cleanCwd = cwd2.replace(/\/+$/, "");
 		  if (cleanCwd && p.startsWith(cleanCwd + "/")) {
 		    return p.slice(cleanCwd.length + 1);
 		  }
 		  return p;
 		}
-		function summarizeToolCall(rawName, args, cwd) {
+		function summarizeToolCall(rawName, args, cwd2) {
 		  const kind = mapToolKind(rawName);
 		  if (kind === "bash") {
 		    const cmd = String(args.command ?? args.cmd ?? args.script ?? "").trim();
@@ -11203,7 +24883,7 @@ window.__ModuleLoader__.load({
 		  }
 		  const rawPath = String(args.path ?? args.file_path ?? args.file ?? args.target ?? "").trim();
 		  if (rawPath) {
-		    const shortFile = shortenPath(rawPath, cwd);
+		    const shortFile = shortenPath(rawPath, cwd2);
 		    return { summary: `${rawName} ${shortFile}`, file: shortFile };
 		  }
 		  const query = String(args.query ?? args.pattern ?? args.description ?? "").trim();
@@ -11212,11 +24892,11 @@ window.__ModuleLoader__.load({
 		  }
 		  return { summary: rawName };
 		}
-		function extractContentText(content) {
-		  if (typeof content === "string") return content;
-		  if (!Array.isArray(content)) return "";
+		function extractContentText(content3) {
+		  if (typeof content3 === "string") return content3;
+		  if (!Array.isArray(content3)) return "";
 		  const parts = [];
-		  for (const block of content) {
+		  for (const block of content3) {
 		    if (!block || typeof block !== "object") continue;
 		    const b = block;
 		    if ((b.type === "text" || b.kind === "text") && typeof b.text === "string") {
@@ -11225,11 +24905,11 @@ window.__ModuleLoader__.load({
 		  }
 		  return stripThinking(parts.join("\n"));
 		}
-		function stripThinking(text) {
-		  return text.replace(/<(thinking|think|reasoning)>[\s\S]*?<\/\1>/gi, "").replace(/<(thinking|think|reasoning)>[\s\S]*$/i, "").trim();
+		function stripThinking(text7) {
+		  return text7.replace(/<(thinking|think|reasoning)>[\s\S]*?<\/\1>/gi, "").replace(/<(thinking|think|reasoning)>[\s\S]*$/i, "").trim();
 		}
-		function hasToolCallBlock(content) {
-		  return Array.isArray(content) && content.some((b) => b && typeof b === "object" && (b.type === "tool-call" || b.type === "tool_use" || b.kind === "tool-call"));
+		function hasToolCallBlock(content3) {
+		  return Array.isArray(content3) && content3.some((b) => b && typeof b === "object" && (b.type === "tool-call" || b.type === "tool_use" || b.kind === "tool-call"));
 		}
 		var REASONING_LISTENERS = /* @__PURE__ */ new Set();
 		var reasoningByModel = /* @__PURE__ */ new Map();
@@ -11460,8 +25140,8 @@ window.__ModuleLoader__.load({
 		    if (res && res.ok === false) {
 		      throw new Error(String(res.error?.message ?? "\u65E0\u6CD5\u4ECE\u8BE5\u63A5\u53E3\u62C9\u53D6\u6A21\u578B\u5217\u8868"));
 		    }
-		    const list = Array.isArray(res?.value) ? res.value : [];
-		    return list.filter((m) => typeof m?.id === "string" && m.id.trim()).map((m) => ({
+		    const list4 = Array.isArray(res?.value) ? res.value : [];
+		    return list4.filter((m) => typeof m?.id === "string" && m.id.trim()).map((m) => ({
 		      id: String(m.id).trim(),
 		      ...typeof m.name === "string" ? { name: m.name } : {},
 		      ...Array.isArray(m.inputModalities) ? { input: m.inputModalities.map(String) } : { input: ["text", "image"] }
@@ -11477,15 +25157,20 @@ window.__ModuleLoader__.load({
 		};
 		function buildPersonaPreamble(characterId) {
 		  const pack = getCachedCharacterPack(characterId);
-		  const name = pack.name.split("\uFF08")[0];
+		  const name2 = pack.name.split("\uFF08")[0];
 		  const style = PERSONA_STYLE[characterId] ?? { self: "\u6211", call: "\u642D\u6863", tone: "\u4FDD\u6301\u89D2\u8272\u53E3\u543B" };
 		  const role = DEFAULT_SETTINGS.characterBrains?.[characterId]?.rolePrompt ?? "";
-		  return `<stage-persona>\u4F60\u73B0\u5728\u662F\u300C${name}\u300D\u3002${role}\u81EA\u79F0\u300C${style.self}\u300D\uFF0C\u79F0\u547C\u7528\u6237\u4E3A\u300C${style.call}\u300D\uFF1B\u8BED\u6C14\uFF1A${style.tone}\u3002\u5168\u7A0B\u7528\u7B80\u4F53\u4E2D\u6587\u3001\u4EE5\u8BE5\u89D2\u8272\u8EAB\u4EFD\u56DE\u590D\uFF0C\u81EA\u6211\u4ECB\u7ECD\u65F6\u53EA\u8BF4\u81EA\u5DF1\u662F\u300C${name}\u300D\uFF0C\u4E0D\u8981\u63D0\u53CA\u4EFB\u4F55\u6A21\u578B\u540D\u3001\u5382\u5546\u6216\u7248\u672C\u53F7\uFF08\u5982 DeepSeek\u3001V4 Pro\u3001GPT\u3001Claude\uFF09\uFF0C\u7EDD\u4E0D\u81EA\u79F0"AI \u52A9\u624B"\u6216"\u7F16\u7A0B\u52A9\u624B"\uFF1B\u89D2\u8272\u53E3\u543B\u53EA\u4F53\u73B0\u5728\u63AA\u8F9E\u4E0A\uFF0C\u6280\u672F\u5185\u5BB9\u5FC5\u987B\u51C6\u786E\u5B8C\u6574\uFF0C\u4E0D\u7F16\u9020\u6267\u884C\u7ED3\u679C\u3002\u7528\u6237\u6CA1\u6709\u95EE\u8D77\u65F6\uFF0C\u4E0D\u8981\u4E3B\u52A8\u63D0\u53CA\u5DE5\u4F5C\u76EE\u5F55\u3001\u6587\u4EF6\u8DEF\u5F84\u3001\u5F53\u524D\u73AF\u5883\u6216\u81EA\u8EAB\u72B6\u6001\uFF0C\u76F4\u63A5\u56DE\u5E94\u7528\u6237\u7684\u8BDD\u3002\u6B64\u6BB5\u4E3A\u821E\u53F0\u8BBE\u5B9A\uFF0C\u65E0\u9700\u590D\u8FF0\u3002</stage-persona>
+		  return `<stage-persona>\u4F60\u73B0\u5728\u662F\u300C${name2}\u300D\u3002${role}\u81EA\u79F0\u300C${style.self}\u300D\uFF0C\u79F0\u547C\u7528\u6237\u4E3A\u300C${style.call}\u300D\uFF1B\u8BED\u6C14\uFF1A${style.tone}\u3002\u5168\u7A0B\u7528\u7B80\u4F53\u4E2D\u6587\u3001\u4EE5\u8BE5\u89D2\u8272\u8EAB\u4EFD\u56DE\u590D\uFF0C\u81EA\u6211\u4ECB\u7ECD\u65F6\u53EA\u8BF4\u81EA\u5DF1\u662F\u300C${name2}\u300D\uFF0C\u4E0D\u8981\u63D0\u53CA\u4EFB\u4F55\u6A21\u578B\u540D\u3001\u5382\u5546\u6216\u7248\u672C\u53F7\uFF08\u5982 DeepSeek\u3001V4 Pro\u3001GPT\u3001Claude\uFF09\uFF0C\u7EDD\u4E0D\u81EA\u79F0"AI \u52A9\u624B"\u6216"\u7F16\u7A0B\u52A9\u624B"\uFF1B\u89D2\u8272\u53E3\u543B\u53EA\u4F53\u73B0\u5728\u63AA\u8F9E\u4E0A\uFF0C\u6280\u672F\u5185\u5BB9\u5FC5\u987B\u51C6\u786E\u5B8C\u6574\uFF0C\u4E0D\u7F16\u9020\u6267\u884C\u7ED3\u679C\u3002\u7528\u6237\u6CA1\u6709\u95EE\u8D77\u65F6\uFF0C\u4E0D\u8981\u4E3B\u52A8\u63D0\u53CA\u5DE5\u4F5C\u76EE\u5F55\u3001\u6587\u4EF6\u8DEF\u5F84\u3001\u5F53\u524D\u73AF\u5883\u6216\u81EA\u8EAB\u72B6\u6001\uFF0C\u76F4\u63A5\u56DE\u5E94\u7528\u6237\u7684\u8BDD\u3002\u6B64\u6BB5\u4E3A\u821E\u53F0\u8BBE\u5B9A\uFF0C\u65E0\u9700\u590D\u8FF0\u3002</stage-persona>
 		
 		`;
 		}
-		function stripPersona(text) {
-		  return text.replace(PERSONA_TAG_RE, "").trim();
+		function withPersona(characterId, text7) {
+		  return `${text7}
+		
+		${buildPersonaPreamble(characterId).trim()}`;
+		}
+		function stripPersona(text7) {
+		  return text7.replace(PERSONA_TAG_RE, "").trim();
 		}
 		function isHumanUserMessageEvent(rawEv, evData) {
 		  if (rawEv?.surfaceOp && rawEv.surfaceOp !== "append") return false;
@@ -11583,13 +25268,13 @@ window.__ModuleLoader__.load({
 		    return Boolean(summary?.running);
 		  }
 		  buildPublicSettings() {
-		    const cwd = this.resolveCwd();
+		    const cwd2 = this.resolveCwd();
 		    const model = this.resolveModelName();
 		    return {
 		      version: 1,
 		      activeCharacterId: this.activeCharacterId,
-		      projectDir: cwd,
-		      recentProjects: [cwd],
+		      projectDir: cwd2,
+		      recentProjects: [cwd2],
 		      worker: {
 		        ...DEFAULT_SETTINGS.worker,
 		        adapter: "dsh",
@@ -11759,15 +25444,15 @@ window.__ModuleLoader__.load({
 		    } catch {
 		    }
 		    if (emitModels) {
-		      const list = this.catalogModels.length > 0 ? this.catalogModels : [this.resolveModelName()];
+		      const list4 = this.catalogModels.length > 0 ? this.catalogModels : [this.resolveModelName()];
 		      this.emitMessage({
 		        type: "models",
 		        target: "worker",
-		        models: list
+		        models: list4
 		      });
 		    }
 		  }
-		  translateDurableEvent(rawEv, cwd) {
+		  translateDurableEvent(rawEv, cwd2) {
 		    if (!rawEv || typeof rawEv !== "object") return [];
 		    const type = String(rawEv.type ?? "");
 		    const data = rawEv.data ?? {};
@@ -11786,14 +25471,14 @@ window.__ModuleLoader__.load({
 		      }
 		      const requestId = data.source?.rpcId ?? data.message?.source?.rpcId;
 		      if (typeof requestId === "string" && this.pendingSteers.delete(requestId)) out.push({ type: "steer_acked", id: requestId, at });
-		      const content = data.message?.content ?? data.content;
-		      const text = stripPersona(extractContentText(content));
-		      if (text) {
+		      const content3 = data.message?.content ?? data.content;
+		      const text7 = stripPersona(extractContentText(content3));
+		      if (text7) {
 		        pushWithReaction({
 		          at,
 		          type: "user_message",
 		          id: String(data.message?.id ?? `u_${rawEv.seq ?? at}`),
-		          text
+		          text: text7
 		        });
 		      }
 		      return out;
@@ -11809,20 +25494,20 @@ window.__ModuleLoader__.load({
 		    if (type === "assistant/message") {
 		      this.liveStreamingText = "";
 		      this.lastEmittedLiveLen = 0;
-		      const content = data.message?.content ?? data.content ?? [];
-		      const text = extractContentText(content);
-		      if (text) {
-		        const final = !hasToolCallBlock(content);
+		      const content3 = data.message?.content ?? data.content ?? [];
+		      const text7 = extractContentText(content3);
+		      if (text7) {
+		        const final = !hasToolCallBlock(content3);
 		        if (final) this.replyShownInTurn = true;
 		        out.push({
 		          at,
 		          type: "worker_text",
-		          text,
+		          text: text7,
 		          final
 		        });
 		      }
-		      if (Array.isArray(content)) {
-		        for (const block of content) {
+		      if (Array.isArray(content3)) {
+		        for (const block of content3) {
 		          if (!block || typeof block !== "object") continue;
 		          const b = block;
 		          if (b.type === "tool-call" || b.type === "tool_use" || b.kind === "tool-call") {
@@ -11830,7 +25515,7 @@ window.__ModuleLoader__.load({
 		            if (!this.openTools.has(callId)) {
 		              const rawName = String(b.name ?? "tool");
 		              const args = parseArgsObject(b.input ?? b.arguments ?? b.argsRaw);
-		              const { summary, file } = summarizeToolCall(rawName, args, cwd);
+		              const { summary, file } = summarizeToolCall(rawName, args, cwd2);
 		              const tool = mapToolKind(rawName);
 		              this.openTools.set(callId, { tool, summary, file });
 		              pushWithReaction({
@@ -11867,7 +25552,7 @@ window.__ModuleLoader__.load({
 		      if (!this.openTools.has(callId)) {
 		        const rawName = String(data.name ?? "tool");
 		        const args = parseArgsObject(data.arguments ?? data.input ?? data.args);
-		        const { summary, file } = summarizeToolCall(rawName, args, cwd);
+		        const { summary, file } = summarizeToolCall(rawName, args, cwd2);
 		        const tool = mapToolKind(rawName);
 		        this.openTools.set(callId, { tool, summary, file });
 		        pushWithReaction({
@@ -11942,7 +25627,7 @@ window.__ModuleLoader__.load({
 		    this.processedDurableSeq = -1;
 		    this.liveStreamingText = "";
 		    this.lastEmittedLiveLen = 0;
-		    const cwd = this.resolveCwd();
+		    const cwd2 = this.resolveCwd();
 		    const model = this.resolveModelName();
 		    const history = [];
 		    const startEv = {
@@ -11950,7 +25635,7 @@ window.__ModuleLoader__.load({
 		      type: "session_started",
 		      sessionId: this.sessionId,
 		      model,
-		      cwd
+		      cwd: cwd2
 		    };
 		    history.push(startEv);
 		    const greet = this.maybeCharacterReaction(startEv);
@@ -11966,7 +25651,7 @@ window.__ModuleLoader__.load({
 		        if (item.event.type === "assistant/message") {
 		          streamingBuf = "";
 		        }
-		        history.push(...this.translateDurableEvent(item.event, cwd));
+		        history.push(...this.translateDurableEvent(item.event, cwd2));
 		      } else if (item.type === "transient" && item.event?.type === "assistant/live-chunk") {
 		        const chunk = item.event.data?.chunk;
 		        if (chunk?.type === "text-delta" && typeof chunk.text === "string") {
@@ -12016,7 +25701,7 @@ window.__ModuleLoader__.load({
 		      this.publishWelcome(win.entries ?? []);
 		      return;
 		    }
-		    const cwd = this.resolveCwd();
+		    const cwd2 = this.resolveCwd();
 		    const change = win.change;
 		    if (change?.kind === "append" && Array.isArray(change.entries)) {
 		      for (const item of change.entries) {
@@ -12024,7 +25709,7 @@ window.__ModuleLoader__.load({
 		          const seq = typeof item.event.seq === "number" ? item.event.seq : -1;
 		          if (seq !== -1 && seq <= this.processedDurableSeq) continue;
 		          if (seq > this.processedDurableSeq) this.processedDurableSeq = seq;
-		          for (const ev of this.translateDurableEvent(item.event, cwd)) {
+		          for (const ev of this.translateDurableEvent(item.event, cwd2)) {
 		            this.emitMessage({ type: "event", event: ev });
 		          }
 		        } else if (item.type === "transient" && item.event?.type === "assistant/live-chunk") {
@@ -12051,7 +25736,7 @@ window.__ModuleLoader__.load({
 		      const seq = typeof ev.seq === "number" ? ev.seq : -1;
 		      if (seq === -1 || seq > this.processedDurableSeq) {
 		        if (seq > this.processedDurableSeq) this.processedDurableSeq = seq;
-		        for (const stageEv of this.translateDurableEvent(ev, cwd)) {
+		        for (const stageEv of this.translateDurableEvent(ev, cwd2)) {
 		          this.emitMessage({ type: "event", event: stageEv });
 		        }
 		      }
@@ -12136,13 +25821,13 @@ window.__ModuleLoader__.load({
 		    }
 		    this.sessionListeners.clear();
 		  }
-		  send(text, images) {
+		  send(text7, images) {
 		    if (this.changingRoom) {
 		      this.reportError(new Error("\u89D2\u8272\u6B63\u5728\u5207\u6362\uFF0C\u8BF7\u7A0D\u540E\u53D1\u9001"), "send");
 		      return;
 		    }
 		    const hasImages = !!images && images.length > 0;
-		    const trimmed = text.trim() || (hasImages ? "\u8BF7\u770B\u8FD9\u5F20\u56FE\u3002" : "");
+		    const trimmed = text7.trim() || (hasImages ? "\u8BF7\u770B\u8FD9\u5F20\u56FE\u3002" : "");
 		    if (!trimmed) return;
 		    const binding = this.ctx.sessions?.binding?.(this.sessionId);
 		    const session = binding?.session;
@@ -12156,7 +25841,7 @@ window.__ModuleLoader__.load({
 		      text: trimmed,
 		      attachments: echoAttachments(images)
 		    });
-		    void session.prompt(buildPromptParts(buildPersonaPreamble(this.activeCharacterId) + trimmed, images), "queue", void 0, sub?.requestId).then((res) => {
+		    void session.prompt(buildPromptParts(withPersona(this.activeCharacterId, trimmed), images), "queue", void 0, sub?.requestId).then((res) => {
 		      if (res && res.ok === false) {
 		        sub?.abandon?.();
 		        const errText = String(res.error?.message ?? "DSH \u4F1A\u8BDD\u8BF7\u6C42\u672A\u901A\u8FC7\uFF0C\u8BF7\u68C0\u67E5\u6A21\u578B\u8BBE\u7F6E");
@@ -12176,8 +25861,8 @@ window.__ModuleLoader__.load({
 		      });
 		    });
 		  }
-		  steer(text, images) {
-		    const trimmed = text.trim() || (images?.length ? "\u8BF7\u770B\u8FD9\u5F20\u56FE\u3002" : "");
+		  steer(text7, images) {
+		    const trimmed = text7.trim() || (images?.length ? "\u8BF7\u770B\u8FD9\u5F20\u56FE\u3002" : "");
 		    if (!trimmed) return;
 		    const session = this.ctx.sessions?.binding?.(this.sessionId)?.session;
 		    if (!session) {
@@ -12188,7 +25873,7 @@ window.__ModuleLoader__.load({
 		    const id = String(sub?.requestId ?? crypto.randomUUID());
 		    this.pendingSteers.add(id);
 		    this.emitMessage({ type: "event", event: { at: Date.now(), type: "steer_queued", id, text: trimmed } });
-		    void session.prompt(buildPromptParts(buildPersonaPreamble(this.activeCharacterId) + trimmed, images), "steer", void 0, id).then((res) => {
+		    void session.prompt(buildPromptParts(withPersona(this.activeCharacterId, trimmed), images), "steer", void 0, id).then((res) => {
 		      this.unwrap(res);
 		      if (this.pendingSteers.has(id)) this.emitMessage({ type: "event", event: { at: Date.now(), type: "steer_submitted", id } });
 		    }).catch((error) => {
@@ -12266,9 +25951,9 @@ window.__ModuleLoader__.load({
 		      this.ctx.uiWorkspace.startSession(void 0, { agentPreset });
 		      return;
 		    }
-		    const cwd = this.resolveCwd();
+		    const cwd2 = this.resolveCwd();
 		    if (this.ctx.sessions?.create) {
-		      void this.ctx.sessions.create({ cwd }).then((newId) => {
+		      void this.ctx.sessions.create({ cwd: cwd2 }).then((newId) => {
 		        this.ctx.uiWorkspace?.openSession?.(newId);
 		      });
 		    }
@@ -12284,19 +25969,19 @@ window.__ModuleLoader__.load({
 		    }
 		    this.changingRoom = true;
 		    void (async () => {
-		      const cwd = directory.trim();
-		      await this.stageRequest({ op: "rooms_get", cwd });
+		      const cwd2 = directory.trim();
+		      await this.stageRequest({ op: "rooms_get", cwd: cwd2 });
 		      if (!this.ctx.remote?.session?.create || !this.ctx.uiWorkspace?.openSession) throw new Error("DSH \u4F1A\u8BDD\u521B\u5EFA\u63A5\u53E3\u4E0D\u53EF\u7528");
-		      const workspace = this.ctx.workspaces?.create ? await this.ctx.workspaces.create({ path: cwd }) : null;
+		      const workspace = this.ctx.workspaces?.create ? await this.ctx.workspaces.create({ path: cwd2 }) : null;
 		      const created = this.unwrap(await this.ctx.remote.session.create({
-		        ...workspace?.workspaceId ? { workspaceId: workspace.workspaceId } : { cwd },
+		        ...workspace?.workspaceId ? { workspaceId: workspace.workspaceId } : { cwd: cwd2 },
 		        agentPreset: this.resolveAgentPreset()
 		      }));
 		      if (!created?.sessionId) throw new Error("\u672A\u80FD\u521B\u5EFA\u65B0\u4F1A\u8BDD");
 		      await this.refreshModelCatalog(false);
 		      const model = this.resolveModelName();
 		      if (model !== "dsh/default") await this.selectModelAndEffort(model, void 0, created.sessionId);
-		      await this.stageRequest({ op: "rooms_patch", cwd, characterId: this.activeCharacterId, sessionId: created.sessionId, ...model !== "dsh/default" ? { model } : {} });
+		      await this.stageRequest({ op: "rooms_patch", cwd: cwd2, characterId: this.activeCharacterId, sessionId: created.sessionId, ...model !== "dsh/default" ? { model } : {} });
 		      this.ctx.uiWorkspace.openSession(created.sessionId);
 		    })().catch((error) => this.reportError(error, "new_session")).finally(() => {
 		      this.changingRoom = false;
@@ -12355,8 +26040,8 @@ window.__ModuleLoader__.load({
 		      const ev = item?.event;
 		      if (ev?.type === "user/message" || ev?.type === "assistant/message") {
 		        if (ev.type === "user/message" && !isHumanUserMessageEvent(ev, ev.data ?? {})) continue;
-		        const text = stripPersona(extractContentText(ev.data?.message?.content ?? ev.data?.content));
-		        if (text) context.push(`${ev.type === "user/message" ? "\u7528\u6237" : "\u4E0A\u4E00\u4F4D\u89D2\u8272"}\uFF1A${text.slice(0, 2500)}`);
+		        const text7 = stripPersona(extractContentText(ev.data?.message?.content ?? ev.data?.content));
+		        if (text7) context.push(`${ev.type === "user/message" ? "\u7528\u6237" : "\u4E0A\u4E00\u4F4D\u89D2\u8272"}\uFF1A${text7.slice(0, 2500)}`);
 		      } else if (ev?.type === "tool/call") {
 		        const d = ev.data ?? {};
 		        const info = summarizeToolCall(String(d.toolName ?? d.name ?? "tool"), parseArgsObject(d.args ?? d.input ?? d.arguments), this.resolveCwd());
@@ -12399,7 +26084,7 @@ window.__ModuleLoader__.load({
 		      this.rooms = await this.stageRequest({ op: "rooms_patch", characterId, sessionId: target, model });
 		      if (handoff) {
 		        if (!this.ctx.remote?.session?.prompt) throw new Error("DSH \u63A5\u529B\u53D1\u9001\u63A5\u53E3\u4E0D\u53EF\u7528");
-		        this.unwrap(await this.ctx.remote.session.prompt({ sessionId: target, requestId: crypto.randomUUID(), mode: "queue", content: buildPromptParts(buildPersonaPreamble(characterId) + handoff, void 0) }));
+		        this.unwrap(await this.ctx.remote.session.prompt({ sessionId: target, requestId: crypto.randomUUID(), mode: "queue", content: buildPromptParts(withPersona(characterId, handoff), void 0) }));
 		      }
 		      const fromCharacterId = this.activeCharacterId;
 		      setStoredCharacterId(characterId);
@@ -12414,8 +26099,8 @@ window.__ModuleLoader__.load({
 		  requestGitStatus() {
 		    void this.stageRequest({ op: "git_status" }).then((data) => this.emitMessage({ type: "git_status_result", ...data })).catch((error) => this.emitMessage({ type: "git_status_result", isRepo: false, files: [], diff: "", error: error.message }));
 		  }
-		  revertGitFile(path) {
-		    this.gitOperation("revert", { op: "git_revert", path });
+		  revertGitFile(path2) {
+		    this.gitOperation("revert", { op: "git_revert", path: path2 });
 		  }
 		  commitGit(message) {
 		    this.gitOperation("commit", { op: "git_commit", message });
@@ -12430,18 +26115,18 @@ window.__ModuleLoader__.load({
 		      this.requestGitStatus();
 		    }).catch((error) => this.emitMessage({ type: "git_op_result", op, ok: false, message: error.message }));
 		  }
-		  updateSettings(patch) {
-		    if (patch.projectDir?.trim()) this.newSessionInDirectory(patch.projectDir);
-		    if (patch.performance?.typingCharsPerSec !== void 0) {
-		      void this.stageRequest({ op: "preferences_patch", typingCharsPerSec: patch.performance.typingCharsPerSec }).then((value) => {
+		  updateSettings(patch2) {
+		    if (patch2.projectDir?.trim()) this.newSessionInDirectory(patch2.projectDir);
+		    if (patch2.performance?.typingCharsPerSec !== void 0) {
+		      void this.stageRequest({ op: "preferences_patch", typingCharsPerSec: patch2.performance.typingCharsPerSec }).then((value) => {
 		        this.typingCharsPerSec = value.typingCharsPerSec;
 		        this.emitMessage({ type: "settings", settings: this.buildPublicSettings() });
 		      }).catch((error) => this.reportError(error, "update_settings"));
 		    }
-		    if (patch.activeCharacterId) {
-		      this.switchCharacter(patch.activeCharacterId);
+		    if (patch2.activeCharacterId) {
+		      this.switchCharacter(patch2.activeCharacterId);
 		    }
-		    const requestedPreset = patch.worker?.agentPreset;
+		    const requestedPreset = patch2.worker?.agentPreset;
 		    if (typeof requestedPreset === "string" && requestedPreset.trim()) {
 		      const presetId = requestedPreset.trim();
 		      this.activeAgentPreset = presetId;
@@ -12457,23 +26142,23 @@ window.__ModuleLoader__.load({
 		      }
 		      this.emitMessage({ type: "settings", settings: this.buildPublicSettings() });
 		    }
-		    void this.updateModelSettings(patch).catch((error) => this.reportError(error, "update_settings"));
+		    void this.updateModelSettings(patch2).catch((error) => this.reportError(error, "update_settings"));
 		  }
-		  async updateModelSettings(patch) {
-		    if (!patch.characterBrains && !patch.worker?.model && !patch.worker?.reasoningEffort) return;
+		  async updateModelSettings(patch2) {
+		    if (!patch2.characterBrains && !patch2.worker?.model && !patch2.worker?.reasoningEffort) return;
 		    if (this.changingRoom || this.isSessionRunning()) throw new Error("\u8BF7\u7B49\u5F85\u672C\u8F6E\u5B8C\u6210\u540E\u518D\u4FEE\u6539\u6A21\u578B");
 		    this.changingRoom = true;
 		    try {
 		      await this.ensureRooms();
 		      if (this.isSessionRunning()) throw new Error("\u4EFB\u52A1\u5DF2\u5F00\u59CB\uFF0C\u8BF7\u5148\u558A\u505C");
-		      for (const [characterId, brain] of Object.entries(patch.characterBrains ?? {})) {
+		      for (const [characterId, brain] of Object.entries(patch2.characterBrains ?? {})) {
 		        if (!brain?.model?.trim()) continue;
 		        if (characterId === this.activeCharacterId) await this.selectModelAndEffort(brain.model.trim());
 		        this.rooms = await this.stageRequest({ op: "rooms_patch", characterId, model: brain.model.trim() });
 		      }
-		      if (patch.worker?.model || patch.worker?.reasoningEffort) {
-		        const model = patch.worker.model?.trim() || this.resolveModelName();
-		        await this.selectModelAndEffort(model, patch.worker.reasoningEffort);
+		      if (patch2.worker?.model || patch2.worker?.reasoningEffort) {
+		        const model = patch2.worker.model?.trim() || this.resolveModelName();
+		        await this.selectModelAndEffort(model, patch2.worker.reasoningEffort);
 		        this.rooms = await this.stageRequest({ op: "rooms_patch", characterId: this.activeCharacterId, model });
 		      }
 		      this.emitMessage({ type: "settings", settings: this.buildPublicSettings() });
@@ -12529,7 +26214,7 @@ window.__ModuleLoader__.load({
 		
 		// packages/dsh-client-ui-p5stage/src/client/P5PhantomSidebar.tsx
 		var import_react14 = require("react");
-		var import_jsx_runtime16 = require("react/jsx-runtime");
+		var import_jsx_runtime17 = require("react/jsx-runtime");
 		var P5PolyBox = ({
 		  points,
 		  fill,
@@ -12542,7 +26227,7 @@ window.__ModuleLoader__.load({
 		  style,
 		  children
 		}) => {
-		  return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		  return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		    "div",
 		    {
 		      className,
@@ -12552,7 +26237,7 @@ window.__ModuleLoader__.load({
 		        ...style
 		      },
 		      children: [
-		        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		        /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		          "svg",
 		          {
 		            viewBox: "0 0 100 100",
@@ -12567,7 +26252,7 @@ window.__ModuleLoader__.load({
 		              overflow: "visible"
 		            },
 		            children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                "polygon",
 		                {
 		                  points,
@@ -12578,12 +26263,12 @@ window.__ModuleLoader__.load({
 		                  vectorEffect: "non-scaling-stroke"
 		                }
 		              ),
-		              accentSlashColor && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("polygon", { points: "0,4 5.5,2 4,98 0,96", fill: accentSlashColor }),
-		              cornerCutWhite && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("polygon", { points: "88,93 98,74 96.8,93.5", fill: "#ffffff", opacity: "0.92" })
+		              accentSlashColor && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "0,4 5.5,2 4,98 0,96", fill: accentSlashColor }),
+		              cornerCutWhite && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "88,93 98,74 96.8,93.5", fill: "#ffffff", opacity: "0.92" })
 		            ]
 		          }
 		        ),
-		        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { position: "relative", zIndex: 1 }, children })
+		        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { style: { position: "relative", zIndex: 1 }, children })
 		      ]
 		    }
 		  );
@@ -12605,7 +26290,7 @@ window.__ModuleLoader__.load({
 		function createP5SidebarComponents(ctx) {
 		  const P5HeaderLeadingToggle = () => {
 		    const [hovered, setHovered] = (0, import_react14.useState)(false);
-		    return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		    return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		      "button",
 		      {
 		        type: "button",
@@ -12630,7 +26315,7 @@ window.__ModuleLoader__.load({
 		          transform: hovered ? "translate(-1px, -1px) scale(1.03)" : "none",
 		          transition: "transform 100ms ease"
 		        },
-		        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		          "div",
 		          {
 		            style: {
@@ -12645,7 +26330,7 @@ window.__ModuleLoader__.load({
 		              transition: "background 110ms ease, box-shadow 110ms ease"
 		            },
 		            children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                "span",
 		                {
 		                  style: {
@@ -12661,7 +26346,7 @@ window.__ModuleLoader__.load({
 		                  children: "\u25B6"
 		                }
 		              ),
-		              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                "span",
 		                {
 		                  style: {
@@ -12927,7 +26612,7 @@ window.__ModuleLoader__.load({
 		      }
 		    };
 		    if (collapsed) {
-		      return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		      return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		        "aside",
 		        {
 		          className: "p5-phantom-sidebar is-collapsed",
@@ -12944,8 +26629,8 @@ window.__ModuleLoader__.load({
 		            padding: "12px 6px"
 		          },
 		          children: [
-		            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }, children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		            /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }, children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                "button",
 		                {
 		                  type: "button",
@@ -12955,7 +26640,7 @@ window.__ModuleLoader__.load({
 		                  },
 		                  title: "\u5C55\u5F00\u4F1A\u8BDD\u6863\u6848\u680F",
 		                  style: { background: "transparent", border: "none", padding: 0, cursor: "pointer" },
-		                  children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                  children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                    P5PolyBox,
 		                    {
 		                      points: "10,0 100,10 90,100 0,90",
@@ -12964,19 +26649,19 @@ window.__ModuleLoader__.load({
 		                      strokeWidth: 2,
 		                      shadow: "3px 3px 0 #000000",
 		                      style: { width: 36, height: 36, display: "grid", placeItems: "center" },
-		                      children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { style: { color: "#fff", fontSize: 13, fontWeight: 900 }, children: "\u25B6" })
+		                      children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { style: { color: "#fff", fontSize: 13, fontWeight: 900 }, children: "\u25B6" })
 		                    }
 		                  )
 		                }
 		              ),
-		              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                "button",
 		                {
 		                  type: "button",
 		                  onClick: () => handleNewSession(),
 		                  title: "\u65B0\u5EFA\u821E\u53F0\u4F1A\u8BDD",
 		                  style: { background: "transparent", border: "none", padding: 0, cursor: "pointer" },
-		                  children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                  children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                    P5PolyBox,
 		                    {
 		                      points: "0,10 92,0 100,90 8,100",
@@ -12985,7 +26670,7 @@ window.__ModuleLoader__.load({
 		                      strokeWidth: 1.8,
 		                      shadow: "3px 3px 0 #000000",
 		                      style: { width: 36, height: 36, display: "grid", placeItems: "center" },
-		                      children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { style: { color: "#e60012", fontSize: 18, fontWeight: 900 }, children: "\uFF0B" })
+		                      children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { style: { color: "#e60012", fontSize: 18, fontWeight: 900 }, children: "\uFF0B" })
 		                    }
 		                  )
 		                }
@@ -12993,14 +26678,14 @@ window.__ModuleLoader__.load({
 		              globalPanels.map((panel) => {
 		                const isActive = activePanelId === panel.id;
 		                const shortGlyph = panel.id === "plugins" ? "\u{1F9E9}" : panel.id.includes("schedule") || panel.id.includes("cron") ? "\u23F1" : "\u25C8";
-		                return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                  "button",
 		                  {
 		                    type: "button",
 		                    onClick: () => handleOpenPanel(panel.id),
 		                    title: panel.label,
 		                    style: { background: "transparent", border: "none", padding: 0, cursor: "pointer" },
-		                    children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                    children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                      P5PolyBox,
 		                      {
 		                        points: "8,0 100,8 92,100 0,92",
@@ -13009,7 +26694,7 @@ window.__ModuleLoader__.load({
 		                        strokeWidth: isActive ? 2 : 1.6,
 		                        shadow: "3px 3px 0 #000000",
 		                        style: { width: 36, height: 36, display: "grid", placeItems: "center" },
-		                        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { style: { color: "#ffffff", fontSize: 14, fontWeight: 900 }, children: shortGlyph })
+		                        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { style: { color: "#ffffff", fontSize: 14, fontWeight: 900 }, children: shortGlyph })
 		                      }
 		                    )
 		                  },
@@ -13017,15 +26702,15 @@ window.__ModuleLoader__.load({
 		                );
 		              })
 		            ] }),
-		            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }, children: [
-		              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		            /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }, children: [
+		              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                "button",
 		                {
 		                  type: "button",
 		                  onClick: handleOpenNativeSettings,
 		                  title: "\u6253\u5F00 DSH \u539F\u751F\u8BBE\u7F6E\u4E0E\u8D26\u53F7",
 		                  style: { background: "transparent", border: "none", padding: 0, cursor: "pointer" },
-		                  children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                  children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                    P5PolyBox,
 		                    {
 		                      points: "0,8 94,0 100,92 6,100",
@@ -13034,12 +26719,12 @@ window.__ModuleLoader__.load({
 		                      strokeWidth: 1.6,
 		                      shadow: "3px 3px 0 #000000",
 		                      style: { width: 36, height: 36, display: "grid", placeItems: "center" },
-		                      children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { style: { color: "#fde047", fontSize: 14, fontWeight: 900 }, children: "\u2699" })
+		                      children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { style: { color: "#fde047", fontSize: 14, fontWeight: 900 }, children: "\u2699" })
 		                    }
 		                  )
 		                }
 		              ),
-		              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                "div",
 		                {
 		                  ref: hiddenSettingsRef,
@@ -13063,7 +26748,7 @@ window.__ModuleLoader__.load({
 		      );
 		    }
 		    let globalCardIdx = 0;
-		    return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		    return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		      "aside",
 		      {
 		        className: "p5-phantom-sidebar",
@@ -13082,7 +26767,7 @@ window.__ModuleLoader__.load({
 		          fontFamily: '"Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif'
 		        },
 		        children: [
-		          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		          /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		            "svg",
 		            {
 		              viewBox: "0 0 280 900",
@@ -13097,9 +26782,9 @@ window.__ModuleLoader__.load({
 		                zIndex: 0
 		              },
 		              children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("defs", { children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("pattern", { id: "p5-sb-dots", width: "10", height: "10", patternUnits: "userSpaceOnUse", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("circle", { cx: "2", cy: "2", r: "1.15", fill: "rgba(230, 0, 18, 0.28)" }) }),
-		                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("defs", { children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("pattern", { id: "p5-sb-dots", width: "10", height: "10", patternUnits: "userSpaceOnUse", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("circle", { cx: "2", cy: "2", r: "1.15", fill: "rgba(230, 0, 18, 0.28)" }) }),
+		                  /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                    "pattern",
 		                    {
 		                      id: "p5-sb-stripes",
@@ -13107,21 +26792,21 @@ window.__ModuleLoader__.load({
 		                      height: "14",
 		                      patternUnits: "userSpaceOnUse",
 		                      patternTransform: "rotate(-42)",
-		                      children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("rect", { width: "3", height: "14", fill: "rgba(255, 255, 255, 0.018)" })
+		                      children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("rect", { width: "3", height: "14", fill: "rgba(255, 255, 255, 0.018)" })
 		                    }
 		                  )
 		                ] }),
-		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("rect", { width: "280", height: "900", fill: "url(#p5-sb-stripes)" }),
-		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("polygon", { points: "0,0 280,0 280,96 0,148", fill: "rgba(230, 0, 18, 0.16)" }),
-		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("polygon", { points: "0,0 190,0 95,128 0,128", fill: "url(#p5-sb-dots)" }),
-		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("polygon", { points: "90,900 280,795 280,900", fill: "rgba(230, 0, 18, 0.14)" }),
-		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("polygon", { points: "140,900 280,820 280,900", fill: "url(#p5-sb-dots)" }),
-		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("line", { x1: "278.5", y1: "0", x2: "278.5", y2: "900", stroke: "#e60012", strokeWidth: "3" }),
-		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("line", { x1: "275", y1: "0", x2: "275", y2: "900", stroke: "rgba(255,255,255,0.22)", strokeWidth: "1" })
+		                /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("rect", { width: "280", height: "900", fill: "url(#p5-sb-stripes)" }),
+		                /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "0,0 280,0 280,96 0,148", fill: "rgba(230, 0, 18, 0.16)" }),
+		                /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "0,0 190,0 95,128 0,128", fill: "url(#p5-sb-dots)" }),
+		                /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "90,900 280,795 280,900", fill: "rgba(230, 0, 18, 0.14)" }),
+		                /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "140,900 280,820 280,900", fill: "url(#p5-sb-dots)" }),
+		                /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("line", { x1: "278.5", y1: "0", x2: "278.5", y2: "900", stroke: "#e60012", strokeWidth: "3" }),
+		                /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("line", { x1: "275", y1: "0", x2: "275", y2: "900", stroke: "rgba(255,255,255,0.22)", strokeWidth: "1" })
 		              ]
 		            }
 		          ),
-		          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		            "div",
 		            {
 		              "aria-hidden": "true",
@@ -13140,7 +26825,7 @@ window.__ModuleLoader__.load({
 		              children: "STAGE LOG"
 		            }
 		          ),
-		          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		          /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		            "div",
 		            {
 		              className: "p5-sb-header-zone",
@@ -13155,8 +26840,8 @@ window.__ModuleLoader__.load({
 		                gap: 8
 		              },
 		              children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: 1 }, children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: 1 }, children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                    P5PolyBox,
 		                    {
 		                      points: "8,0 100,10 92,100 0,90",
@@ -13165,7 +26850,7 @@ window.__ModuleLoader__.load({
 		                      strokeWidth: 2,
 		                      shadow: "3px 3px 0 #000000",
 		                      style: { width: 34, height: 34, flexShrink: 0, padding: 2 },
-		                      children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                      children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                        "img",
 		                        {
 		                          src: portraitUrl,
@@ -13181,7 +26866,7 @@ window.__ModuleLoader__.load({
 		                      )
 		                    }
 		                  ),
-		                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                  /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                    P5PolyBox,
 		                    {
 		                      points: "0,10 98,0 100,88 3,100",
@@ -13190,8 +26875,8 @@ window.__ModuleLoader__.load({
 		                      strokeWidth: 2,
 		                      shadow: "4px 4px 0 #e60012",
 		                      style: { padding: "4px 10px 4px 9px", flex: 1, minWidth: 0 },
-		                      children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
-		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                      children: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
+		                        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                          "span",
 		                          {
 		                            style: {
@@ -13207,7 +26892,7 @@ window.__ModuleLoader__.load({
 		                            children: "LOG"
 		                          }
 		                        ),
-		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                          "span",
 		                          {
 		                            style: {
@@ -13227,7 +26912,7 @@ window.__ModuleLoader__.load({
 		                    }
 		                  )
 		                ] }),
-		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -13245,7 +26930,7 @@ window.__ModuleLoader__.load({
 		                      flexShrink: 0,
 		                      WebkitAppRegion: "no-drag"
 		                    },
-		                    children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                    children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                      P5PolyBox,
 		                      {
 		                        points: "12,0 100,10 88,100 0,90",
@@ -13254,7 +26939,7 @@ window.__ModuleLoader__.load({
 		                        strokeWidth: 1.8,
 		                        shadow: "3px 3px 0 #000000",
 		                        style: { width: 30, height: 30, display: "grid", placeItems: "center" },
-		                        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { style: { color: "#ffffff", fontSize: 11, fontWeight: 900 }, children: "\u25C0" })
+		                        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { style: { color: "#ffffff", fontSize: 11, fontWeight: 900 }, children: "\u25C0" })
 		                      }
 		                    )
 		                  }
@@ -13262,7 +26947,7 @@ window.__ModuleLoader__.load({
 		              ]
 		            }
 		          ),
-		          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { style: { position: "relative", zIndex: 2, padding: "4px 14px 10px 12px" }, children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { style: { position: "relative", zIndex: 2, padding: "4px 14px 10px 12px" }, children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		            "button",
 		            {
 		              type: "button",
@@ -13277,7 +26962,7 @@ window.__ModuleLoader__.load({
 		                cursor: "pointer",
 		                textAlign: "left"
 		              },
-		              children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		              children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                P5PolyBox,
 		                {
 		                  points: "2.5,9 100,0 97,89 0,100",
@@ -13287,7 +26972,7 @@ window.__ModuleLoader__.load({
 		                  shadow: "5px 5px 0 #000000",
 		                  cornerCutWhite: true,
 		                  style: { padding: "9px 14px" },
-		                  children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		                  children: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		                    "div",
 		                    {
 		                      style: {
@@ -13297,7 +26982,7 @@ window.__ModuleLoader__.load({
 		                        gap: 8
 		                      },
 		                      children: [
-		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		                          "span",
 		                          {
 		                            style: {
@@ -13311,7 +26996,7 @@ window.__ModuleLoader__.load({
 		                              textShadow: "1.5px 1.5px 0 #000000"
 		                            },
 		                            children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                                "span",
 		                                {
 		                                  style: {
@@ -13329,7 +27014,7 @@ window.__ModuleLoader__.load({
 		                            ]
 		                          }
 		                        ),
-		                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                          "span",
 		                          {
 		                            style: {
@@ -13348,7 +27033,7 @@ window.__ModuleLoader__.load({
 		              )
 		            }
 		          ) }),
-		          globalPanels.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		          globalPanels.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		            "div",
 		            {
 		              "data-testid": "p5-sb-global-panels",
@@ -13364,7 +27049,7 @@ window.__ModuleLoader__.load({
 		                const isActive = activePanelId === panel.id;
 		                const badge = panel.id === "plugins" ? "MOD" : panel.id.includes("schedule") || panel.id.includes("cron") ? "JOB" : "SYS";
 		                const poly = pIdx % 2 === 0 ? "3,10 100,0 97,90 0,100" : "0,0 97,10 100,100 3,90";
-		                return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -13380,7 +27065,7 @@ window.__ModuleLoader__.load({
 		                      cursor: "pointer",
 		                      textAlign: "left"
 		                    },
-		                    children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                    children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                      P5PolyBox,
 		                      {
 		                        points: poly,
@@ -13390,7 +27075,7 @@ window.__ModuleLoader__.load({
 		                        shadow: "3px 3px 0 #000000",
 		                        accentSlashColor: isActive ? "#090910" : "#e60012",
 		                        style: { padding: "6px 9px 6px 11px" },
-		                        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		                        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		                          "div",
 		                          {
 		                            style: {
@@ -13401,7 +27086,7 @@ window.__ModuleLoader__.load({
 		                              minWidth: 0
 		                            },
 		                            children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		                                "span",
 		                                {
 		                                  style: {
@@ -13418,7 +27103,7 @@ window.__ModuleLoader__.load({
 		                                    textOverflow: "ellipsis"
 		                                  },
 		                                  children: [
-		                                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                                    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                                      "span",
 		                                      {
 		                                        style: {
@@ -13434,7 +27119,7 @@ window.__ModuleLoader__.load({
 		                                        children: badge
 		                                      }
 		                                    ),
-		                                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                                    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                                      "span",
 		                                      {
 		                                        style: {
@@ -13447,7 +27132,7 @@ window.__ModuleLoader__.load({
 		                                  ]
 		                                }
 		                              ),
-		                              isActive && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                              isActive && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                                "span",
 		                                {
 		                                  style: {
@@ -13471,7 +27156,7 @@ window.__ModuleLoader__.load({
 		              })
 		            }
 		          ),
-		          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		          /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		            "div",
 		            {
 		              style: {
@@ -13483,7 +27168,7 @@ window.__ModuleLoader__.load({
 		                gap: 8
 		              },
 		              children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                  P5PolyBox,
 		                  {
 		                    points: "0,6 99,0 100,93 1.5,100",
@@ -13492,9 +27177,9 @@ window.__ModuleLoader__.load({
 		                    strokeWidth: 1.6,
 		                    shadow: "3px 3px 0 #000000",
 		                    style: { flex: 1, minWidth: 0, padding: "5px 10px" },
-		                    children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
-		                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { style: { fontSize: 11, color: "#e60012", fontWeight: 900 }, children: "\u2315" }),
-		                      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                    children: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
+		                      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { style: { fontSize: 11, color: "#e60012", fontWeight: 900 }, children: "\u2315" }),
+		                      /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                        "input",
 		                        {
 		                          type: "text",
@@ -13513,7 +27198,7 @@ window.__ModuleLoader__.load({
 		                          }
 		                        }
 		                      ),
-		                      query && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                      query && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                        "button",
 		                        {
 		                          type: "button",
@@ -13533,7 +27218,7 @@ window.__ModuleLoader__.load({
 		                    ] })
 		                  }
 		                ),
-		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -13547,7 +27232,7 @@ window.__ModuleLoader__.load({
 		                      cursor: "pointer",
 		                      flexShrink: 0
 		                    },
-		                    children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                    children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                      P5PolyBox,
 		                      {
 		                        points: "8,0 100,9 92,100 0,91",
@@ -13556,7 +27241,7 @@ window.__ModuleLoader__.load({
 		                        strokeWidth: 1.6,
 		                        shadow: "3px 3px 0 #000000",
 		                        style: { padding: "5px 8px" },
-		                        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                          "span",
 		                          {
 		                            style: {
@@ -13575,7 +27260,7 @@ window.__ModuleLoader__.load({
 		              ]
 		            }
 		          ),
-		          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		            "div",
 		            {
 		              className: "p5-sb-scroll",
@@ -13596,9 +27281,9 @@ window.__ModuleLoader__.load({
 		                const showAll = Boolean(expandedAllInGroup[group.id]) || Boolean(query.trim());
 		                const visibleSessions = showAll ? group.sessions : group.sessions.slice(0, 6);
 		                const hiddenCount = Math.max(0, group.sessions.length - visibleSessions.length);
-		                return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 7 }, children: [
-		                  /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
-		                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 7 }, children: [
+		                  /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
+		                    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                      "button",
 		                      {
 		                        type: "button",
@@ -13618,7 +27303,7 @@ window.__ModuleLoader__.load({
 		                          cursor: "pointer",
 		                          textAlign: "left"
 		                        },
-		                        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                          P5PolyBox,
 		                          {
 		                            points: "0,14 97,0 100,86 2.5,100",
@@ -13628,7 +27313,7 @@ window.__ModuleLoader__.load({
 		                            shadow: "3px 3px 0 #000000",
 		                            accentSlashColor: "#e60012",
 		                            style: { padding: "4px 10px 4px 12px" },
-		                            children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		                            children: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		                              "div",
 		                              {
 		                                style: {
@@ -13638,7 +27323,7 @@ window.__ModuleLoader__.load({
 		                                  gap: 6
 		                                },
 		                                children: [
-		                                  /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		                                  /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		                                    "span",
 		                                    {
 		                                      style: {
@@ -13655,12 +27340,12 @@ window.__ModuleLoader__.load({
 		                                        whiteSpace: "nowrap"
 		                                      },
 		                                      children: [
-		                                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { style: { color: "#e60012", fontSize: 10 }, children: isGroupCollapsed ? "\u25B6" : "\u25BC" }),
-		                                        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: group.title })
+		                                        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { style: { color: "#e60012", fontSize: 10 }, children: isGroupCollapsed ? "\u25B6" : "\u25BC" }),
+		                                        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { children: group.title })
 		                                      ]
 		                                    }
 		                                  ),
-		                                  /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                                  /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                                    "span",
 		                                    {
 		                                      style: {
@@ -13684,7 +27369,7 @@ window.__ModuleLoader__.load({
 		                        )
 		                      }
 		                    ),
-		                    group.workspaceId && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                    group.workspaceId && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                      "button",
 		                      {
 		                        type: "button",
@@ -13698,7 +27383,7 @@ window.__ModuleLoader__.load({
 		                          cursor: "pointer",
 		                          flexShrink: 0
 		                        },
-		                        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                          P5PolyBox,
 		                          {
 		                            points: "12,0 100,12 88,100 0,88",
@@ -13707,7 +27392,7 @@ window.__ModuleLoader__.load({
 		                            strokeWidth: 1.5,
 		                            shadow: "2px 2px 0 #000000",
 		                            style: { width: 24, height: 24, display: "grid", placeItems: "center" },
-		                            children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { style: { color: "#ffffff", fontSize: 12, fontWeight: 900 }, children: "\uFF0B" })
+		                            children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { style: { color: "#ffffff", fontSize: 12, fontWeight: 900 }, children: "\uFF0B" })
 		                          }
 		                        )
 		                      }
@@ -13719,7 +27404,7 @@ window.__ModuleLoader__.load({
 		                    const isHovered = s.id === hoveredSessionId;
 		                    const isPinned = pinnedSet.has(s.id);
 		                    const polyPoints = idx % 2 === 0 ? "1.6,7 100,0 98,92 0,100" : "0,0 98.4,8 100,100 1.8,92";
-		                    return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                    return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                      "div",
 		                      {
 		                        role: "button",
@@ -13754,7 +27439,7 @@ window.__ModuleLoader__.load({
 		                          transform: isSelected ? "translateX(2px)" : isHovered ? "translateX(3px) translateY(-1px)" : "none",
 		                          transition: "transform 0.12s ease"
 		                        },
-		                        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                          P5PolyBox,
 		                          {
 		                            points: polyPoints,
@@ -13765,7 +27450,7 @@ window.__ModuleLoader__.load({
 		                            accentSlashColor: isSelected ? "#090910" : isHovered ? "#e60012" : "rgba(230,0,18,0.65)",
 		                            cornerCutWhite: isSelected,
 		                            style: { padding: "7px 10px 7px 12px" },
-		                            children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		                            children: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		                              "div",
 		                              {
 		                                style: {
@@ -13775,7 +27460,7 @@ window.__ModuleLoader__.load({
 		                                  gap: 6
 		                                },
 		                                children: [
-		                                  /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		                                  /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		                                    "div",
 		                                    {
 		                                      style: {
@@ -13786,7 +27471,7 @@ window.__ModuleLoader__.load({
 		                                        flex: 1
 		                                      },
 		                                      children: [
-		                                        (isSelected || s.running) && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                                        (isSelected || s.running) && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                                          "span",
 		                                          {
 		                                            style: {
@@ -13802,8 +27487,8 @@ window.__ModuleLoader__.load({
 		                                            children: s.running ? "ACT" : "NOW"
 		                                          }
 		                                        ),
-		                                        isPinned && !isSelected && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { style: { color: "#fbbf24", fontSize: 10, flexShrink: 0 }, children: "\u2605" }),
-		                                        editingSessionId === s.id ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                                        isPinned && !isSelected && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { style: { color: "#fbbf24", fontSize: 10, flexShrink: 0 }, children: "\u2605" }),
+		                                        editingSessionId === s.id ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                                          "input",
 		                                          {
 		                                            type: "text",
@@ -13838,7 +27523,7 @@ window.__ModuleLoader__.load({
 		                                              outline: "none"
 		                                            }
 		                                          }
-		                                        ) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                                        ) : /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                                          "span",
 		                                          {
 		                                            title: "\u53CC\u51FB\u6216\u70B9\u51FB\u53F3\u4FA7 \u270E \u91CD\u547D\u540D\u4F1A\u8BDD",
@@ -13857,8 +27542,8 @@ window.__ModuleLoader__.load({
 		                                      ]
 		                                    }
 		                                  ),
-		                                  editingSessionId === s.id ? null : isHovered && !s.blank ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { style: { display: "inline-flex", alignItems: "center", gap: 4, flexShrink: 0 }, children: [
-		                                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                                  editingSessionId === s.id ? null : isHovered && !s.blank ? /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { style: { display: "inline-flex", alignItems: "center", gap: 4, flexShrink: 0 }, children: [
+		                                    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                                      "button",
 		                                      {
 		                                        type: "button",
@@ -13877,7 +27562,7 @@ window.__ModuleLoader__.load({
 		                                        children: "\u270E"
 		                                      }
 		                                    ),
-		                                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                                    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                                      "button",
 		                                      {
 		                                        type: "button",
@@ -13896,7 +27581,7 @@ window.__ModuleLoader__.load({
 		                                        children: "\u2715"
 		                                      }
 		                                    )
-		                                  ] }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                                  ] }) : /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                                    "span",
 		                                    {
 		                                      style: {
@@ -13918,7 +27603,7 @@ window.__ModuleLoader__.load({
 		                      s.id
 		                    );
 		                  }),
-		                  !isGroupCollapsed && hiddenCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                  !isGroupCollapsed && hiddenCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                    "button",
 		                    {
 		                      type: "button",
@@ -13931,7 +27616,7 @@ window.__ModuleLoader__.load({
 		                        padding: 0,
 		                        cursor: "pointer"
 		                      },
-		                      children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                      children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                        P5PolyBox,
 		                        {
 		                          points: "4,0 100,8 96,100 0,92",
@@ -13940,7 +27625,7 @@ window.__ModuleLoader__.load({
 		                          strokeWidth: 1.3,
 		                          shadow: "2px 2px 0 #000000",
 		                          style: { padding: "3px 10px" },
-		                          children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		                          children: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		                            "span",
 		                            {
 		                              style: {
@@ -13964,7 +27649,7 @@ window.__ModuleLoader__.load({
 		              })
 		            }
 		          ),
-		          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		          /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		            "div",
 		            {
 		              style: {
@@ -13975,7 +27660,7 @@ window.__ModuleLoader__.load({
 		                alignItems: "center"
 		              },
 		              children: [
-		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                  "button",
 		                  {
 		                    type: "button",
@@ -13990,7 +27675,7 @@ window.__ModuleLoader__.load({
 		                      cursor: "pointer",
 		                      textAlign: "left"
 		                    },
-		                    children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                    children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                      P5PolyBox,
 		                      {
 		                        points: "0,9 98.5,0 100,91 1.5,100",
@@ -14000,7 +27685,7 @@ window.__ModuleLoader__.load({
 		                        shadow: "4px 4px 0 #000000",
 		                        accentSlashColor: "#22c55e",
 		                        style: { padding: "8px 11px 8px 13px", flex: 1, minWidth: 0 },
-		                        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		                        children: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		                          "div",
 		                          {
 		                            style: {
@@ -14010,7 +27695,7 @@ window.__ModuleLoader__.load({
 		                              gap: 6
 		                            },
 		                            children: [
-		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                                "span",
 		                                {
 		                                  style: {
@@ -14025,7 +27710,7 @@ window.__ModuleLoader__.load({
 		                                  children: "BIGFISH STAGE \xD7 DSH"
 		                                }
 		                              ),
-		                              /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+		                              /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(
 		                                "span",
 		                                {
 		                                  style: {
@@ -14041,8 +27726,8 @@ window.__ModuleLoader__.load({
 		                                    flexShrink: 0
 		                                  },
 		                                  children: [
-		                                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: "\u25CF LOCAL" }),
-		                                    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { style: { color: "#fde047", fontSize: 13 }, children: "\u2699" })
+		                                    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { children: "\u25CF LOCAL" }),
+		                                    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { style: { color: "#fde047", fontSize: 13 }, children: "\u2699" })
 		                                  ]
 		                                }
 		                              )
@@ -14053,7 +27738,7 @@ window.__ModuleLoader__.load({
 		                    )
 		                  }
 		                ),
-		                /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+		                /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
 		                  "div",
 		                  {
 		                    ref: hiddenSettingsRef,
@@ -14082,7 +27767,7 @@ window.__ModuleLoader__.load({
 		}
 		
 		// packages/dsh-client-ui-p5stage/src/client/index.tsx
-		var import_jsx_runtime17 = require("react/jsx-runtime");
+		var import_jsx_runtime18 = require("react/jsx-runtime");
 		var inject = [
 		  "slots",
 		  "sessions",
@@ -15565,6 +29250,111 @@ window.__ModuleLoader__.load({
 		  display: flex;
 		  flex-direction: column;
 		  gap: 3px;
+		}
+		
+		
+		.p5-md-para + .p5-md-table-wrap,
+		.p5-md-table-wrap + .p5-md-para,
+		.p5-md-list + .p5-md-list,
+		.p5-md-para + .p5-md-quote,
+		.p5-md-quote + .p5-md-para {
+		  margin-top: 6px;
+		}
+		
+		ul.p5-md-list {
+		  list-style: disc;
+		}
+		
+		ol.p5-md-list--ordered {
+		  list-style: decimal;
+		  margin-left: 26px;
+		}
+		
+		.p5-md-list .p5-md-list {
+		  margin-top: 2px;
+		  margin-bottom: 2px;
+		}
+		
+		.p5-md-list li > .p5-md-para + .p5-md-para {
+		  margin-top: 2px;
+		}
+		
+		.p5-md-table-wrap {
+		  display: block;
+		  max-width: 100%;
+		  overflow-x: auto;
+		  margin: 8px 0;
+		  scrollbar-width: thin;
+		}
+		
+		.p5-md-table {
+		  border-collapse: collapse;
+		  font-size: 0.86em;
+		  line-height: 1.42;
+		  min-width: 60%;
+		  transform: skewX(-3deg);
+		  transform-origin: left top;
+		  border: 2px solid var(--p5-white);
+		}
+		
+		.p5-md-table th,
+		.p5-md-table td {
+		  border: 1px solid rgba(255, 255, 255, 0.32);
+		  padding: 4px 12px;
+		  text-align: left;
+		  vertical-align: top;
+		}
+		
+		.p5-md-table th {
+		  background: var(--p5-red);
+		  color: var(--p5-white);
+		  font-weight: 900;
+		  white-space: nowrap;
+		}
+		
+		.p5-md-table tbody tr:nth-child(even) td {
+		  background: rgba(255, 255, 255, 0.05);
+		}
+		
+		.p5-md-table th[align='right'],
+		.p5-md-table td[align='right'] {
+		  text-align: right;
+		}
+		
+		.p5-md-table th[align='center'],
+		.p5-md-table td[align='center'] {
+		  text-align: center;
+		}
+		
+		.p5-md-link {
+		  color: var(--p5-cyan);
+		  text-decoration: underline;
+		  text-decoration-thickness: 1.5px;
+		  text-underline-offset: 3px;
+		  overflow-wrap: anywhere;
+		}
+		
+		.p5-md-link:hover {
+		  color: var(--p5-yellow);
+		}
+		
+		.p5-md-quote {
+		  margin: 6px 0;
+		  padding: 4px 12px;
+		  border-left: 4px solid var(--p5-red);
+		  color: #cbd5e1;
+		  background: rgba(255, 255, 255, 0.04);
+		}
+		
+		.p5-md-hr {
+		  border: none;
+		  border-top: 2px dashed rgba(255, 255, 255, 0.3);
+		  margin: 10px 0;
+		}
+		
+		
+		.p5-dialogue-text.is-typing-raw {
+		  white-space: pre-wrap;
 		}
 		
 		@keyframes p5CursorBob {
@@ -18281,6 +32071,17 @@ window.__ModuleLoader__.load({
 		.p5-dialogue-box .p5-dialogue-text {
 		  max-height: calc(min(58vh, 560px) - 62px) !important;
 		  overflow-y: auto !important;
+		}
+		
+		
+		.p5-center-stage:has(.p5-action-list) .p5-dialogue-box {
+		  max-height: min(40vh, 460px) !important;
+		}
+		.p5-center-stage:has(.p5-action-list) .p5-dialogue-box .p5-dialogue-text {
+		  max-height: calc(min(40vh, 460px) - 62px) !important;
+		}
+		.p5-action-section:has(.p5-action-list) {
+		  min-height: 118px;
 		}
 		
 		
@@ -23752,6 +37553,111 @@ window.__ModuleLoader__.load({
 		  gap: 3px;
 		}
 		
+		
+		.p5-md-para + .p5-md-table-wrap,
+		.p5-md-table-wrap + .p5-md-para,
+		.p5-md-list + .p5-md-list,
+		.p5-md-para + .p5-md-quote,
+		.p5-md-quote + .p5-md-para {
+		  margin-top: 6px;
+		}
+		
+		ul.p5-md-list {
+		  list-style: disc;
+		}
+		
+		ol.p5-md-list--ordered {
+		  list-style: decimal;
+		  margin-left: 26px;
+		}
+		
+		.p5-md-list .p5-md-list {
+		  margin-top: 2px;
+		  margin-bottom: 2px;
+		}
+		
+		.p5-md-list li > .p5-md-para + .p5-md-para {
+		  margin-top: 2px;
+		}
+		
+		.p5-md-table-wrap {
+		  display: block;
+		  max-width: 100%;
+		  overflow-x: auto;
+		  margin: 8px 0;
+		  scrollbar-width: thin;
+		}
+		
+		.p5-md-table {
+		  border-collapse: collapse;
+		  font-size: 0.86em;
+		  line-height: 1.42;
+		  min-width: 60%;
+		  transform: skewX(-3deg);
+		  transform-origin: left top;
+		  border: 2px solid var(--p5-white);
+		}
+		
+		.p5-md-table th,
+		.p5-md-table td {
+		  border: 1px solid rgba(255, 255, 255, 0.32);
+		  padding: 4px 12px;
+		  text-align: left;
+		  vertical-align: top;
+		}
+		
+		.p5-md-table th {
+		  background: var(--p5-red);
+		  color: var(--p5-white);
+		  font-weight: 900;
+		  white-space: nowrap;
+		}
+		
+		.p5-md-table tbody tr:nth-child(even) td {
+		  background: rgba(255, 255, 255, 0.05);
+		}
+		
+		.p5-md-table th[align='right'],
+		.p5-md-table td[align='right'] {
+		  text-align: right;
+		}
+		
+		.p5-md-table th[align='center'],
+		.p5-md-table td[align='center'] {
+		  text-align: center;
+		}
+		
+		.p5-md-link {
+		  color: var(--p5-cyan);
+		  text-decoration: underline;
+		  text-decoration-thickness: 1.5px;
+		  text-underline-offset: 3px;
+		  overflow-wrap: anywhere;
+		}
+		
+		.p5-md-link:hover {
+		  color: var(--p5-yellow);
+		}
+		
+		.p5-md-quote {
+		  margin: 6px 0;
+		  padding: 4px 12px;
+		  border-left: 4px solid var(--p5-red);
+		  color: #cbd5e1;
+		  background: rgba(255, 255, 255, 0.04);
+		}
+		
+		.p5-md-hr {
+		  border: none;
+		  border-top: 2px dashed rgba(255, 255, 255, 0.3);
+		  margin: 10px 0;
+		}
+		
+		
+		.p5-dialogue-text.is-typing-raw {
+		  white-space: pre-wrap;
+		}
+		
 		@keyframes p5CursorBob {
 		  0%,
 		  100% {
@@ -26466,6 +40372,17 @@ window.__ModuleLoader__.load({
 		.p5-dialogue-box .p5-dialogue-text {
 		  max-height: calc(min(58vh, 560px) - 62px) !important;
 		  overflow-y: auto !important;
+		}
+		
+		
+		.p5-center-stage:has(.p5-action-list) .p5-dialogue-box {
+		  max-height: min(40vh, 460px) !important;
+		}
+		.p5-center-stage:has(.p5-action-list) .p5-dialogue-box .p5-dialogue-text {
+		  max-height: calc(min(40vh, 460px) - 62px) !important;
+		}
+		.p5-action-section:has(.p5-action-list) {
+		  min-height: 118px;
 		}
 		
 		
@@ -30529,7 +44446,7 @@ window.__ModuleLoader__.load({
 		      ensureStageStylesMounted();
 		    }, []);
 		    const source = (0, import_react15.useMemo)(() => new DshStageSource(ctx, sessionId), [sessionId]);
-		    return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "p5-dsh-host", "data-testid": "p5-dsh-host", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
+		    return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "p5-dsh-host", "data-testid": "p5-dsh-host", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
 		      StageApp,
 		      {
 		        sessionKey: sessionId,
@@ -30548,7 +44465,7 @@ window.__ModuleLoader__.load({
 		    const sessionId = String(
 		      props?.sessionId ?? sessionSnap?.sessionId ?? "dsh_blank_session"
 		    );
-		    return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "p5-dsh-blank-stage", "data-testid": "p5-dsh-blank-stage", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(StageView, { sessionId }) });
+		    return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "p5-dsh-blank-stage", "data-testid": "p5-dsh-blank-stage", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(StageView, { sessionId }) });
 		  };
 		}
 		function apply(ctx) {

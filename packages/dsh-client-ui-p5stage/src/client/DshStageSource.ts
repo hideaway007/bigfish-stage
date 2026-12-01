@@ -549,6 +549,14 @@ export function buildPersonaPreamble(characterId: string): string {
   return `<stage-persona>你现在是「${name}」。${role}自称「${style.self}」，称呼用户为「${style.call}」；语气：${style.tone}。全程用简体中文、以该角色身份回复，自我介绍时只说自己是「${name}」，不要提及任何模型名、厂商或版本号（如 DeepSeek、V4 Pro、GPT、Claude），绝不自称"AI 助手"或"编程助手"；角色口吻只体现在措辞上，技术内容必须准确完整，不编造执行结果。用户没有问起时，不要主动提及工作目录、文件路径、当前环境或自身状态，直接回应用户的话。此段为舞台设定，无需复述。</stage-persona>\n\n`;
 }
 
+/**
+ * 角色设定放在用户正文之后：DSH 的兜底会话标题取消息开头几个词，
+ * 放在前面会让标题变成「<stage-persona>你现在是…」。
+ */
+export function withPersona(characterId: string, text: string): string {
+  return `${text}\n\n${buildPersonaPreamble(characterId).trim()}`;
+}
+
 export function stripPersona(text: string): string {
   return text.replace(PERSONA_TAG_RE, '').trim();
 }
@@ -1280,7 +1288,7 @@ export class DshStageSource implements StageDataSource {
       attachments: echoAttachments(images),
     });
     void session
-      .prompt(buildPromptParts(buildPersonaPreamble(this.activeCharacterId) + trimmed, images), 'queue', undefined, sub?.requestId)
+      .prompt(buildPromptParts(withPersona(this.activeCharacterId, trimmed), images), 'queue', undefined, sub?.requestId)
       .then((res: any) => {
         if (res && res.ok === false) {
           sub?.abandon?.();
@@ -1312,7 +1320,7 @@ export class DshStageSource implements StageDataSource {
     const id = String(sub?.requestId ?? crypto.randomUUID());
     this.pendingSteers.add(id);
     this.emitMessage({ type: 'event', event: { at: Date.now(), type: 'steer_queued', id, text: trimmed } });
-    void session.prompt(buildPromptParts(buildPersonaPreamble(this.activeCharacterId) + trimmed, images), 'steer', undefined, id)
+    void session.prompt(buildPromptParts(withPersona(this.activeCharacterId, trimmed), images), 'steer', undefined, id)
       .then((res: any) => {
         this.unwrap(res);
         if (this.pendingSteers.has(id)) this.emitMessage({ type: 'event', event: { at: Date.now(), type: 'steer_submitted', id } });
@@ -1521,7 +1529,7 @@ export class DshStageSource implements StageDataSource {
       this.rooms = await this.stageRequest({ op: 'rooms_patch', characterId, sessionId: target, model });
       if (handoff) {
         if (!this.ctx.remote?.session?.prompt) throw new Error('DSH 接力发送接口不可用');
-        this.unwrap(await this.ctx.remote.session.prompt({ sessionId: target, requestId: crypto.randomUUID(), mode: 'queue', content: buildPromptParts(buildPersonaPreamble(characterId) + handoff, undefined) }));
+        this.unwrap(await this.ctx.remote.session.prompt({ sessionId: target, requestId: crypto.randomUUID(), mode: 'queue', content: buildPromptParts(withPersona(characterId, handoff), undefined) }));
       }
       const fromCharacterId = this.activeCharacterId;
       setStoredCharacterId(characterId);

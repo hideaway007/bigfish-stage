@@ -68,6 +68,8 @@ export interface ActiveDialogueLine {
   source?: 'preset' | 'model' | 'touch';
   replaceVersion: number;
   at: number;
+  /** 由历史回放恢复的台词（刷新/切换会话），直接整句显示，不再打字 */
+  instant?: boolean;
 }
 
 export interface PendingPermission {
@@ -769,6 +771,13 @@ function replayHistoryIntoState(
 
   for (const ev of history) {
     nextState = applySingleStageEvent(nextState, ev);
+  }
+
+  if (nextState.currentLine?.source === 'model') {
+    nextState = {
+      ...nextState,
+      currentLine: { ...nextState.currentLine, instant: true },
+    };
   }
 
   if (turnActiveOverride !== undefined) {

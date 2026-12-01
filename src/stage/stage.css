@@ -1430,6 +1430,111 @@ body,
   gap: 3px;
 }
 
+/* ── react-markdown 补充：块间距、有序列表、表格、链接、引用 ── */
+.p5-md-para + .p5-md-table-wrap,
+.p5-md-table-wrap + .p5-md-para,
+.p5-md-list + .p5-md-list,
+.p5-md-para + .p5-md-quote,
+.p5-md-quote + .p5-md-para {
+  margin-top: 6px;
+}
+
+ul.p5-md-list {
+  list-style: disc;
+}
+
+ol.p5-md-list--ordered {
+  list-style: decimal;
+  margin-left: 26px;
+}
+
+.p5-md-list .p5-md-list {
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+
+.p5-md-list li > .p5-md-para + .p5-md-para {
+  margin-top: 2px;
+}
+
+.p5-md-table-wrap {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 8px 0;
+  scrollbar-width: thin;
+}
+
+.p5-md-table {
+  border-collapse: collapse;
+  font-size: 0.86em;
+  line-height: 1.42;
+  min-width: 60%;
+  transform: skewX(-3deg);
+  transform-origin: left top;
+  border: 2px solid var(--p5-white);
+}
+
+.p5-md-table th,
+.p5-md-table td {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  padding: 4px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.p5-md-table th {
+  background: var(--p5-red);
+  color: var(--p5-white);
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.p5-md-table tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.p5-md-table th[align='right'],
+.p5-md-table td[align='right'] {
+  text-align: right;
+}
+
+.p5-md-table th[align='center'],
+.p5-md-table td[align='center'] {
+  text-align: center;
+}
+
+.p5-md-link {
+  color: var(--p5-cyan);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.p5-md-link:hover {
+  color: var(--p5-yellow);
+}
+
+.p5-md-quote {
+  margin: 6px 0;
+  padding: 4px 12px;
+  border-left: 4px solid var(--p5-red);
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.p5-md-hr {
+  border: none;
+  border-top: 2px dashed rgba(255, 255, 255, 0.3);
+  margin: 10px 0;
+}
+
+/* 打字机阶段按纯文本显示，保留原文换行 */
+.p5-dialogue-text.is-typing-raw {
+  white-space: pre-wrap;
+}
+
 @keyframes p5CursorBob {
   0%,
   100% {
@@ -4154,6 +4259,17 @@ body,
 .p5-dialogue-box .p5-dialogue-text {
   max-height: calc(min(58vh, 560px) - 62px) !important;
   overflow-y: auto !important;
+}
+
+/* 有本轮行动时，台词框让出高度，行动区至少保留标题 + 约 2 行（台词在框内滚动） */
+.p5-center-stage:has(.p5-action-list) .p5-dialogue-box {
+  max-height: min(40vh, 460px) !important;
+}
+.p5-center-stage:has(.p5-action-list) .p5-dialogue-box .p5-dialogue-text {
+  max-height: calc(min(40vh, 460px) - 62px) !important;
+}
+.p5-action-section:has(.p5-action-list) {
+  min-height: 118px;
 }
 
 /* ── 图片附件（多模态输入） ── */
