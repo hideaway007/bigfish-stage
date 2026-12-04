@@ -222,7 +222,7 @@ header[class$="_header"] [role="tab"]::after {
 [data-conversation-content]:not(:has(.p5-dsh-blank-stage)):has(.p5-dsh-host) [data-composer-seat]:not(:has([class*="ApprovalPanel"])) {
   display: none !important;
 }
-[data-conversation-content]:has(.p5-dsh-blank-stage) > [data-conversation-scroll] > [data-composer-seat] {
+[data-conversation-content]:has(.p5-dsh-blank-stage) [data-conversation-scroll] > [data-composer-seat] {
   position: relative !important;
   inset: 0 !important;
   width: 100% !important;
