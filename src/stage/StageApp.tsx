@@ -1,4 +1,7 @@
 import React, { useCallback, useEffect, useReducer, useRef, useState } from 'react';
+import ReactMarkdown, { type Components } from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import { isInstantTyping, typingStep } from './typing';
 import {
   DEFAULT_CHARACTER_ID,
   getCachedCharacterPack,
@@ -121,141 +124,63 @@ function stripTypingMarkdown(text: string): string {
     .replace(/^#{1,4}\s+/gm, '');
 }
 
-function renderInlineMarkdown(line: string, keyPrefix: string): React.ReactNode {
-  const segments = line.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
-  const parts: React.ReactNode[] = [];
-
-  segments.forEach((seg, idx) => {
-    if (!seg) return;
-    if (seg.startsWith('`') && seg.endsWith('`') && seg.length > 2) {
-      parts.push(
-        <code key={`${keyPrefix}-code-${idx}`} className="p5-md-code">
-          {seg.slice(1, -1)}
-        </code>
-      );
-    } else if (seg.startsWith('**') && seg.endsWith('**') && seg.length > 4) {
-      parts.push(
-        <strong key={`${keyPrefix}-bold-${idx}`} className="p5-md-bold">
-          {seg.slice(2, -2)}
-        </strong>
-      );
-    } else {
-      parts.push(seg);
-    }
-  });
-
-  return parts.length === 1 ? parts[0] : parts;
+function stopLinkBubble(e: React.MouseEvent) {
+  // 台词框本身点击会跳字/翻页，点链接时不要触发
+  e.stopPropagation();
 }
+
+const MD_COMPONENTS: Components = {
+  p: ({ node: _n, ...props }) => <span className="p5-md-para" {...props} />,
+  strong: ({ node: _n, ...props }) => <strong className="p5-md-bold" {...props} />,
+  h1: ({ node: _n, children }) => <span className="p5-md-para"><strong className="p5-md-heading">{children}</strong></span>,
+  h2: ({ node: _n, children }) => <span className="p5-md-para"><strong className="p5-md-heading">{children}</strong></span>,
+  h3: ({ node: _n, children }) => <span className="p5-md-para"><strong className="p5-md-heading">{children}</strong></span>,
+  h4: ({ node: _n, children }) => <span className="p5-md-para"><strong className="p5-md-heading">{children}</strong></span>,
+  h5: ({ node: _n, children }) => <span className="p5-md-para"><strong className="p5-md-heading">{children}</strong></span>,
+  h6: ({ node: _n, children }) => <span className="p5-md-para"><strong className="p5-md-heading">{children}</strong></span>,
+  ul: ({ node: _n, ...props }) => <ul className="p5-md-list" {...props} />,
+  ol: ({ node: _n, ...props }) => <ol className="p5-md-list p5-md-list--ordered" {...props} />,
+  blockquote: ({ node: _n, ...props }) => <blockquote className="p5-md-quote" {...props} />,
+  hr: () => <hr className="p5-md-hr" />,
+  a: ({ node: _n, href, children }) => (
+    <a className="p5-md-link" href={href} target="_blank" rel="noopener noreferrer" onClick={stopLinkBubble}>
+      {children}
+    </a>
+  ),
+  // 不自动加载远程图片，只显示成链接
+  img: ({ node: _n, src, alt }) => (
+    <a className="p5-md-link" href={src} target="_blank" rel="noopener noreferrer" onClick={stopLinkBubble}>
+      🖼 {alt || '图片'}
+    </a>
+  ),
+  table: ({ node: _n, ...props }) => (
+    <span className="p5-md-table-wrap">
+      <table className="p5-md-table" {...props} />
+    </span>
+  ),
+  pre: ({ node, children }) => {
+    const codeEl = node?.children?.[0] as { properties?: { className?: unknown } } | undefined;
+    const cls = codeEl?.properties?.className;
+    const first = Array.isArray(cls) ? String(cls[0] ?? '') : '';
+    const lang = first.startsWith('language-') ? first.slice('language-'.length) : undefined;
+    return <pre className="p5-md-pre" data-lang={lang}>{children}</pre>;
+  },
+  code: ({ node: _n, className, children, ...props }) => {
+    const isBlock = /language-/.test(className ?? '') || String(children ?? '').includes('\n');
+    if (isBlock) return <code className={className} {...props}>{children}</code>;
+    return <code className="p5-md-code" {...props}>{children}</code>;
+  },
+};
+
+const MD_REMARK_PLUGINS = [remarkGfm];
 
 export function renderFormattedText(text: string): React.ReactNode {
   if (!text) return null;
-  if (
-    !text.includes('```') &&
-    !text.includes('`') &&
-    !text.includes('**') &&
-    !text.includes('\n')
-  ) {
-    return text;
-  }
-
-  const blocks: React.ReactNode[] = [];
-  let blockIdx = 0;
-
-  const pushProseSegment = (segment: string, segKey: string) => {
-    const rawLines = segment.replace(/\r\n/g, '\n').split('\n');
-    let listBuffer: { key: string; content: React.ReactNode }[] = [];
-    let paraBuffer: React.ReactNode[] = [];
-
-    const flushList = () => {
-      if (listBuffer.length === 0) return;
-      blocks.push(
-        <ul key={`${segKey}-ul-${blockIdx++}`} className="p5-md-list">
-          {listBuffer.map((item) => (
-            <li key={item.key}>{item.content}</li>
-          ))}
-        </ul>
-      );
-      listBuffer = [];
-    };
-
-    const flushPara = () => {
-      if (paraBuffer.length === 0) return;
-      blocks.push(
-        <span key={`${segKey}-p-${blockIdx++}`} className="p5-md-para">
-          {paraBuffer}
-        </span>
-      );
-      paraBuffer = [];
-    };
-
-    rawLines.forEach((rawLine, lineIdx) => {
-      const trimmed = rawLine.trim();
-      if (!trimmed) {
-        flushList();
-        flushPara();
-        return;
-      }
-
-      const bulletMatch =
-        trimmed.match(/^[-*•]\s+(.*)$/) || trimmed.match(/^\d+\.\s+(.*)$/);
-      if (bulletMatch) {
-        flushPara();
-        listBuffer.push({
-          key: `${segKey}-li-${lineIdx}`,
-          content: renderInlineMarkdown(
-            bulletMatch[1],
-            `${segKey}-li-${lineIdx}`
-          ),
-        });
-        return;
-      }
-
-      flushList();
-      const headingMatch = trimmed.match(/^#{1,4}\s+(.*)$/);
-      const inlineNode = headingMatch ? (
-        <strong key={`${segKey}-h-${lineIdx}`} className="p5-md-heading">
-          {renderInlineMarkdown(headingMatch[1], `${segKey}-h-${lineIdx}`)}
-        </strong>
-      ) : (
-        renderInlineMarkdown(rawLine, `${segKey}-ln-${lineIdx}`)
-      );
-
-      if (paraBuffer.length > 0) {
-        paraBuffer.push(<br key={`${segKey}-br-${lineIdx}`} />);
-      }
-      paraBuffer.push(inlineNode);
-    });
-
-    flushList();
-    flushPara();
-  };
-
-  const fenceParts = text.split(/(```[a-zA-Z0-9_-]*\n?[\s\S]*?```)/g);
-  fenceParts.forEach((part, idx) => {
-    if (!part) return;
-    if (part.startsWith('```') && part.endsWith('```') && part.length >= 6) {
-      const inner = part.slice(3, -3);
-      const newlineIdx = inner.indexOf('\n');
-      const firstLine = newlineIdx >= 0 ? inner.slice(0, newlineIdx).trim() : '';
-      const isLangToken = /^[a-zA-Z0-9_-]{1,20}$/.test(firstLine);
-      const codeBody = (
-        newlineIdx >= 0 && isLangToken ? inner.slice(newlineIdx + 1) : inner
-      ).replace(/\n$/, '');
-      blocks.push(
-        <pre
-          key={`pre-${blockIdx++}`}
-          className="p5-md-pre"
-          data-lang={isLangToken ? firstLine : undefined}
-        >
-          <code>{codeBody}</code>
-        </pre>
-      );
-    } else {
-      pushProseSegment(part, `seg-${idx}`);
-    }
-  });
-
-  return blocks.length === 1 ? blocks[0] : blocks;
+  return (
+    <ReactMarkdown remarkPlugins={MD_REMARK_PLUGINS} components={MD_COMPONENTS}>
+      {text}
+    </ReactMarkdown>
+  );
 }
 
 function formatStageModelBanner(modelName: string | undefined, fallbackCodename: string): string {
@@ -859,14 +784,22 @@ export const StageApp: React.FC<StageAppProps> = ({
   const fullLineText = state.currentLine?.text ?? '';
   const currentLineKey = state.currentLine?.lineKey ?? '';
   const currentReplaceVersion = state.currentLine?.replaceVersion ?? 0;
+  const currentLineInstant = state.currentLine?.instant === true;
+  const typingCharsPerSec =
+    state.serverSettings?.performance?.typingCharsPerSec || 40;
+  // 设置里选了「即时显示」，或是历史回放恢复的整句回复
+  const instantTyping = isInstantTyping(typingCharsPerSec);
+  const showLineInstantly = currentLineInstant || instantTyping;
 
   useEffect(() => {
     const prev = prevLineTrackRef.current;
     const isInPlaceReplace =
       currentReplaceVersion > 0 && currentReplaceVersion !== prev.replaceVersion;
 
-    if (isInPlaceReplace) {
-      if (prev.wasTyping) {
+    if (showLineInstantly && currentLineKey !== prev.lineKey) {
+      setTypedLength(fullLineText.length);
+    } else if (isInPlaceReplace) {
+      if (prev.wasTyping && !showLineInstantly) {
         setTypedLength(0);
       } else {
         setTypedLength(fullLineText.length);
@@ -879,34 +812,39 @@ export const StageApp: React.FC<StageAppProps> = ({
     prevLineTrackRef.current = {
       lineKey: currentLineKey,
       replaceVersion: currentReplaceVersion,
-      wasTyping: true,
+      wasTyping: !showLineInstantly,
     };
-  }, [currentLineKey, currentReplaceVersion, fullLineText]);
+  }, [currentLineKey, currentReplaceVersion, fullLineText, showLineInstantly]);
 
   const isTypingLine = typedLength < fullLineText.length;
   useEffect(() => {
     prevLineTrackRef.current.wasTyping = isTypingLine;
   }, [isTypingLine]);
 
-  const typingCharsPerSec =
-    state.serverSettings?.performance?.typingCharsPerSec || 40;
-
   useEffect(() => {
     if (!fullLineText || typedLength >= fullLineText.length) return;
-    const baseStepMs = Math.max(8, Math.round(1000 / typingCharsPerSec));
-    const stepMs = state.fastForward ? 8 : baseStepMs;
-    const stepChars = state.fastForward ? 4 : 1;
+    if (instantTyping) {
+      // 打字中途切到「即时显示」时，直接补完
+      setTypedLength(fullLineText.length);
+      return;
+    }
+    const { stepMs, stepChars } = typingStep(
+      fullLineText.length,
+      typingCharsPerSec,
+      state.fastForward
+    );
     const tId = window.setTimeout(() => {
       setTypedLength((prev) => {
         const next = Math.min(fullLineText.length, prev + stepChars);
-        if (next % 3 === 0) {
+        // 每约 3 步响一次打字音，长台词加大步长后也不会响成一片
+        if (Math.floor(next / (3 * stepChars)) !== Math.floor(prev / (3 * stepChars))) {
           playSfx('type');
         }
         return next;
       });
     }, stepMs);
     return () => window.clearTimeout(tId);
-  }, [fullLineText, typedLength, state.fastForward, typingCharsPerSec]);
+  }, [fullLineText, typedLength, state.fastForward, typingCharsPerSec, instantTyping]);
 
   const skipTypewriter = () => {
     if (fullLineText && typedLength < fullLineText.length) {
@@ -2149,7 +2087,7 @@ export const StageApp: React.FC<StageAppProps> = ({
                         isLongDialogue ? 'is-long-text' : ''
                       } ${
                         fadeReplaceKey > 0 ? 'p5-dialogue-text--fade-replace' : ''
-                      }`}
+                      } ${isTypingLine ? 'is-typing-raw' : ''}`}
                       data-testid="dialogue-line-text"
                     >
                       <span className="p5-dialogue-right-slope-spacer" aria-hidden="true" />
